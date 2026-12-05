@@ -227,7 +227,7 @@
       const rot = Math.round((Math.random() - 0.5) * 36);
       const leftPct = 28 + Math.random() * 44;
       const delay = (i * 0.08).toFixed(2);
-      span.innerHTML = '<svg class="heart-particle" aria-hidden="true"><use href="#ic-heart"/></svg>';
+      span.innerHTML = `<svg class="heart-particle${i % 2 ? ' heart-particle--alt' : ''}" aria-hidden="true"><use href="#ic-heart"/></svg>`;
       const svg = span.firstElementChild;
       svg.style.left = `${leftPct}%`;
       svg.style.top = '38%';
@@ -1020,6 +1020,7 @@
 
     function updateHeader() {
       const meta = ALBUM_META[currentKhoa];
+      document.body.dataset.khoa = currentKhoa;
       if (headingEl) headingEl.textContent = meta.title;
       if (subEl) subEl.textContent = meta.subtitle;
       document.title = `Album ${meta.title} – Dấu Ấn 60 Năm`;
