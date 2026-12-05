@@ -1337,7 +1337,7 @@
 
     function flyEnvelopeToBox() {
       return new Promise((resolve) => {
-        if (!stageEnvelope || !stageCarton || prefersReducedMotion()) {
+        if (!stageEnvelope || !stageCarton) {
           resolve();
           return;
         }
@@ -1424,7 +1424,7 @@
         markSentOnDevice();
         updateAdminCount();
 
-        if (!prefersReducedMotion() && sendStage) {
+        if (sendStage) {
           // Chuẩn bị sân khấu hoạt ảnh với thùng carton mở sẵn bên dưới
           stagePaperFrom.textContent = `From: ${entry.from}`;
           stagePaperText.textContent = entry.content;
