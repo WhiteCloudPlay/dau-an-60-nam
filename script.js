@@ -16,7 +16,7 @@
     // Avatar tròn góc trên trái Quote Card (tỷ lệ 1:1)
     avatar: './assets/images/AvatarLop.jpg',
     // Logo trường hình tròn ở khu vực trung tâm Hero
-    logo: './assets/images/logo.png',
+    logo: './assets/images/LogoTruong.jpg',
     // Hai ảnh kỷ niệm ở hàng dưới Hero (tỷ lệ 4:3)
     heroGallery1: './assets/images/pic1.jpg',
     heroGallery2: './assets/images/pic2.jpg',
@@ -42,21 +42,21 @@
         name: 'PGS.TS Lê Khải Hòa',
         job: 'Phó Giáo sư – Tiến sĩ • 12G',
         className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Chức vụ: Chủ nhiệm khoa'
+        bio: 'Chủ nhiệm khoa'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-dang-tien-12g.jpg',
         name: 'TS. Nguyễn Đăng Tiến',
         job: 'Tiến sĩ • 12G',
         className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1980',
-        bio: 'Chức vụ: Giảng viên, Trưởng khoa'
+        bio: 'Giảng viên, Trưởng khoa'
       },
       {
-        image: './assets/images/alumni/k31/ts-nguyen-thi-thu-huong-12a.jpg',
-        name: 'TS. Nguyễn Thị Thu Hương',
+        image: './assets/images/alumni/k31/ts-nguyen-thi-thu-phuong-12a.jpg',
+        name: 'TS. Nguyễn Thị Thu Phương',
         job: 'Tiến sĩ • 12A',
-        className: 'Lớp 12A • K31 (1996-1999)',
-        bio: 'Cựu học sinh tiêu biểu Khóa 31 – Học vị: Tiến sĩ'
+        className: 'Lớp 12A • K31 (1996-1999) • Sinh năm 1981',
+        bio: 'Giảng viên'
       }
     ],
     k32: [
@@ -65,18 +65,18 @@
         name: 'TS. Lê Thu Hà',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Chức vụ: Phó viện trưởng'
+        bio: 'Phó viện trưởng'
       },
       {
         image: './assets/images/alumni/k32/ts-pham-thi-han.jpg',
         name: 'TS. Phạm Thị Hân',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Chức vụ: Phó trưởng khoa'
+        bio: 'Phó trưởng khoa'
       },
       {
-        image: './assets/images/alumni/k32/ts-nguyen-thi-hong-anh.jpg',
-        name: 'TS. Nguyễn Thị Hồng Ánh',
+        image: './assets/images/alumni/k32/ts-nguyen-thi-hong-khanh.jpg',
+        name: 'TS. Nguyễn Thị Hồng Khánh',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000)',
         bio: 'Cựu học sinh tiêu biểu Khóa 32 – Học vị: Tiến sĩ'
