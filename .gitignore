@@ -1,0 +1,17 @@
+# Thư mục ảnh gốc và tài liệu thiết kế nặng (đã tối ưu vào assets/)
+Pics/
+Product/
+
+# Dependencies & cấu hình môi trường
+node_modules/
+.env
+.env.*
+.vercel/
+
+# File rác hệ điều hành & file tạm
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.log

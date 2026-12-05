@@ -1,0 +1,1653 @@
+/* =========================================================================
+   DẤU ẤN 60 NĂM – script.js dùng chung cho index.html, album.html, mailbox.html
+   Vanilla JavaScript thuần. Quản lý tập trung ảnh, album, modal, mailbox.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* =========================================================================
+     1. CẤU HÌNH ĐƯỜNG DẪN ẢNH TẬP TRUNG (Chỉnh sửa tại đây để đổi ảnh)
+     ========================================================================= */
+  const IMAGE_CONFIG = {
+    // Ảnh trường học ở khối phải Hero (tỷ lệ 3:4)
+    school: './assets/images/Truong.jpg',
+    // Ảnh tập thể lớp ở hàng giữa Hero (tỷ lệ 4:3)
+    classGroup: './assets/images/AnhLop.jpg',
+    // Avatar tròn góc trên trái Quote Card (tỷ lệ 1:1)
+    avatar: './assets/images/AvatarLop.png',
+    // Logo trường hình tròn ở khu vực trung tâm Hero
+    logo: './assets/images/logo.png',
+    // Hai ảnh kỷ niệm ở hàng dưới Hero (tỷ lệ 4:3)
+    heroGallery1: './assets/images/hero-01.jpg',
+    heroGallery2: './assets/images/hero-02.jpg',
+    // Ảnh PNG tách nền khu vực Lời tri ân (bó hoa & phong thư)
+    tribute: './assets/images/anh-tri-an.png',
+    // Ảnh PNG tách nền lá thư và bút lông vũ ở Footer
+    letter: './assets/images/la-thu-but-long-vu.png',
+    // Ảnh SVG cuốn sổ lò xo cho 2 niên khóa
+    notebookK31: './assets/images/so-lo-xo-k31.svg',
+    notebookK32: './assets/images/so-lo-xo-k32.svg',
+    // Ảnh SVG nền giấy viết thư trong trang Hộp thư
+    letterPaper: './assets/images/giay-thu.svg'
+  };
+
+  /* =========================================================================
+     2. DANH SÁCH CỰU HỌC SINH VINH DANH (Tên tự lấy từ tên file nếu bỏ trống)
+     Đặt ảnh chân dung thật vào ./assets/images/alumni/k31/ hoặc k32/
+     ========================================================================= */
+  const ALUMNI_DATA = {
+    k31: [
+      {
+        image: './assets/images/alumni/k31/Nguyen-Van-An.jpg',
+        name: 'Nguyễn Văn An',
+        job: 'Kỹ sư xây dựng',
+        className: '12A • K31 (1996-1999)',
+        bio: 'Cựu học sinh lớp 12A K31, hiện công tác trong lĩnh vực thiết kế và quản lý công trình hạ tầng, luôn tích cực kết nối các thế hệ học sinh.'
+      },
+      {
+        image: './assets/images/alumni/k31/Tran-Thu-Ha.jpg',
+        name: 'Trần Thu Hà',
+        job: 'Giảng viên đại học',
+        className: '12B • K31 (1996-1999)',
+        bio: 'Tiếp nối ngọn lửa tri thức từ mái trường xưa, hiện là giảng viên chuyên ngành sư phạm và nghiên cứu giáo dục.'
+      },
+      {
+        image: './assets/images/alumni/k31/Le-Minh-Duc.jpg',
+        name: 'Lê Minh Đức',
+        job: 'Bác sĩ chuyên khoa',
+        className: '12C • K31 (1996-1999)',
+        bio: 'Nhiều năm cống hiến trong ngành y tế và đồng hành cùng các chương trình thiện nguyện vì cộng đồng địa phương.'
+      },
+      {
+        image: './assets/images/alumni/k31/Pham-Ngoc-Lan.jpg',
+        name: 'Phạm Ngọc Lan',
+        job: 'Kiến trúc sư',
+        className: '12E • K31 (1996-1999)',
+        bio: 'Nhà sáng lập văn phòng kiến trúc, luôn trân trọng những ký ức thanh xuân tươi đẹp dưới hàng cây sân trường.'
+      },
+      {
+        image: './assets/images/alumni/k31/Hoang-Quoc-Bao.jpg',
+        name: 'Hoàng Quốc Bảo',
+        job: 'Chuyên gia tài chính',
+        className: '12G • K31 (1996-1999)',
+        bio: 'Trưởng nhóm tư vấn đầu tư doanh nghiệp, thành viên ban liên lạc cựu học sinh K31 tại các kỳ họp lớp.'
+      },
+      {
+        image: './assets/images/alumni/k31/Vu-Mai-Phuong.jpg',
+        name: 'Vũ Mai Phương',
+        job: 'Nhà báo – Biên tập viên',
+        className: '12H • K31 (1996-1999)',
+        bio: 'Tác giả nhiều phóng sự về giáo dục và ký ức học đường, góp phần lưu giữ câu chuyện 60 năm mái trường.'
+      }
+    ],
+    k32: [
+      {
+        image: './assets/images/alumni/k32/Nguyen-Hoang-Nam.jpg',
+        name: 'Nguyễn Hoàng Nam',
+        job: 'Kỹ sư phần mềm',
+        className: 'A1 • K32 (1997-2000)',
+        bio: 'Cựu học sinh lớp A1 K32, hoạt động trong lĩnh vực công nghệ thông tin và chuyển đổi số giáo dục.'
+      },
+      {
+        image: './assets/images/alumni/k32/Bui-Thanh-Tam.jpg',
+        name: 'Bùi Thanh Tâm',
+        job: 'Giáo viên THPT',
+        className: 'A3 • K32 (1997-2000)',
+        bio: 'Trở thành nhà giáo tiếp nối truyền thống dạy tốt – học tốt của các thầy cô đi trước.'
+      },
+      {
+        image: './assets/images/alumni/k32/Do-Khanh-Linh.jpg',
+        name: 'Đỗ Khánh Linh',
+        job: 'Dược sĩ lâm sàng',
+        className: 'A5 • K32 (1997-2000)',
+        bio: 'Công tác tại bệnh viện tuyến đầu và thường xuyên tham gia các hoạt động tri ân thầy cô.'
+      },
+      {
+        image: './assets/images/alumni/k32/Ngo-Tuan-Anh.jpg',
+        name: 'Ngô Tuấn Anh',
+        job: 'Quản lý doanh nghiệp',
+        className: 'A6 • K32 (1997-2000)',
+        bio: 'Đồng hành cùng quỹ khuyến học dành cho các em học sinh vượt khó của trường.'
+      },
+      {
+        image: './assets/images/alumni/k32/Dang-Thuy-Duong.jpg',
+        name: 'Đặng Thùy Dương',
+        job: 'Nhà thiết kế đồ họa',
+        className: 'B5 • K32 (1997-2000)',
+        bio: 'Phụ trách nhiều ấn phẩm kỷ niệm và thiết kế lưu bút cho tập thể cựu học sinh K32.'
+      },
+      {
+        image: './assets/images/alumni/k32/Trinh-Quang-Huy.jpg',
+        name: 'Trịnh Quang Huy',
+        job: 'Giảng viên Ngoại ngữ',
+        className: 'B6 • K32 (1997-2000)',
+        bio: 'Hơn 20 năm gắn bó với sự nghiệp trồng người và các hoạt động giao lưu cựu học sinh.'
+      }
+    ]
+  };
+
+  /* =========================================================================
+     3. CẤU HÌNH DỮ LIỆU ALBUM THEO NIÊN KHÓA VÀ TỪNG LỚP
+     Có thể thay từng mảng bằng danh sách { src, title, caption } tùy chỉnh
+     ========================================================================= */
+  function buildAlbumRange(khoa, cls, count, sets) {
+    const list = [];
+    for (let i = 1; i <= count; i++) {
+      let groupTitle = `Kỷ niệm lớp ${cls}`;
+      if (Array.isArray(sets)) {
+        for (let s = 0; s < sets.length; s++) {
+          if (i >= sets[s].from && i <= sets[s].to) {
+            groupTitle = sets[s].label;
+            break;
+          }
+        }
+      }
+      const num = String(i).padStart(3, '0');
+      list.push({
+        src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
+        title: `${groupTitle} • Ảnh #${i}`,
+        caption: `Niên khóa ${khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)'} – Lưu giữ khoảnh khắc thanh xuân`
+      });
+    }
+    return list;
+  }
+
+  const ALBUM_META = {
+    k31: {
+      code: 'K31',
+      title: 'K31 (1996 - 1999)',
+      subtitle: 'Hành trình thanh xuân rực rỡ của tập thể học sinh K31'
+    },
+    k32: {
+      code: 'K32',
+      title: 'K32 (1997 - 2000)',
+      subtitle: 'Những trang lưu bút không phai của tập thể học sinh K32'
+    }
+  };
+
+  const ALBUM_DATA = {
+    k31: {
+      '12A': buildAlbumRange('k31', '12A', 423, [
+        { from: 1, to: 93, label: 'Kỷ niệm lớp 12A' },
+        { from: 94, to: 176, label: 'Họp lớp 12A' },
+        { from: 177, to: 423, label: 'Kỷ niệm 5 năm ra trường' }
+      ]),
+      '12B': buildAlbumRange('k31', '12B', 59),
+      '12C': buildAlbumRange('k31', '12C', 57),
+      '12E': buildAlbumRange('k31', '12E', 9),
+      '12G': buildAlbumRange('k31', '12G', 14),
+      '12H': buildAlbumRange('k31', '12H', 20),
+      '12I': buildAlbumRange('k31', '12I', 18)
+    },
+    k32: {
+      A1: buildAlbumRange('k32', 'A1', 45),
+      A3: buildAlbumRange('k32', 'A3', 2),
+      A5: buildAlbumRange('k32', 'A5', 4),
+      A6: buildAlbumRange('k32', 'A6', 9),
+      A8: buildAlbumRange('k32', 'A8', 7),
+      B2: buildAlbumRange('k32', 'B2', 2),
+      B4: buildAlbumRange('k32', 'B4', 3),
+      B5: buildAlbumRange('k32', 'B5', 24),
+      B6: buildAlbumRange('k32', 'B6', 5)
+    }
+  };
+
+  /* =========================================================================
+     4. TIỆN ÍCH CHUNG
+     ========================================================================= */
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function nameFromPath(path) {
+    if (!path) return 'Cựu học sinh';
+    const file = path.split('/').pop().replace(/\.[^.]+$/, '');
+    return file.replace(/[-_]+/g, ' ').trim() || 'Cựu học sinh';
+  }
+
+  function bindImage(img, src, containerOverride) {
+    if (!img) return;
+    const container = containerOverride || img.closest('.img-frame, .tribute-art, .letter-link');
+    const markMissing = () => {
+      if (container) {
+        container.classList.remove('is-loaded');
+        container.classList.add('is-missing');
+      }
+      console.warn('[IMAGE_CONFIG] Không tải được ảnh:', src);
+    };
+    const markLoaded = () => {
+      if (container) {
+        container.classList.remove('is-missing');
+        container.classList.add('is-loaded');
+      }
+    };
+
+    if (!src) {
+      markMissing();
+      return;
+    }
+
+    img.addEventListener('load', markLoaded, { once: true });
+    img.addEventListener('error', markMissing, { once: true });
+    img.src = src;
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else markMissing();
+    }
+  }
+
+  function applyImageConfig() {
+    document.querySelectorAll('img[data-img]').forEach((img) => {
+      const key = img.getAttribute('data-img');
+      if (Object.prototype.hasOwnProperty.call(IMAGE_CONFIG, key)) {
+        bindImage(img, IMAGE_CONFIG[key]);
+      }
+    });
+  }
+
+  function lockScroll(lock) {
+    document.documentElement.classList.toggle('is-locked', Boolean(lock));
+  }
+
+  function showToast(message, durationMs) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-show');
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(() => {
+      toast.classList.remove('is-show');
+    }, durationMs || 2800);
+  }
+
+  function spawnHearts(container, count) {
+    if (!container || prefersReducedMotion()) return;
+    const total = count || 6;
+    for (let i = 0; i < total; i++) {
+      const span = document.createElement('span');
+      const dx = Math.round((Math.random() - 0.5) * 90);
+      const rot = Math.round((Math.random() - 0.5) * 36);
+      const leftPct = 28 + Math.random() * 44;
+      const delay = (i * 0.08).toFixed(2);
+      span.innerHTML = '<svg class="heart-particle" aria-hidden="true"><use href="#ic-heart"/></svg>';
+      const svg = span.firstElementChild;
+      svg.style.left = `${leftPct}%`;
+      svg.style.top = '38%';
+      svg.style.setProperty('--dx', `${dx}px`);
+      svg.style.setProperty('--rot', `${rot}deg`);
+      svg.style.animationDelay = `${delay}s`;
+      container.appendChild(svg);
+      svg.addEventListener('animationend', () => svg.remove(), { once: true });
+    }
+  }
+
+  /* =========================================================================
+     5. LIGHTBOX DÙNG CHUNG (Hỗ trợ pinch zoom, chạm đúp, vuốt chuyển ảnh)
+     ========================================================================= */
+  function createLightbox() {
+    const root = document.getElementById('lightbox');
+    if (!root) return null;
+
+    const stage = document.getElementById('lbStage');
+    const imgEl = document.getElementById('lbImg');
+    const closeBtn = document.getElementById('lbClose');
+    const prevBtn = document.getElementById('lbPrev');
+    const nextBtn = document.getElementById('lbNext');
+    const captionEl = document.getElementById('lbCaptionText');
+    const counterEl = document.getElementById('lbCounter');
+
+    let items = [];
+    let currentIndex = 0;
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let lastTapTime = 0;
+    let lastFocus = null;
+
+    const pointers = new Map();
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let pinchStartTx = 0;
+    let pinchStartTy = 0;
+    let pinchMid = { x: 0, y: 0 };
+
+    let dragStart = null;
+    let swipeDeltaX = 0;
+    let swipeDeltaY = 0;
+    let dragMode = ''; // 'pan' | 'swipeX' | 'swipeY'
+
+    function applyTransform(animate) {
+      imgEl.classList.toggle('is-animating', Boolean(animate));
+      imgEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale}) translate(-50%, -50%)`;
+    }
+
+    function clampTranslation() {
+      if (scale <= 1) {
+        tx = 0;
+        ty = 0;
+        return;
+      }
+      const maxX = Math.max(0, (imgEl.offsetWidth * scale - stage.clientWidth) / 2);
+      const maxY = Math.max(0, (imgEl.offsetHeight * scale - stage.clientHeight) / 2);
+      tx = Math.max(-maxX, Math.min(maxX, tx));
+      ty = Math.max(-maxY, Math.min(maxY, ty));
+    }
+
+    function resetZoom(animate) {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform(animate);
+    }
+
+    function renderSlide() {
+      if (!items.length) return;
+      const item = items[currentIndex];
+      resetZoom(false);
+      root.classList.add('is-loading');
+      imgEl.style.opacity = '0';
+
+      const onLoad = () => {
+        root.classList.remove('is-loading');
+        imgEl.style.opacity = '1';
+      };
+      const onError = () => {
+        root.classList.remove('is-loading');
+        imgEl.style.opacity = '0.3';
+        console.warn('[Lightbox] Không tải được ảnh:', item.src);
+      };
+
+      imgEl.onload = onLoad;
+      imgEl.onerror = onError;
+      imgEl.src = item.src;
+      imgEl.alt = item.caption || 'Ảnh kỷ niệm';
+      if (imgEl.complete && imgEl.naturalWidth > 0) onLoad();
+
+      captionEl.textContent = item.caption || '';
+      counterEl.textContent = items.length > 1 ? `${currentIndex + 1} / ${items.length}` : '';
+      const hideNav = items.length <= 1;
+      prevBtn.hidden = hideNav;
+      nextBtn.hidden = hideNav;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === items.length - 1;
+    }
+
+    function open(list, index) {
+      if (!Array.isArray(list) || !list.length) return;
+      lastFocus = document.activeElement;
+      items = list;
+      currentIndex = Math.max(0, Math.min(index || 0, list.length - 1));
+      renderSlide();
+      root.classList.add('is-open');
+      root.setAttribute('aria-hidden', 'false');
+      lockScroll(true);
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (!root.classList.contains('is-open')) return;
+      root.classList.remove('is-open');
+      root.setAttribute('aria-hidden', 'true');
+      lockScroll(false);
+      resetZoom(false);
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function step(delta) {
+      const next = currentIndex + delta;
+      if (next < 0 || next >= items.length) return;
+      currentIndex = next;
+      renderSlide();
+    }
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+
+    // Cử chỉ chạm & chuột trên stage
+    function distance(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (stage.setPointerCapture) {
+        try { stage.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+      }
+
+      if (pointers.size === 2) {
+        const pts = Array.from(pointers.values());
+        pinchStartDist = Math.max(10, distance(pts[0], pts[1]));
+        pinchStartScale = scale;
+        pinchStartTx = tx;
+        pinchStartTy = ty;
+        const rect = stage.getBoundingClientRect();
+        pinchMid = {
+          x: (pts[0].x + pts[1].x) / 2 - (rect.left + rect.width / 2),
+          y: (pts[0].y + pts[1].y) / 2 - (rect.top + rect.height / 2)
+        };
+        dragMode = 'pinch';
+        return;
+      }
+
+      if (pointers.size === 1) {
+        dragStart = { x: e.clientX, y: e.clientY, tx, ty };
+        swipeDeltaX = 0;
+        swipeDeltaY = 0;
+        dragMode = scale > 1 ? 'pan' : '';
+      }
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 2 && dragMode === 'pinch') {
+        const pts = Array.from(pointers.values());
+        const dist = distance(pts[0], pts[1]);
+        const nextScale = Math.max(1, Math.min(4, pinchStartScale * (dist / pinchStartDist)));
+        const ratio = nextScale / pinchStartScale;
+        scale = nextScale;
+        tx = pinchMid.x * (1 - ratio) + pinchStartTx * ratio;
+        ty = pinchMid.y * (1 - ratio) + pinchStartTy * ratio;
+        clampTranslation();
+        applyTransform(false);
+        return;
+      }
+
+      if (pointers.size === 1 && dragStart) {
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        if (dragMode === 'pan') {
+          tx = dragStart.tx + dx;
+          ty = dragStart.ty + dy;
+          clampTranslation();
+          applyTransform(false);
+        } else {
+          if (!dragMode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            dragMode = Math.abs(dx) >= Math.abs(dy) ? 'swipeX' : 'swipeY';
+          }
+          if (dragMode === 'swipeX') {
+            swipeDeltaX = dx;
+            tx = dx * 0.45;
+            applyTransform(false);
+          } else if (dragMode === 'swipeY' && dy > 0) {
+            swipeDeltaY = dy;
+            ty = dy * 0.6;
+            applyTransform(false);
+          }
+        }
+      }
+    });
+
+    function handlePointerEnd(e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+
+      if (dragMode === 'pinch' && pointers.size < 2) {
+        if (scale <= 1.04) resetZoom(true);
+        else {
+          clampTranslation();
+          applyTransform(true);
+        }
+        dragMode = '';
+        dragStart = null;
+        return;
+      }
+
+      if (pointers.size === 0 && dragStart) {
+        const moved = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
+        if (dragMode === 'swipeX') {
+          if (swipeDeltaX < -55 && currentIndex < items.length - 1) step(1);
+          else if (swipeDeltaX > 55 && currentIndex > 0) step(-1);
+          else resetZoom(true);
+        } else if (dragMode === 'swipeY') {
+          if (swipeDeltaY > 95) close();
+          else resetZoom(true);
+        } else if (moved < 10) {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            if (scale > 1) {
+              resetZoom(true);
+            } else {
+              const rect = stage.getBoundingClientRect();
+              const cx = e.clientX - (rect.left + rect.width / 2);
+              const cy = e.clientY - (rect.top + rect.height / 2);
+              scale = 2.2;
+              tx = -cx * 1.2;
+              ty = -cy * 1.2;
+              clampTranslation();
+              applyTransform(true);
+            }
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        }
+        dragMode = '';
+        dragStart = null;
+      }
+    }
+
+    stage.addEventListener('pointerup', handlePointerEnd);
+    stage.addEventListener('pointercancel', handlePointerEnd);
+
+    document.addEventListener('keydown', (e) => {
+      if (!root.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+
+    return { open, close };
+  }
+
+  /* =========================================================================
+     6. TRANG CHỦ (index.html)
+     ========================================================================= */
+  function initIndex(lightbox) {
+    const hero = document.getElementById('hero');
+    const heroTop = document.querySelector('.hero-top');
+    const heroLeft = document.querySelector('.hero-left');
+    const heroRight = document.querySelector('.hero-right');
+    const heroShape = document.querySelector('.hero-shape');
+
+    // Dựng đường cong chữ Z ngược mượt mà cho Header
+    function updateHeroShape() {
+      if (!heroTop || !heroLeft || !heroRight || !heroShape) return;
+      const W = heroTop.clientWidth;
+      const H = heroTop.clientHeight;
+      if (!W || !H) return;
+
+      const padBottom = 18;
+      const yLeft = Math.round(heroLeft.offsetTop + heroLeft.offsetHeight + padBottom);
+      const yRight = Math.round(H);
+      const xSplit = Math.round(heroRight.offsetLeft + 2);
+      const diff = Math.max(12, yRight - yLeft);
+      const R = Math.min(24, Math.floor(diff / 2) - 1, Math.floor(xSplit / 3));
+
+      heroShape.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+      const fillPath =
+        `M 0,0 L ${W},0 L ${W},${yRight} ` +
+        `L ${xSplit + R},${yRight} Q ${xSplit},${yRight} ${xSplit},${yRight - R} ` +
+        `L ${xSplit},${yLeft + R} Q ${xSplit},${yLeft} ${xSplit - R},${yLeft} ` +
+        `L 0,${yLeft} Z`;
+
+      const linePath =
+        `M 0,${yLeft} L ${xSplit - R},${yLeft} ` +
+        `Q ${xSplit},${yLeft} ${xSplit},${yLeft + R} ` +
+        `L ${xSplit},${yRight - R} Q ${xSplit},${yRight} ${xSplit + R},${yRight} ` +
+        `L ${W},${yRight}`;
+
+      const innerOffset = 5;
+      const innerPath =
+        `M 0,${yLeft - innerOffset} L ${xSplit - R},${yLeft - innerOffset} ` +
+        `Q ${xSplit - innerOffset},${yLeft - innerOffset} ${xSplit - innerOffset},${yLeft + R} ` +
+        `L ${xSplit - innerOffset},${yRight - R} Q ${xSplit - innerOffset},${yRight - innerOffset} ${xSplit + R},${yRight - innerOffset} ` +
+        `L ${W},${yRight - innerOffset}`;
+
+      heroShape.querySelector('.hero-shape__fill').setAttribute('d', fillPath);
+      heroShape.querySelector('.hero-shape__line').setAttribute('d', linePath);
+      heroShape.querySelector('.hero-shape__inner').setAttribute('d', innerPath);
+
+      heroTop.classList.add('is-shaped');
+      if (hero) {
+        const notch = Math.max(20, Math.round(yRight - yLeft));
+        hero.style.setProperty('--hero-notch', `${notch}px`);
+      }
+    }
+
+    updateHeroShape();
+    window.addEventListener('resize', updateHeroShape);
+    if (window.ResizeObserver && heroTop) {
+      const ro = new ResizeObserver(updateHeroShape);
+      ro.observe(heroTop);
+      if (heroLeft) ro.observe(heroLeft);
+      if (heroRight) ro.observe(heroRight);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateHeroShape);
+    }
+
+    // Tooltip avatar Quote Card
+    const avatarBtn = document.getElementById('avatarBtn');
+    const avatarWrap = avatarBtn ? avatarBtn.closest('.avatar-wrap') : null;
+    let tooltipTimer = null;
+    if (avatarBtn && avatarWrap) {
+      avatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = avatarWrap.classList.toggle('is-tooltip');
+        window.clearTimeout(tooltipTimer);
+        if (open) {
+          tooltipTimer = window.setTimeout(() => avatarWrap.classList.remove('is-tooltip'), 3500);
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!avatarWrap.contains(e.target)) avatarWrap.classList.remove('is-tooltip');
+      });
+    }
+
+    // Hiệu ứng gợn sáng khi chạm Logo trường
+    const logoBtn = document.getElementById('logoBtn');
+    if (logoBtn) {
+      logoBtn.addEventListener('click', () => {
+        logoBtn.classList.remove('is-rippling');
+        void logoBtn.offsetWidth;
+        logoBtn.classList.add('is-rippling');
+      });
+    }
+
+    // Nút Niên khóa K31 / K32 cuộn mượt xuống đúng quyển sổ Album
+    document.querySelectorAll('[data-scroll-album]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selector = btn.getAttribute('data-scroll-album');
+        const target = document.querySelector(selector);
+        if (!target) return;
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        target.classList.remove('is-highlight');
+        void target.offsetWidth;
+        target.classList.add('is-highlight');
+        window.setTimeout(() => target.classList.remove('is-highlight'), 1400);
+      });
+    });
+
+    // Lightbox cho nhóm ảnh Hero
+    const heroTriggers = Array.from(document.querySelectorAll('[data-lightbox-group="hero"]'));
+    const heroItems = heroTriggers.map((btn) => {
+      const img = btn.querySelector('img');
+      return {
+        src: img ? img.currentSrc || img.getAttribute('src') || IMAGE_CONFIG[img.dataset.img] : '',
+        caption: img ? img.dataset.caption || img.alt : ''
+      };
+    });
+    heroTriggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        if (!lightbox) return;
+        const liveItems = heroTriggers.map((el, i) => {
+          const img = el.querySelector('img');
+          return {
+            src: (img && (img.getAttribute('src') || heroItems[i].src)) || '',
+            caption: (img && (img.dataset.caption || img.alt)) || ''
+          };
+        });
+        lightbox.open(liveItems, idx);
+      });
+    });
+
+    // Scroll reveal mượt mà
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => revObs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Modal chi tiết cựu học sinh
+    const alumniModal = document.getElementById('alumniModal');
+    const alumniModalFrame = document.getElementById('alumniModalFrame');
+    const alumniModalImg = document.getElementById('alumniModalImg');
+    const alumniModalName = document.getElementById('alumniModalName');
+    const alumniModalJob = document.getElementById('alumniModalJob');
+    const alumniModalMeta = document.getElementById('alumniModalMeta');
+    const alumniModalBio = document.getElementById('alumniModalBio');
+    let activeTrackPause = null;
+    let modalLastFocus = null;
+
+    function openAlumniModal(person, resumeCb) {
+      if (!alumniModal) return;
+      modalLastFocus = document.activeElement;
+      activeTrackPause = resumeCb || null;
+      const displayName = person.name || nameFromPath(person.image);
+      alumniModalName.textContent = displayName;
+      alumniModalJob.textContent = person.job || '';
+      alumniModalMeta.textContent = person.className || '';
+      alumniModalMeta.hidden = !person.className;
+      alumniModalBio.textContent = person.bio || '';
+      alumniModalBio.hidden = !person.bio;
+      bindImage(alumniModalImg, person.image, alumniModalFrame);
+
+      alumniModal.classList.add('is-open');
+      alumniModal.setAttribute('aria-hidden', 'false');
+      lockScroll(true);
+      const closeBtn = alumniModal.querySelector('[data-modal-close]');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeAlumniModal() {
+      if (!alumniModal || !alumniModal.classList.contains('is-open')) return;
+      alumniModal.classList.remove('is-open');
+      alumniModal.setAttribute('aria-hidden', 'true');
+      lockScroll(false);
+      if (typeof activeTrackPause === 'function') activeTrackPause();
+      activeTrackPause = null;
+      if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
+        modalLastFocus.focus({ preventScroll: true });
+      }
+    }
+
+    if (alumniModal) {
+      alumniModal.addEventListener('click', (e) => {
+        if (e.target === alumniModal || e.target.closest('[data-modal-close]')) {
+          closeAlumniModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && alumniModal.classList.contains('is-open')) closeAlumniModal();
+      });
+    }
+
+    // Dựng 2 dải Vinh danh Cựu học sinh (Auto-scroll + Vuốt vô tận 2 chiều)
+    function initHonorTrack(trackEl, list, speedPxPerFrame) {
+      if (!trackEl || !Array.isArray(list) || !list.length) return;
+
+      // Nhân 3 lần danh sách để vuốt vô tận mượt cả trái & phải
+      const fragment = document.createDocumentFragment();
+      for (let copy = 0; copy < 3; copy++) {
+        list.forEach((person, idx) => {
+          const name = person.name || nameFromPath(person.image);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'alumni-card';
+          card.setAttribute('aria-label', `${name} – ${person.job}`);
+          card.dataset.personIdx = String(idx);
+
+          const frame = document.createElement('span');
+          frame.className = 'img-frame photo-frame--alumni';
+          const img = document.createElement('img');
+          img.alt = name;
+          img.loading = 'lazy';
+          const fallback = document.createElement('span');
+          fallback.className = 'img-fallback';
+          fallback.textContent = 'Chưa cập nhật ảnh';
+          frame.append(img, fallback);
+          bindImage(img, person.image, frame);
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'alumni-name';
+          nameSpan.textContent = name;
+
+          const jobSpan = document.createElement('span');
+          jobSpan.className = 'alumni-job';
+          jobSpan.textContent = person.job || '';
+
+          card.append(frame, nameSpan, jobSpan);
+          fragment.appendChild(card);
+        });
+      }
+      trackEl.appendChild(fragment);
+
+      let singleWidth = 0;
+      let virtualLeft = 0;
+      let paused = false;
+      let resumeTimer = null;
+      let isDragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      let dragDistance = 0;
+      let modalPaused = false;
+
+      function measureLoop() {
+        const cards = trackEl.querySelectorAll('.alumni-card');
+        if (cards.length < list.length * 2) return;
+        const firstCopy = cards[0];
+        const secondCopy = cards[list.length];
+        singleWidth = secondCopy.offsetLeft - firstCopy.offsetLeft;
+        if (singleWidth > 0 && trackEl.scrollLeft < singleWidth * 0.25) {
+          trackEl.scrollLeft = singleWidth;
+          virtualLeft = singleWidth;
+        }
+      }
+
+      function normalizeInfinite() {
+        if (!singleWidth) return;
+        if (trackEl.scrollLeft >= singleWidth * 2) {
+          trackEl.scrollLeft -= singleWidth;
+          virtualLeft = trackEl.scrollLeft;
+        } else if (trackEl.scrollLeft <= singleWidth * 0.35) {
+          trackEl.scrollLeft += singleWidth;
+          virtualLeft = trackEl.scrollLeft;
+        }
+      }
+
+      function pauseAndScheduleResume(delayMs) {
+        paused = true;
+        window.clearTimeout(resumeTimer);
+        if (typeof delayMs === 'number') {
+          resumeTimer = window.setTimeout(() => {
+            if (!modalPaused && !isDragging) {
+              virtualLeft = trackEl.scrollLeft;
+              paused = false;
+            }
+          }, delayMs);
+        }
+      }
+
+      // Auto-scroll bằng requestAnimationFrame (tương thích vuốt tay 100%)
+      let inView = true;
+      if ('IntersectionObserver' in window) {
+        const trackObs = new IntersectionObserver(
+          (entries) => { inView = entries[0].isIntersecting; },
+          { threshold: 0.05 }
+        );
+        trackObs.observe(trackEl);
+      }
+
+      function tick() {
+        if (!paused && !modalPaused && !isDragging && inView && !prefersReducedMotion() && singleWidth > 0) {
+          virtualLeft += speedPxPerFrame;
+          trackEl.scrollLeft = virtualLeft;
+          if (Math.abs(trackEl.scrollLeft - virtualLeft) > 4) {
+            virtualLeft = trackEl.scrollLeft;
+          }
+          normalizeInfinite();
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      // Sự kiện chạm/vuốt trên điện thoại và kéo chuột trên desktop
+      trackEl.addEventListener('touchstart', () => {
+        pauseAndScheduleResume();
+      }, { passive: true });
+
+      trackEl.addEventListener('touchend', () => {
+        normalizeInfinite();
+        pauseAndScheduleResume(1000);
+      }, { passive: true });
+
+      trackEl.addEventListener('touchcancel', () => {
+        pauseAndScheduleResume(1000);
+      }, { passive: true });
+
+      trackEl.addEventListener('scroll', () => {
+        if (paused || isDragging) normalizeInfinite();
+      }, { passive: true });
+
+      trackEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') return;
+        isDragging = true;
+        dragDistance = 0;
+        startX = e.clientX;
+        startScroll = trackEl.scrollLeft;
+        trackEl.classList.add('is-dragging');
+        pauseAndScheduleResume();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        dragDistance = Math.max(dragDistance, Math.abs(dx));
+        trackEl.scrollLeft = startScroll - dx;
+        normalizeInfinite();
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        trackEl.classList.remove('is-dragging');
+        pauseAndScheduleResume(1000);
+      });
+
+      trackEl.addEventListener('click', (e) => {
+        if (dragDistance > 8) {
+          e.preventDefault();
+          dragDistance = 0;
+          return;
+        }
+        const card = e.target.closest('.alumni-card');
+        if (!card) return;
+        const person = list[Number(card.dataset.personIdx) || 0];
+        if (!person) return;
+        modalPaused = true;
+        pauseAndScheduleResume();
+        openAlumniModal(person, () => {
+          modalPaused = false;
+          pauseAndScheduleResume(1000);
+        });
+      });
+
+      window.requestAnimationFrame(() => {
+        measureLoop();
+        window.requestAnimationFrame(tick);
+      });
+      window.addEventListener('resize', measureLoop);
+    }
+
+    initHonorTrack(document.querySelector('[data-honor-track="k31"]'), ALUMNI_DATA.k31, 0.55);
+    initHonorTrack(document.querySelector('[data-honor-track="k32"]'), ALUMNI_DATA.k32, 0.42);
+
+    // Hiệu ứng Zoom in 25% rồi nhỏ lại cho cuốn sổ Album trước khi chuyển trang
+    document.querySelectorAll('[data-album-link]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || prefersReducedMotion()) return;
+        e.preventDefault();
+        const notebook = link.querySelector('.notebook');
+        const href = link.getAttribute('href');
+        if (!notebook || link.dataset.navigating === '1') {
+          window.location.href = href;
+          return;
+        }
+        link.dataset.navigating = '1';
+        notebook.classList.add('is-zooming');
+        window.setTimeout(() => {
+          window.location.href = href;
+        }, 620);
+      });
+    });
+
+    // Hiệu ứng phản hồi lá thư ở Footer trên điện thoại
+    const letterLink = document.querySelector('.letter-link');
+    if (letterLink) {
+      letterLink.addEventListener('pointerdown', () => letterLink.classList.add('is-pressed'));
+      const clearPress = () => letterLink.classList.remove('is-pressed');
+      letterLink.addEventListener('pointerup', clearPress);
+      letterLink.addEventListener('pointercancel', clearPress);
+    }
+
+    // Bottom Navigation: Scroll mượt không tải lại trang + Scroll-Spy
+    const navItems = Array.from(document.querySelectorAll('.bottom-nav .nav-item[data-nav-target]'));
+    const sections = navItems
+      .map((item) => ({
+        item,
+        id: item.getAttribute('data-nav-target'),
+        el: document.querySelector(item.getAttribute('data-nav-target'))
+      }))
+      .filter((s) => s.el);
+
+    let spyLockUntil = 0;
+
+    function setActiveNav(id) {
+      navItems.forEach((item) => {
+        item.classList.toggle('active', item.getAttribute('data-nav-target') === id);
+      });
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', (e) => {
+        const targetId = item.getAttribute('data-nav-target');
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+
+        item.classList.remove('is-pressed');
+        void item.offsetWidth;
+        item.classList.add('is-pressed');
+        window.setTimeout(() => item.classList.remove('is-pressed'), 340);
+
+        setActiveNav(targetId);
+        spyLockUntil = Date.now() + 850;
+        targetEl.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      });
+    });
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const ratios = new Map();
+      const spyObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            ratios.set(`#${entry.target.id}`, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          if (Date.now() < spyLockUntil) return;
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28) {
+            setActiveNav('#hop-thu');
+            return;
+          }
+          let bestId = '';
+          let bestRatio = 0;
+          ratios.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          });
+          if (bestId && bestRatio >= 0.15) setActiveNav(bestId);
+        },
+        { threshold: [0.15, 0.35, 0.55] }
+      );
+      sections.forEach((s) => spyObs.observe(s.el));
+    }
+  }
+
+  /* =========================================================================
+     7. TRANG ALBUM (album.html)
+     ========================================================================= */
+  function initAlbum(lightbox) {
+    const params = new URLSearchParams(window.location.search);
+    function normalizeKhoa(val) {
+      const raw = String(val || '').toLowerCase().trim();
+      if (raw === 'k32' || raw === '1997' || raw === '32') return 'k32';
+      return 'k31';
+    }
+
+    let currentKhoa = normalizeKhoa(params.get('khoa'));
+    let currentClass = params.get('lop') || '';
+
+    const headingEl = document.getElementById('albumHeading');
+    const subEl = document.getElementById('albumSub');
+    const tabsEl = document.getElementById('classTabs');
+    const feedEl = document.getElementById('photoFeed');
+    const switchBtns = Array.from(document.querySelectorAll('[data-switch-khoa]'));
+
+    const BATCH_SIZE = 12;
+    let feedObserver = null;
+
+    function updateHeader() {
+      const meta = ALBUM_META[currentKhoa];
+      if (headingEl) headingEl.textContent = meta.title;
+      if (subEl) subEl.textContent = meta.subtitle;
+      document.title = `Album ${meta.title} – Dấu Ấn 60 Năm`;
+      switchBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.switchKhoa === currentKhoa);
+      });
+    }
+
+    function syncUrl() {
+      const nextParams = new URLSearchParams(window.location.search);
+      nextParams.set('khoa', currentKhoa);
+      if (currentClass) nextParams.set('lop', currentClass);
+      const nextUrl = `${window.location.pathname}?${nextParams.toString()}`;
+      try {
+        window.history.replaceState(null, '', nextUrl);
+      } catch (_) { /* ignore */ }
+    }
+
+    function renderClassPhotos(className, shouldScroll) {
+      if (!feedEl) return;
+      if (feedObserver) {
+        feedObserver.disconnect();
+        feedObserver = null;
+      }
+
+      const khoaData = ALBUM_DATA[currentKhoa] || {};
+      const photos = Array.isArray(khoaData[className]) ? khoaData[className] : [];
+      const lightboxList = photos.map((p) => ({
+        src: p.src,
+        caption: `${p.title}${p.caption ? ' — ' + p.caption : ''}`
+      }));
+
+      feedEl.classList.add('is-switching');
+
+      window.setTimeout(() => {
+        feedEl.innerHTML = '';
+
+        const head = document.createElement('h2');
+        head.className = 'feed-head';
+        head.innerHTML = `Lớp ${className} <span class="feed-head__count">(${photos.length} ảnh)</span>`;
+        feedEl.appendChild(head);
+
+        if (!photos.length) {
+          const empty = document.createElement('div');
+          empty.className = 'feed-empty';
+          empty.textContent = `Chưa có ảnh trong album lớp ${className}. Bạn có thể thêm đường dẫn vào ALBUM_DATA trong script.js.`;
+          feedEl.appendChild(empty);
+          feedEl.classList.remove('is-switching');
+          return;
+        }
+
+        let rendered = 0;
+
+        function appendBatch() {
+          const end = Math.min(rendered + BATCH_SIZE, photos.length);
+          const frag = document.createDocumentFragment();
+          for (let i = rendered; i < end; i++) {
+            const item = photos[i];
+            const figure = document.createElement('figure');
+            figure.className = 'album-photo';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'img-frame album-frame tap-card';
+            btn.setAttribute('aria-label', `Phóng to ${item.title}`);
+
+            const img = document.createElement('img');
+            img.alt = item.title;
+            if (i > 0) img.loading = 'lazy';
+            const fallback = document.createElement('span');
+            fallback.className = 'img-fallback';
+            fallback.textContent = 'Chưa cập nhật ảnh';
+
+            btn.append(img, fallback);
+            bindImage(img, item.src, btn);
+            btn.addEventListener('click', () => {
+              if (lightbox) lightbox.open(lightboxList, i);
+            });
+
+            const cap = document.createElement('figcaption');
+            cap.className = 'album-caption';
+            const t = document.createElement('span');
+            t.className = 'album-caption__title';
+            t.textContent = item.title;
+            const d = document.createElement('span');
+            d.className = 'album-caption__text';
+            d.textContent = item.caption || '';
+            cap.append(t, d);
+
+            figure.append(btn, cap);
+            frag.appendChild(figure);
+          }
+
+          const sentinel = feedEl.querySelector('.feed-sentinel');
+          if (sentinel) feedEl.insertBefore(frag, sentinel);
+          else feedEl.appendChild(frag);
+          rendered = end;
+
+          if (rendered >= photos.length && sentinel) {
+            if (feedObserver) feedObserver.disconnect();
+            sentinel.remove();
+          }
+        }
+
+        if (photos.length > BATCH_SIZE) {
+          const sentinel = document.createElement('div');
+          sentinel.className = 'feed-sentinel';
+          sentinel.setAttribute('aria-hidden', 'true');
+          feedEl.appendChild(sentinel);
+
+          if ('IntersectionObserver' in window) {
+            feedObserver = new IntersectionObserver(
+              (entries) => {
+                if (entries[0].isIntersecting) appendBatch();
+              },
+              { rootMargin: '400px 0px' }
+            );
+            feedObserver.observe(sentinel);
+          }
+        }
+
+        appendBatch();
+        feedEl.classList.remove('is-switching');
+
+        if (shouldScroll) {
+          feedEl.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      }, prefersReducedMotion() ? 0 : 120);
+    }
+
+    function renderTabs(shouldScroll) {
+      if (!tabsEl) return;
+      const khoaData = ALBUM_DATA[currentKhoa] || {};
+      const classNames = Object.keys(khoaData);
+      if (!classNames.length) return;
+
+      if (!Object.prototype.hasOwnProperty.call(khoaData, currentClass)) {
+        currentClass = classNames[0];
+      }
+
+      tabsEl.innerHTML = '';
+      classNames.forEach((cls) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'class-tab' + (cls === currentClass ? ' is-active' : '');
+        btn.textContent = cls;
+        btn.setAttribute('aria-pressed', cls === currentClass ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          if (cls === currentClass) return;
+          currentClass = cls;
+          tabsEl.querySelectorAll('.class-tab').forEach((tab) => {
+            const active = tab.textContent === currentClass;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          syncUrl();
+          renderClassPhotos(currentClass, true);
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      syncUrl();
+      renderClassPhotos(currentClass, Boolean(shouldScroll));
+    }
+
+    switchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextKhoa = btn.dataset.switchKhoa;
+        if (!nextKhoa || nextKhoa === currentKhoa) return;
+        currentKhoa = nextKhoa;
+        currentClass = '';
+        updateHeader();
+        renderTabs(false);
+      });
+    });
+
+    updateHeader();
+    renderTabs(false);
+  }
+
+  /* =========================================================================
+     8. TRANG HỘP THƯ (mailbox.html)
+     ========================================================================= */
+  function initMailbox() {
+    const STORAGE_KEY = 'k60_mailbox_messages';
+    const ADMIN_USER = 'admin1201@cloud.com';
+    const ADMIN_PASS = 'cloud1201k10';
+
+    const letterPaper = document.getElementById('letterPaper');
+    const letterForm = document.getElementById('letterForm');
+    const senderInput = document.getElementById('senderInput');
+    const messageInput = document.getElementById('messageInput');
+    const letterError = document.getElementById('letterError');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const sendStage = document.getElementById('sendStage');
+    const stageCaption = document.getElementById('stageCaption');
+    const stageEnvelope = document.getElementById('stageEnvelope');
+    const stagePaperFrom = document.getElementById('stagePaperFrom');
+    const stagePaperText = document.getElementById('stagePaperText');
+    const stageBoxSlot = document.getElementById('stageBoxSlot');
+    const stageCarton = document.getElementById('stageCarton');
+
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+    const mailIntroTitle = document.getElementById('mailIntroTitle');
+    const mailIntroSub = document.getElementById('mailIntroSub');
+    const adminCount = document.getElementById('adminCount');
+    const adminBoxBtn = document.getElementById('adminBoxBtn');
+    const adminCarton = document.getElementById('adminCarton');
+    const adminEmpty = document.getElementById('adminEmpty');
+
+    const loginModal = document.getElementById('loginModal');
+    const loginCard = document.getElementById('loginCard');
+    const loginForm = document.getElementById('loginForm');
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const loginError = document.getElementById('loginError');
+
+    const readModal = document.getElementById('readModal');
+    const readCard = document.getElementById('readCard');
+    const readFrom = document.getElementById('readFrom');
+    const readDate = document.getElementById('readDate');
+    const readContent = document.getElementById('readContent');
+    const btnReadDelete = document.getElementById('btnReadDelete');
+    const btnReadLater = document.getElementById('btnReadLater');
+
+    // Áp dụng hình giấy viết thư từ IMAGE_CONFIG
+    if (letterPaper && IMAGE_CONFIG.letterPaper) {
+      letterPaper.style.backgroundImage = `url("${IMAGE_CONFIG.letterPaper}")`;
+    }
+
+    function readMessages() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.warn('[Mailbox] Không đọc được localStorage:', err);
+        return [];
+      }
+    }
+
+    function writeMessages(list) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        console.warn('[Mailbox] Không lưu được localStorage:', err);
+      }
+    }
+
+    function formatTime(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function updateAdminCount() {
+      const msgs = readMessages();
+      if (adminCount) adminCount.textContent = `${msgs.length} lời nhắn đang chờ đọc`;
+      if (adminEmpty) {
+        adminEmpty.textContent = msgs.length === 0 ? 'Hiện chưa có lời nhắn mới' : '';
+      }
+    }
+
+    function wait(ms) {
+      return new Promise((resolve) => window.setTimeout(resolve, ms));
+    }
+
+    function flyEnvelopeToBox() {
+      return new Promise((resolve) => {
+        if (!stageEnvelope || !stageCarton || prefersReducedMotion()) {
+          resolve();
+          return;
+        }
+        const envRect = stageEnvelope.getBoundingClientRect();
+        const boxRect = stageCarton.getBoundingClientRect();
+        const startX = envRect.left + envRect.width / 2;
+        const startY = envRect.top + envRect.height / 2;
+        // Miệng hộp nằm khoảng 38% chiều cao của carton SVG
+        const endX = boxRect.left + boxRect.width / 2;
+        const endY = boxRect.top + boxRect.height * 0.38;
+
+        const targetDx = endX - startX;
+        const targetDy = endY - startY;
+        const ctrlDx = targetDx + 68; // đường cong nhẹ sang phải trước khi rơi vào hộp
+        const ctrlDy = targetDy * 0.35 - 32;
+
+        const duration = 680;
+        const t0 = performance.now();
+
+        function frame(now) {
+          const t = Math.min(1, (now - t0) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const inv = 1 - ease;
+          const x = 2 * inv * ease * ctrlDx + ease * ease * targetDx;
+          const y = 2 * inv * ease * ctrlDy + ease * ease * targetDy;
+          const scale = 1 - 0.68 * ease;
+          const rot = Math.sin(ease * Math.PI) * 14;
+          const opacity = t > 0.85 ? 1 - (t - 0.85) / 0.15 : 1;
+
+          stageEnvelope.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+          stageEnvelope.style.opacity = String(opacity);
+
+          if (t < 1) {
+            window.requestAnimationFrame(frame);
+          } else {
+            resolve();
+          }
+        }
+
+        window.requestAnimationFrame(frame);
+      });
+    }
+
+    // Gửi thư + Chuỗi hoạt ảnh 4 bước
+    let isAnimatingSend = false;
+    if (letterForm) {
+      letterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isAnimatingSend) return;
+
+        const fromVal = (senderInput.value || '').trim();
+        const bodyVal = (messageInput.value || '').trim();
+        letterError.textContent = '';
+
+        if (!bodyVal) {
+          letterError.textContent = 'Bạn hãy nhập nội dung lời chúc trước khi gửi nhé!';
+          letterPaper.classList.remove('shake');
+          void letterPaper.offsetWidth;
+          letterPaper.classList.add('shake');
+          messageInput.focus();
+          return;
+        }
+
+        isAnimatingSend = true;
+        sendBtn.disabled = true;
+        sendBtn.classList.remove('btn-zoom');
+        void sendBtn.offsetWidth;
+        sendBtn.classList.add('btn-zoom');
+
+        // Lưu lời nhắn vào localStorage
+        const messages = readMessages();
+        const entry = {
+          id: Date.now(),
+          from: fromVal || 'Ẩn danh',
+          content: bodyVal,
+          createdAt: new Date().toISOString()
+        };
+        messages.push(entry);
+        writeMessages(messages);
+        updateAdminCount();
+
+        if (!prefersReducedMotion() && sendStage) {
+          // Chuẩn bị sân khấu hoạt ảnh
+          stagePaperFrom.textContent = `From: ${entry.from}`;
+          stagePaperText.textContent = entry.content;
+          stageEnvelope.style.transform = '';
+          stageEnvelope.style.opacity = '';
+          stageEnvelope.classList.remove('is-paper-in', 'is-closed');
+          stageBoxSlot.classList.remove('is-visible');
+          stageCarton.classList.remove('is-closed', 'is-wiggle');
+
+          await wait(160);
+          letterPaper.classList.add('is-sending');
+          stageCaption.textContent = 'Đang cho thư vào phong bì...';
+          sendStage.classList.add('is-active');
+          sendStage.setAttribute('aria-hidden', 'false');
+          lockScroll(true);
+
+          // Bước 1: Trượt giấy vào phong bì & đóng nắp + dấu trái tim
+          await wait(140);
+          stageEnvelope.classList.add('is-paper-in');
+          await wait(620);
+          stageEnvelope.classList.add('is-closed');
+          stageCaption.textContent = 'Niêm phong yêu thương...';
+
+          // Bước 2: Hiện hộp carton mở nắp phía dưới
+          await wait(380);
+          stageBoxSlot.classList.add('is-visible');
+          await wait(320);
+
+          // Bước 3: Phong bì bay cong vào trong hộp carton
+          stageCaption.textContent = 'Đang gửi vào hộp thư kỷ niệm...';
+          await flyEnvelopeToBox();
+
+          // Bước 4: Đóng nắp hộp, rung nhẹ và tỏa trái tim nhỏ
+          stageCarton.classList.add('is-closed', 'is-wiggle');
+          spawnHearts(stageBoxSlot, 6);
+          stageCaption.textContent = 'Đã gửi thành công!';
+          await wait(1150);
+
+          // Reset & tắt sân khấu
+          sendStage.classList.remove('is-active');
+          sendStage.setAttribute('aria-hidden', 'true');
+          lockScroll(false);
+          await wait(240);
+          letterPaper.classList.remove('is-sending');
+        }
+
+        letterForm.reset();
+        sendBtn.disabled = false;
+        isAnimatingSend = false;
+        showToast('Cảm ơn bạn đã gửi lời chúc đến Dấu ấn 60 năm!', 2800);
+      });
+    }
+
+    // Quản lý Modal dùng chung cho Login & Read
+    let modalLastFocus = null;
+    function openModal(modal, focusEl) {
+      if (!modal) return;
+      modalLastFocus = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      lockScroll(true);
+      if (focusEl) window.setTimeout(() => focusEl.focus({ preventScroll: true }), 60);
+    }
+
+    function closeModal(modal) {
+      if (!modal || !modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      lockScroll(false);
+      if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
+        modalLastFocus.focus({ preventScroll: true });
+      }
+    }
+
+    // Chuyển đổi chế độ Admin / Thoát chế độ Admin
+    function setAdminMode(isAdmin) {
+      document.body.classList.toggle('is-admin', isAdmin);
+      if (adminToggleBtn) {
+        adminToggleBtn.textContent = isAdmin ? 'Thoát chế độ Admin' : 'Log in';
+        adminToggleBtn.classList.toggle('btn--primary', !isAdmin);
+        adminToggleBtn.classList.toggle('btn--neutral', isAdmin);
+      }
+      if (mailIntroTitle && mailIntroSub) {
+        if (isAdmin) {
+          mailIntroTitle.textContent = 'Chế độ Admin đọc thư';
+          mailIntroSub.textContent = 'Chạm vào hộp thư để nhận ngẫu nhiên một lời nhắn kỷ niệm';
+        } else {
+          mailIntroTitle.textContent = 'Nhắn gửi yêu thương';
+          mailIntroSub.textContent = 'Viết đôi dòng kỷ niệm và lời chúc gửi về mái trường thân yêu';
+        }
+      }
+      updateAdminCount();
+    }
+
+    if (adminToggleBtn) {
+      adminToggleBtn.addEventListener('click', () => {
+        if (document.body.classList.contains('is-admin')) {
+          setAdminMode(false);
+          showToast('Đã thoát chế độ Admin', 2000);
+        } else {
+          loginError.textContent = '';
+          loginForm.reset();
+          openModal(loginModal, loginUser);
+        }
+      });
+    }
+
+    if (loginModal) {
+      loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal || e.target.closest('[data-modal-close]')) {
+          closeModal(loginModal);
+        }
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = (loginUser.value || '').trim();
+        const pass = loginPass.value || '';
+        if (user === ADMIN_USER && pass === ADMIN_PASS) {
+          loginError.textContent = '';
+          closeModal(loginModal);
+          setAdminMode(true);
+          showToast('Đăng nhập Admin thành công!', 2200);
+        } else {
+          loginError.textContent = 'Sai Username hoặc Password. Vui lòng thử lại.';
+          loginCard.classList.remove('shake');
+          void loginCard.offsetWidth;
+          loginCard.classList.add('shake');
+          loginPass.focus();
+        }
+      });
+    }
+
+    // Admin chạm vào hộp carton để mở ngẫu nhiên 1 bức thư
+    let currentMessageId = null;
+    if (adminBoxBtn) {
+      adminBoxBtn.addEventListener('click', async () => {
+        const msgs = readMessages();
+        if (!msgs.length) {
+          updateAdminCount();
+          adminCarton.classList.remove('is-wiggle');
+          void adminCarton.offsetWidth;
+          adminCarton.classList.add('is-wiggle');
+          showToast('Hiện chưa có lời nhắn mới', 2200);
+          return;
+        }
+
+        adminCarton.classList.remove('is-wiggle');
+        void adminCarton.offsetWidth;
+        adminCarton.classList.add('is-wiggle');
+        spawnHearts(adminBoxBtn, 6);
+
+        const picked = msgs[Math.floor(Math.random() * msgs.length)];
+        currentMessageId = picked.id;
+        readFrom.textContent = `From: ${picked.from || 'Ẩn danh'}`;
+        readDate.textContent = picked.createdAt ? `Gửi lúc ${formatTime(picked.createdAt)}` : '';
+        readContent.textContent = picked.content || '';
+        readCard.classList.remove('is-folding', 'is-fading');
+
+        await wait(prefersReducedMotion() ? 0 : 280);
+        openModal(readModal, btnReadDelete);
+      });
+    }
+
+    if (readModal) {
+      readModal.addEventListener('click', (e) => {
+        if (e.target === readModal || e.target.closest('[data-modal-close]')) {
+          closeModal(readModal);
+        }
+      });
+    }
+
+    // Nút "Xem sau": đóng thu gọn lại, giữ nguyên trong localStorage
+    if (btnReadLater) {
+      btnReadLater.addEventListener('click', () => {
+        if (prefersReducedMotion()) {
+          closeModal(readModal);
+          return;
+        }
+        readCard.classList.add('is-folding');
+        window.setTimeout(() => {
+          closeModal(readModal);
+          readCard.classList.remove('is-folding');
+        }, 420);
+      });
+    }
+
+    // Nút "Đã đọc": xóa lời nhắn khỏi localStorage
+    if (btnReadDelete) {
+      btnReadDelete.addEventListener('click', () => {
+        if (currentMessageId !== null) {
+          const remaining = readMessages().filter((m) => m.id !== currentMessageId);
+          writeMessages(remaining);
+          currentMessageId = null;
+        }
+        const finalize = () => {
+          closeModal(readModal);
+          readCard.classList.remove('is-fading');
+          updateAdminCount();
+        };
+        if (prefersReducedMotion()) {
+          finalize();
+          return;
+        }
+        readCard.classList.add('is-fading');
+        window.setTimeout(finalize, 460);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (loginModal && loginModal.classList.contains('is-open')) closeModal(loginModal);
+      if (readModal && readModal.classList.contains('is-open')) closeModal(readModal);
+    });
+
+    updateAdminCount();
+  }
+
+  /* =========================================================================
+     9. KHỞI CHẠY THEO TRANG
+     ========================================================================= */
+  document.addEventListener('DOMContentLoaded', () => {
+    applyImageConfig();
+    const page = document.body.dataset.page;
+    const lightbox = createLightbox();
+
+    if (page === 'index') initIndex(lightbox);
+    else if (page === 'album') initAlbum(lightbox);
+    else if (page === 'mailbox') initMailbox();
+  });
+})();

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hộp Thư Kỷ Niệm – Dấu Ấn 60 Năm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body data-page="mailbox">
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="ic-home" viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+      </symbol>
+      <symbol id="ic-medal" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="5"/>
+        <path d="M8.5 3h7L14 9.5h-4z"/>
+        <path d="M12 12l.7 1.4 1.5.2-1.1 1.1.3 1.5L12 15.5l-1.4.7.3-1.5-1.1-1.1 1.5-.2z"/>
+      </symbol>
+      <symbol id="ic-album" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+        <circle cx="8.5" cy="9.5" r="1.5"/>
+        <path d="M21 15l-4.5-4.5L7 20"/>
+      </symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3 7l9 6 9-6"/>
+      </symbol>
+      <symbol id="ic-heart" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/>
+      </symbol>
+      <symbol id="ic-back" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6"/>
+      </symbol>
+      <symbol id="ic-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="page page--mailbox">
+    <header class="topbar">
+      <a class="btn btn--primary btn-back" href="./index.html">
+        <svg class="icon" aria-hidden="true"><use href="#ic-back"/></svg>
+        <span>Quay lại trang chủ</span>
+      </a>
+      <button type="button" id="adminToggleBtn" class="btn btn--primary">Log in</button>
+    </header>
+
+    <main class="page-main">
+      <section class="mail-intro">
+        <h1 class="mail-intro__title" id="mailIntroTitle">Nhắn gửi yêu thương</h1>
+        <p class="mail-intro__sub" id="mailIntroSub">Viết đôi dòng kỷ niệm và lời chúc gửi về mái trường thân yêu</p>
+      </section>
+
+      <!-- Giao diện gửi thư -->
+      <section class="send-view" id="sendView" aria-label="Gửi lời chúc">
+        <form class="letter-form" id="letterForm" novalidate>
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-head">
+              <label class="letter-label" for="senderInput">From:</label>
+              <input id="senderInput" class="letter-from" type="text" maxlength="80" placeholder="Tên hoặc lớp của bạn..." autocomplete="name">
+            </div>
+            <label class="sr-only" for="messageInput">Nội dung lời nhắn</label>
+            <textarea id="messageInput" class="letter-body" maxlength="2000" placeholder="Viết lời chúc, kỷ niệm gửi tới thầy cô và bạn bè..."></textarea>
+            <p class="letter-sign">Dấu ấn 60 năm</p>
+          </div>
+          <p class="letter-error" id="letterError" role="alert"></p>
+          <button type="submit" id="sendBtn" class="btn btn--primary btn-send">Gửi</button>
+        </form>
+      </section>
+
+      <!-- Giao diện Admin đọc thư -->
+      <section class="admin-view" id="adminView" aria-label="Hộp thư Admin">
+        <div class="admin-card">
+          <h2 class="admin-title">Hộp thư kỷ niệm</h2>
+          <p class="admin-sub">Chạm vào hộp carton để mở ngẫu nhiên một lời nhắn đã gửi</p>
+          <div class="admin-count" id="adminCount">0 lời nhắn</div>
+
+          <button type="button" class="admin-box-btn" id="adminBoxBtn" aria-label="Mở ngẫu nhiên một lời nhắn trong hộp thư">
+            <span class="carton" id="adminCarton">
+              <svg class="carton-svg" viewBox="0 0 240 210" aria-hidden="true">
+                <rect class="carton-inner" x="30" y="72" width="180" height="32"/>
+                <g class="carton-letters">
+                  <g transform="translate(46 58) rotate(-10)">
+                    <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="5"/>
+                    <path class="carton-letter-line" d="M2 2l31 21L64 2"/>
+                    <circle class="carton-letter-heart" cx="33" cy="23" r="4"/>
+                  </g>
+                  <g transform="translate(92 48) rotate(5)">
+                    <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="5"/>
+                    <path class="carton-letter-line" d="M2 2l34 22L70 2"/>
+                    <circle class="carton-letter-heart" cx="36" cy="24" r="4.5"/>
+                  </g>
+                  <g transform="translate(132 58) rotate(12)">
+                    <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="5"/>
+                    <path class="carton-letter-line" d="M2 2l29 20L60 2"/>
+                    <circle class="carton-letter-heart" cx="31" cy="22" r="4"/>
+                  </g>
+                </g>
+                <rect class="carton-body" x="30" y="92" width="180" height="106" rx="8"/>
+                <rect class="carton-shade" x="30" y="92" width="180" height="12"/>
+                <rect class="carton-tape" x="108" y="92" width="24" height="20"/>
+                <path class="carton-heart" d="M120 172c-16-12-26-22-26-34a14 14 0 0 1 26-7.2A14 14 0 0 1 146 138c0 12-10 22-26 34z"/>
+                <path class="carton-flap carton-flap--l" d="M30 92h90v18H30z"/>
+                <path class="carton-flap carton-flap--r" d="M120 92h90v18h-90z"/>
+              </svg>
+            </span>
+          </button>
+
+          <p class="admin-empty" id="adminEmpty" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sân khấu hoạt ảnh gửi thư -->
+  <div id="sendStage" class="send-stage" aria-hidden="true">
+    <p class="stage-caption" id="stageCaption">Đang gấp thư...</p>
+
+    <div class="stage-envelope-slot">
+      <div class="envelope" id="stageEnvelope">
+        <svg class="env-layer env-back" viewBox="0 0 180 120" aria-hidden="true">
+          <rect x="1" y="1" width="178" height="118" rx="10"/>
+        </svg>
+        <svg class="env-layer env-flap" viewBox="0 0 180 120" aria-hidden="true">
+          <path d="M2 2l88 64L178 2z"/>
+        </svg>
+        <div class="env-paper">
+          <span class="env-paper__from" id="stagePaperFrom"></span>
+          <span class="env-paper__text" id="stagePaperText"></span>
+        </div>
+        <svg class="env-layer env-front" viewBox="0 0 180 120" aria-hidden="true">
+          <path d="M1 119V4l89 64 89-64v115a8 8 0 0 1-8 8H9a8 8 0 0 1-8-8z"/>
+        </svg>
+        <svg class="env-seal" aria-hidden="true"><use href="#ic-heart"/></svg>
+      </div>
+    </div>
+
+    <div class="stage-box-slot" id="stageBoxSlot">
+      <div class="carton" id="stageCarton">
+        <svg class="carton-svg" viewBox="0 0 240 210" aria-hidden="true">
+          <rect class="carton-inner" x="30" y="72" width="180" height="32"/>
+          <g class="carton-letters">
+            <g transform="translate(46 58) rotate(-10)">
+              <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="5"/>
+              <path class="carton-letter-line" d="M2 2l31 21L64 2"/>
+              <circle class="carton-letter-heart" cx="33" cy="23" r="4"/>
+            </g>
+            <g transform="translate(92 48) rotate(5)">
+              <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="5"/>
+              <path class="carton-letter-line" d="M2 2l34 22L70 2"/>
+              <circle class="carton-letter-heart" cx="36" cy="24" r="4.5"/>
+            </g>
+            <g transform="translate(132 58) rotate(12)">
+              <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="5"/>
+              <path class="carton-letter-line" d="M2 2l29 20L60 2"/>
+              <circle class="carton-letter-heart" cx="31" cy="22" r="4"/>
+            </g>
+          </g>
+          <rect class="carton-body" x="30" y="92" width="180" height="106" rx="8"/>
+          <rect class="carton-shade" x="30" y="92" width="180" height="12"/>
+          <rect class="carton-tape" x="108" y="92" width="24" height="20"/>
+          <path class="carton-heart" d="M120 172c-16-12-26-22-26-34a14 14 0 0 1 26-7.2A14 14 0 0 1 146 138c0 12-10 22-26 34z"/>
+          <path class="carton-flap carton-flap--l" d="M30 92h90v18H30z"/>
+          <path class="carton-flap carton-flap--r" d="M120 92h90v18h-90z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal đăng nhập Admin -->
+  <div id="loginModal" class="modal modal--soft" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-card modal-card--login" id="loginCard">
+      <button type="button" class="modal-close" data-modal-close aria-label="Đóng hộp đăng nhập">
+        <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+      <h2 id="loginTitle" class="modal-title">Đăng nhập Admin</h2>
+      <p class="login-note">Dành cho quản trị viên mở hộp thư kỷ niệm</p>
+      <form id="loginForm" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="loginUser">Username</label>
+          <input id="loginUser" class="form-input" type="email" autocomplete="username" placeholder="Nhập username">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="loginPass">Password</label>
+          <input id="loginPass" class="form-input" type="password" autocomplete="current-password" placeholder="Nhập password">
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal đọc thư (Admin) -->
+  <div id="readModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="readFrom" aria-hidden="true">
+    <div class="modal-card modal-card--letter" id="readCard">
+      <button type="button" class="modal-close" data-modal-close aria-label="Đóng bức thư">
+        <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
+      </button>
+      <div class="read-paper">
+        <p class="read-from" id="readFrom"></p>
+        <p class="read-date" id="readDate"></p>
+        <p class="read-content" id="readContent"></p>
+      </div>
+      <div class="read-actions">
+        <button type="button" id="btnReadDelete" class="btn btn--primary">Đã đọc</button>
+        <button type="button" id="btnReadLater" class="btn btn--secondary">Xem sau</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Thanh điều hướng cố định phía dưới -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <a class="nav-item" href="./index.html#hero">
+      <svg class="icon" aria-hidden="true"><use href="#ic-home"/></svg>
+      <span class="nav-label">Trang chủ</span>
+    </a>
+    <a class="nav-item" href="./index.html#vinh-danh">
+      <svg class="icon" aria-hidden="true"><use href="#ic-medal"/></svg>
+      <span class="nav-label">Vinh danh</span>
+    </a>
+    <a class="nav-item" href="./album.html">
+      <svg class="icon" aria-hidden="true"><use href="#ic-album"/></svg>
+      <span class="nav-label">Album</span>
+    </a>
+    <a class="nav-item active" href="./mailbox.html">
+      <svg class="icon" aria-hidden="true"><use href="#ic-mail"/></svg>
+      <span class="nav-label">Hộp thư</span>
+    </a>
+  </nav>
+</body>
+</html>
