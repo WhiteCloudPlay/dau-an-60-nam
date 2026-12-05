@@ -10,16 +10,16 @@
      ========================================================================= */
   const IMAGE_CONFIG = {
     // Ảnh trường học ở khối phải Hero (tỷ lệ 3:4)
-    school: './assets/images/Truong.jpg',
+    school: './assets/images/AnhTruong.jpg',
     // Ảnh tập thể lớp ở hàng giữa Hero (tỷ lệ 4:3)
     classGroup: './assets/images/AnhLop.jpg',
     // Avatar tròn góc trên trái Quote Card (tỷ lệ 1:1)
-    avatar: './assets/images/AvatarLop.png',
+    avatar: './assets/images/AvatarLop.jpg',
     // Logo trường hình tròn ở khu vực trung tâm Hero
     logo: './assets/images/logo.png',
     // Hai ảnh kỷ niệm ở hàng dưới Hero (tỷ lệ 4:3)
-    heroGallery1: './assets/images/hero-01.jpg',
-    heroGallery2: './assets/images/hero-02.jpg',
+    heroGallery1: './assets/images/pic1.jpg',
+    heroGallery2: './assets/images/pic2.jpg',
     // Ảnh PNG tách nền khu vực Lời tri ân (bó hoa & phong thư)
     tribute: './assets/images/anh-tri-an.png',
     // Ảnh PNG tách nền lá thư và bút lông vũ ở Footer
@@ -631,13 +631,16 @@
       });
     }
 
-    // Hiệu ứng gợn sáng khi chạm Logo trường
+    // Hiệu ứng gợn sáng khi chạm Logo trường (tham khảo mẫu logoRipple)
     const logoBtn = document.getElementById('logoBtn');
+    const logoRing = document.getElementById('logoRippleRing');
     if (logoBtn) {
       logoBtn.addEventListener('click', () => {
-        logoBtn.classList.remove('is-rippling');
-        void logoBtn.offsetWidth;
-        logoBtn.classList.add('is-rippling');
+        if (logoRing) {
+          logoRing.classList.remove('is-active');
+          void logoRing.offsetWidth;
+          logoRing.classList.add('is-active');
+        }
       });
     }
 

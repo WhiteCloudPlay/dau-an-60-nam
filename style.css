@@ -329,7 +329,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .title-line--3 { animation-delay: 0.6s; }
 
 .title-60 {
-  font-family: var(--f-display);
+  font-family: var(--f-bothering);
   font-weight: 700;
   font-size: calc(var(--W) * 0.19);
   line-height: 0.92;
@@ -385,7 +385,7 @@ label { -webkit-tap-highlight-color: transparent; }
   border-radius: 18px;
   box-shadow: 0 10px 24px rgba(47, 58, 85, 0.20);
 }
-.photo-frame--school > img { object-position: 74% 50%; }
+.photo-frame--school > img { object-position: 45% 50%; }
 
 .star--school-tl {
   width: 46px;
@@ -417,7 +417,7 @@ label { -webkit-tap-highlight-color: transparent; }
   position: relative;
   align-self: stretch;
   min-width: 0;
-  margin-top: calc(-1 * var(--hero-notch, 76px) + 28px);
+  margin-top: calc(-1 * var(--hero-notch, 76px) + 32px);
   display: flex;
   flex-direction: column;
   padding: 10px 10px 12px;
@@ -431,13 +431,13 @@ label { -webkit-tap-highlight-color: transparent; }
 .quote-madeby {
   position: absolute;
   top: 0;
-  right: 16px;
+  right: 14px;
   transform: translateY(-55%);
   padding-inline: 6px;
   background: var(--c-bg);
   font-family: var(--f-arnolde);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 21.5px;
   line-height: 1.2;
   color: var(--c-secondary);
   white-space: nowrap;
@@ -451,14 +451,14 @@ label { -webkit-tap-highlight-color: transparent; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
   margin: -2px 0 0 -2px;
   border-radius: 50%;
 }
 .photo-frame--avatar {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   border: 2px solid var(--c-surface);
   box-shadow: 0 2px 6px var(--c-shadow);
@@ -520,7 +520,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .class-wrap {
   position: relative;
   min-width: 0;
-  padding-top: 20px;
+  padding-top: 26px;
   opacity: 0;
   animation: fadeUp 0.8s var(--ease) 1.25s forwards;
 }
@@ -530,42 +530,51 @@ label { -webkit-tap-highlight-color: transparent; }
   border-radius: 16px;
   box-shadow: 0 8px 20px rgba(47, 58, 85, 0.15);
 }
+.star--class-tr { width: 24px; height: 24px; right: -8px; top: 14px; z-index: 2; }
+.star--class-bl { width: 20px; height: 20px; left: -8px; bottom: -8px; z-index: 2; }
 
 /* Logo + chữ chào mừng */
 .welcome {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 34px var(--pad) 8px;
+  padding: 28px var(--pad) 8px;
   background: var(--c-bg);
 }
-.logo-btn {
+.logo-wrap {
   position: relative;
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  padding: 12px;
-  background: var(--c-bg);
-  border: 2px solid var(--c-secondary);
-  box-shadow: 0 8px 22px var(--c-shadow);
-  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.logo-btn:active { transform: scale(0.97); }
-.logo-btn::after {
-  content: "";
+.logo-ripple-ring {
   position: absolute;
-  inset: -2px;
+  inset: 0;
   border-radius: 50%;
-  border: 2px solid var(--c-glow);
-  box-shadow: 0 0 0 0 var(--c-glow), 0 0 18px 6px var(--c-glow);
+  border: 2px solid var(--c-secondary);
   opacity: 0;
   pointer-events: none;
 }
-.logo-btn.is-rippling::after { animation: ripple 0.9s ease-out; }
-@keyframes ripple {
-  0% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.38); }
+.logo-ripple-ring.is-active {
+  animation: logoRipple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+@keyframes logoRipple {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+.logo-btn {
+  position: relative;
+  z-index: 2;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 10px;
+  background: var(--c-bg);
+  border: 2.5px solid var(--c-secondary);
+  box-shadow: 0 8px 20px var(--c-shadow);
+  transition: transform 0.2s ease;
+}
+.logo-btn:active { transform: scale(0.95); }
 .photo-frame--logo {
   width: 100%;
   height: 100%;
@@ -578,7 +587,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .welcome-arch {
   width: 100%;
   max-width: 340px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 .arch-svg {
   width: 100%;
@@ -590,11 +599,11 @@ label { -webkit-tap-highlight-color: transparent; }
   fill: var(--c-primary);
   font-family: var(--f-hero);
   font-weight: 800;
-  font-size: clamp(19px, 5.6vw, 23px);
+  font-size: clamp(19px, 5.4vw, 22px);
   letter-spacing: 1.2px;
 }
 .welcome-khoa {
-  margin: -36px 0 0; /* nằm gọn trong lòng vòm chữ NHIỆT LIỆT CHÀO MỪNG */
+  margin: -64px 0 0; /* nằm gọn trong lòng bán nguyệt NHIỆT LIỆT CHÀO MỪNG */
   text-align: center;
   font-family: var(--f-hero);
   font-weight: 800;
