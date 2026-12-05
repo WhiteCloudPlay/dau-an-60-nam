@@ -32,96 +32,54 @@
   };
 
   /* =========================================================================
-     2. DANH SÁCH CỰU HỌC SINH VINH DANH (Tên tự lấy từ tên file nếu bỏ trống)
-     Đặt ảnh chân dung thật vào ./assets/images/alumni/k31/ hoặc k32/
+     2. DANH SÁCH CỰU HỌC SINH VINH DANH (Ảnh từ Product/Webpics/Vinh Danh,
+        chức danh đối chiếu từ file Word KHOÁ 31.docx và KHOÁ 32.docx)
      ========================================================================= */
   const ALUMNI_DATA = {
     k31: [
       {
-        image: './assets/images/alumni/k31/Nguyen-Van-An.jpg',
-        name: 'Nguyễn Văn An',
-        job: 'Kỹ sư xây dựng',
-        className: '12A • K31 (1996-1999)',
-        bio: 'Cựu học sinh lớp 12A K31, hiện công tác trong lĩnh vực thiết kế và quản lý công trình hạ tầng, luôn tích cực kết nối các thế hệ học sinh.'
+        image: './assets/images/alumni/k31/pgs-ts-le-khai-hoa-12g.jpg',
+        name: 'PGS.TS Lê Khải Hòa',
+        job: 'Phó Giáo sư – Tiến sĩ • 12G',
+        className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1981',
+        bio: 'Chức vụ: Chủ nhiệm khoa'
       },
       {
-        image: './assets/images/alumni/k31/Tran-Thu-Ha.jpg',
-        name: 'Trần Thu Hà',
-        job: 'Giảng viên đại học',
-        className: '12B • K31 (1996-1999)',
-        bio: 'Tiếp nối ngọn lửa tri thức từ mái trường xưa, hiện là giảng viên chuyên ngành sư phạm và nghiên cứu giáo dục.'
+        image: './assets/images/alumni/k31/ts-nguyen-dang-tien-12g.jpg',
+        name: 'TS. Nguyễn Đăng Tiến',
+        job: 'Tiến sĩ • 12G',
+        className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1980',
+        bio: 'Chức vụ: Giảng viên, Trưởng khoa'
       },
       {
-        image: './assets/images/alumni/k31/Le-Minh-Duc.jpg',
-        name: 'Lê Minh Đức',
-        job: 'Bác sĩ chuyên khoa',
-        className: '12C • K31 (1996-1999)',
-        bio: 'Nhiều năm cống hiến trong ngành y tế và đồng hành cùng các chương trình thiện nguyện vì cộng đồng địa phương.'
-      },
-      {
-        image: './assets/images/alumni/k31/Pham-Ngoc-Lan.jpg',
-        name: 'Phạm Ngọc Lan',
-        job: 'Kiến trúc sư',
-        className: '12E • K31 (1996-1999)',
-        bio: 'Nhà sáng lập văn phòng kiến trúc, luôn trân trọng những ký ức thanh xuân tươi đẹp dưới hàng cây sân trường.'
-      },
-      {
-        image: './assets/images/alumni/k31/Hoang-Quoc-Bao.jpg',
-        name: 'Hoàng Quốc Bảo',
-        job: 'Chuyên gia tài chính',
-        className: '12G • K31 (1996-1999)',
-        bio: 'Trưởng nhóm tư vấn đầu tư doanh nghiệp, thành viên ban liên lạc cựu học sinh K31 tại các kỳ họp lớp.'
-      },
-      {
-        image: './assets/images/alumni/k31/Vu-Mai-Phuong.jpg',
-        name: 'Vũ Mai Phương',
-        job: 'Nhà báo – Biên tập viên',
-        className: '12H • K31 (1996-1999)',
-        bio: 'Tác giả nhiều phóng sự về giáo dục và ký ức học đường, góp phần lưu giữ câu chuyện 60 năm mái trường.'
+        image: './assets/images/alumni/k31/ts-nguyen-thi-thu-huong-12a.jpg',
+        name: 'TS. Nguyễn Thị Thu Hương',
+        job: 'Tiến sĩ • 12A',
+        className: 'Lớp 12A • K31 (1996-1999)',
+        bio: 'Cựu học sinh tiêu biểu Khóa 31 – Học vị: Tiến sĩ'
       }
     ],
     k32: [
       {
-        image: './assets/images/alumni/k32/Nguyen-Hoang-Nam.jpg',
-        name: 'Nguyễn Hoàng Nam',
-        job: 'Kỹ sư phần mềm',
-        className: 'A1 • K32 (1997-2000)',
-        bio: 'Cựu học sinh lớp A1 K32, hoạt động trong lĩnh vực công nghệ thông tin và chuyển đổi số giáo dục.'
+        image: './assets/images/alumni/k32/ts-le-thu-ha.jpg',
+        name: 'TS. Lê Thu Hà',
+        job: 'Tiến sĩ • K32',
+        className: 'K32 (1997-2000) • Sinh năm 1982',
+        bio: 'Chức vụ: Phó viện trưởng'
       },
       {
-        image: './assets/images/alumni/k32/Bui-Thanh-Tam.jpg',
-        name: 'Bùi Thanh Tâm',
-        job: 'Giáo viên THPT',
-        className: 'A3 • K32 (1997-2000)',
-        bio: 'Trở thành nhà giáo tiếp nối truyền thống dạy tốt – học tốt của các thầy cô đi trước.'
+        image: './assets/images/alumni/k32/ts-pham-thi-han.jpg',
+        name: 'TS. Phạm Thị Hân',
+        job: 'Tiến sĩ • K32',
+        className: 'K32 (1997-2000) • Sinh năm 1982',
+        bio: 'Chức vụ: Phó trưởng khoa'
       },
       {
-        image: './assets/images/alumni/k32/Do-Khanh-Linh.jpg',
-        name: 'Đỗ Khánh Linh',
-        job: 'Dược sĩ lâm sàng',
-        className: 'A5 • K32 (1997-2000)',
-        bio: 'Công tác tại bệnh viện tuyến đầu và thường xuyên tham gia các hoạt động tri ân thầy cô.'
-      },
-      {
-        image: './assets/images/alumni/k32/Ngo-Tuan-Anh.jpg',
-        name: 'Ngô Tuấn Anh',
-        job: 'Quản lý doanh nghiệp',
-        className: 'A6 • K32 (1997-2000)',
-        bio: 'Đồng hành cùng quỹ khuyến học dành cho các em học sinh vượt khó của trường.'
-      },
-      {
-        image: './assets/images/alumni/k32/Dang-Thuy-Duong.jpg',
-        name: 'Đặng Thùy Dương',
-        job: 'Nhà thiết kế đồ họa',
-        className: 'B5 • K32 (1997-2000)',
-        bio: 'Phụ trách nhiều ấn phẩm kỷ niệm và thiết kế lưu bút cho tập thể cựu học sinh K32.'
-      },
-      {
-        image: './assets/images/alumni/k32/Trinh-Quang-Huy.jpg',
-        name: 'Trịnh Quang Huy',
-        job: 'Giảng viên Ngoại ngữ',
-        className: 'B6 • K32 (1997-2000)',
-        bio: 'Hơn 20 năm gắn bó với sự nghiệp trồng người và các hoạt động giao lưu cựu học sinh.'
+        image: './assets/images/alumni/k32/ts-nguyen-thi-hong-anh.jpg',
+        name: 'TS. Nguyễn Thị Hồng Ánh',
+        job: 'Tiến sĩ • K32',
+        className: 'K32 (1997-2000)',
+        bio: 'Cựu học sinh tiêu biểu Khóa 32 – Học vị: Tiến sĩ'
       }
     ]
   };
@@ -757,13 +715,13 @@
       });
     }
 
-    // Dựng 2 dải Vinh danh Cựu học sinh (Auto-scroll + Vuốt vô tận 2 chiều)
-    function initHonorTrack(trackEl, list, speedPxPerFrame) {
+    // Dựng 2 dải Vinh danh Cựu học sinh (Auto-scroll phải -> trái + Vuốt vô tận 2 chiều)
+    function initHonorTrack(trackEl, list, speedPxPerSec) {
       if (!trackEl || !Array.isArray(list) || !list.length) return;
 
-      // Nhân 3 lần danh sách để vuốt vô tận mượt cả trái & phải
+      // Nhân 4 lần danh sách để vuốt vô tận mượt cả trái & phải dù có ít thẻ
       const fragment = document.createDocumentFragment();
-      for (let copy = 0; copy < 3; copy++) {
+      for (let copy = 0; copy < 4; copy++) {
         list.forEach((person, idx) => {
           const name = person.name || nameFromPath(person.image);
           const card = document.createElement('button');
@@ -806,6 +764,7 @@
       let startScroll = 0;
       let dragDistance = 0;
       let modalPaused = false;
+      let lastTime = performance.now();
 
       function measureLoop() {
         const cards = trackEl.querySelectorAll('.alumni-card');
@@ -837,25 +796,20 @@
           resumeTimer = window.setTimeout(() => {
             if (!modalPaused && !isDragging) {
               virtualLeft = trackEl.scrollLeft;
+              lastTime = performance.now();
               paused = false;
             }
           }, delayMs);
         }
       }
 
-      // Auto-scroll bằng requestAnimationFrame (tương thích vuốt tay 100%)
-      let inView = true;
-      if ('IntersectionObserver' in window) {
-        const trackObs = new IntersectionObserver(
-          (entries) => { inView = entries[0].isIntersecting; },
-          { threshold: 0.05 }
-        );
-        trackObs.observe(trackEl);
-      }
-
-      function tick() {
-        if (!paused && !modalPaused && !isDragging && inView && !prefersReducedMotion() && singleWidth > 0) {
-          virtualLeft += speedPxPerFrame;
+      // Auto-scroll bằng requestAnimationFrame với delta-time (chạy phải -> trái mượt 60fps)
+      function tick(now) {
+        const dt = Math.min(50, Math.max(0, now - lastTime));
+        lastTime = now;
+        if (!singleWidth) measureLoop();
+        if (!document.hidden && !paused && !modalPaused && !isDragging && singleWidth > 0) {
+          virtualLeft += (speedPxPerSec * dt) / 1000;
           trackEl.scrollLeft = virtualLeft;
           if (Math.abs(trackEl.scrollLeft - virtualLeft) > 4) {
             virtualLeft = trackEl.scrollLeft;
@@ -926,15 +880,20 @@
         });
       });
 
+      if (window.ResizeObserver) {
+        new ResizeObserver(measureLoop).observe(trackEl);
+      }
       window.requestAnimationFrame(() => {
         measureLoop();
+        lastTime = performance.now();
         window.requestAnimationFrame(tick);
       });
       window.addEventListener('resize', measureLoop);
     }
 
-    initHonorTrack(document.querySelector('[data-honor-track="k31"]'), ALUMNI_DATA.k31, 0.55);
-    initHonorTrack(document.querySelector('[data-honor-track="k32"]'), ALUMNI_DATA.k32, 0.42);
+    // 2 dải chạy 2 tốc độ khác nhau (px/giây) từ phải sang trái để tự nhiên
+    initHonorTrack(document.querySelector('[data-honor-track="k31"]'), ALUMNI_DATA.k31, 58);
+    initHonorTrack(document.querySelector('[data-honor-track="k32"]'), ALUMNI_DATA.k32, 38);
 
     // Hiệu ứng Zoom in 25% rồi nhỏ lại cho cuốn sổ Album trước khi chuyển trang
     document.querySelectorAll('[data-album-link]').forEach((link) => {
