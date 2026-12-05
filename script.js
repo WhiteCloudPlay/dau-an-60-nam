@@ -42,7 +42,7 @@
         name: 'PGS.TS Lê Khải Hòa',
         job: 'Phó Giáo sư – Tiến sĩ • 12G',
         className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Chủ nhiệm khoa'
+        bio: 'Chủ nhiệm khoa, Phó Giáo Sư, Tiến Sĩ'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-dang-tien-12g.jpg',
@@ -56,7 +56,7 @@
         name: 'TS. Nguyễn Thị Thu Phương',
         job: 'Tiến sĩ • 12A',
         className: 'Lớp 12A • K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Giảng viên'
+        bio: 'Giảng viên, Tiến sĩ ĐH Công Nghiệp HN'
       }
     ],
     k32: [
@@ -826,11 +826,11 @@
 
       trackEl.addEventListener('touchend', () => {
         normalizeInfinite();
-        pauseAndScheduleResume(1000);
+        pauseAndScheduleResume(700);
       }, { passive: true });
 
       trackEl.addEventListener('touchcancel', () => {
-        pauseAndScheduleResume(1000);
+        pauseAndScheduleResume(700);
       }, { passive: true });
 
       trackEl.addEventListener('scroll', () => {
@@ -859,7 +859,7 @@
         if (!isDragging) return;
         isDragging = false;
         trackEl.classList.remove('is-dragging');
-        pauseAndScheduleResume(1000);
+        pauseAndScheduleResume(700);
       });
 
       trackEl.addEventListener('click', (e) => {
@@ -876,7 +876,7 @@
         pauseAndScheduleResume();
         openAlumniModal(person, () => {
           modalPaused = false;
-          pauseAndScheduleResume(1000);
+          pauseAndScheduleResume(700);
         });
       });
 
