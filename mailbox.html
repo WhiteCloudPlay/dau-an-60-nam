@@ -74,6 +74,44 @@
           <p class="letter-error" id="letterError" role="alert"></p>
           <button type="submit" id="sendBtn" class="btn btn--primary btn-send">Gửi</button>
         </form>
+
+        <!-- Giao diện cố định sau khi thiết bị đã gửi thư (mỗi máy 1 lần) -->
+        <div class="sent-view" id="sentView" aria-live="polite">
+          <div class="sent-box-wrap" id="sentBoxWrap">
+            <div class="carton carton--sent">
+              <svg class="carton-svg" viewBox="0 0 240 210" aria-hidden="true">
+                <rect class="carton-inner" x="30" y="72" width="180" height="34" rx="4"/>
+                <g class="carton-letters">
+                  <g transform="translate(42 54) rotate(-11)">
+                    <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l30 21L63 3"/>
+                    <path class="carton-letter-heart" d="M33 30c-3.5-2.6-6-4.8-6-7.5a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 2.7-2.5 4.9-6 7.5z"/>
+                  </g>
+                  <g transform="translate(88 42) rotate(4)">
+                    <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l33 22L69 3"/>
+                    <path class="carton-letter-heart" d="M36 32c-3.8-2.8-6.4-5.2-6.4-8a3.4 3.4 0 0 1 6.4-1.6 3.4 3.4 0 0 1 6.4 1.6c0 2.8-2.6 5.2-6.4 8z"/>
+                  </g>
+                  <g transform="translate(134 56) rotate(12)">
+                    <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l28 20L59 3"/>
+                    <path class="carton-letter-heart" d="M31 28c-3.2-2.4-5.4-4.4-5.4-6.9a2.9 2.9 0 0 1 5.4-1.4 2.9 2.9 0 0 1 5.4 1.4c0 2.5-2.2 4.5-5.4 6.9z"/>
+                  </g>
+                </g>
+                <rect class="carton-body" x="30" y="92" width="180" height="106" rx="10"/>
+                <rect class="carton-shade" x="30" y="92" width="180" height="12"/>
+                <rect class="carton-tape" x="108" y="92" width="24" height="20" rx="2"/>
+                <path class="carton-heart" d="M120 176c-19-14.5-31-26-31-40a16.5 16.5 0 0 1 31-8.5 16.5 16.5 0 0 1 31 8.5c0 14-12 25.5-31 40z"/>
+                <path class="carton-flap carton-flap--l" d="M30 92h90v18H30z"/>
+                <path class="carton-flap carton-flap--r" d="M120 92h90v18h-90z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sent-notice">
+            <p class="sent-notice__title" id="sentNoticeTitle">Cảm ơn bạn đã gửi lời chúc!</p>
+            <p class="sent-notice__sub" id="sentNoticeSub">Đã gửi thư, bạn chỉ được gửi tối đa 1 lần</p>
+          </div>
+        </div>
       </section>
 
       <!-- Giao diện Admin đọc thư -->
@@ -86,28 +124,28 @@
           <button type="button" class="admin-box-btn" id="adminBoxBtn" aria-label="Mở ngẫu nhiên một lời nhắn trong hộp thư">
             <span class="carton" id="adminCarton">
               <svg class="carton-svg" viewBox="0 0 240 210" aria-hidden="true">
-                <rect class="carton-inner" x="30" y="72" width="180" height="32"/>
+                <rect class="carton-inner" x="30" y="72" width="180" height="34" rx="4"/>
                 <g class="carton-letters">
-                  <g transform="translate(46 58) rotate(-10)">
-                    <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="5"/>
-                    <path class="carton-letter-line" d="M2 2l31 21L64 2"/>
-                    <circle class="carton-letter-heart" cx="33" cy="23" r="4"/>
+                  <g transform="translate(42 54) rotate(-11)">
+                    <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l30 21L63 3"/>
+                    <path class="carton-letter-heart" d="M33 30c-3.5-2.6-6-4.8-6-7.5a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 2.7-2.5 4.9-6 7.5z"/>
                   </g>
-                  <g transform="translate(92 48) rotate(5)">
-                    <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="5"/>
-                    <path class="carton-letter-line" d="M2 2l34 22L70 2"/>
-                    <circle class="carton-letter-heart" cx="36" cy="24" r="4.5"/>
+                  <g transform="translate(88 42) rotate(4)">
+                    <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l33 22L69 3"/>
+                    <path class="carton-letter-heart" d="M36 32c-3.8-2.8-6.4-5.2-6.4-8a3.4 3.4 0 0 1 6.4-1.6 3.4 3.4 0 0 1 6.4 1.6c0 2.8-2.6 5.2-6.4 8z"/>
                   </g>
-                  <g transform="translate(132 58) rotate(12)">
-                    <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="5"/>
-                    <path class="carton-letter-line" d="M2 2l29 20L60 2"/>
-                    <circle class="carton-letter-heart" cx="31" cy="22" r="4"/>
+                  <g transform="translate(134 56) rotate(12)">
+                    <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="6"/>
+                    <path class="carton-letter-line" d="M3 3l28 20L59 3"/>
+                    <path class="carton-letter-heart" d="M31 28c-3.2-2.4-5.4-4.4-5.4-6.9a2.9 2.9 0 0 1 5.4-1.4 2.9 2.9 0 0 1 5.4 1.4c0 2.5-2.2 4.5-5.4 6.9z"/>
                   </g>
                 </g>
-                <rect class="carton-body" x="30" y="92" width="180" height="106" rx="8"/>
+                <rect class="carton-body" x="30" y="92" width="180" height="106" rx="10"/>
                 <rect class="carton-shade" x="30" y="92" width="180" height="12"/>
-                <rect class="carton-tape" x="108" y="92" width="24" height="20"/>
-                <path class="carton-heart" d="M120 172c-16-12-26-22-26-34a14 14 0 0 1 26-7.2A14 14 0 0 1 146 138c0 12-10 22-26 34z"/>
+                <rect class="carton-tape" x="108" y="92" width="24" height="20" rx="2"/>
+                <path class="carton-heart" d="M120 176c-19-14.5-31-26-31-40a16.5 16.5 0 0 1 31-8.5 16.5 16.5 0 0 1 31 8.5c0 14-12 25.5-31 40z"/>
                 <path class="carton-flap carton-flap--l" d="M30 92h90v18H30z"/>
                 <path class="carton-flap carton-flap--r" d="M120 92h90v18h-90z"/>
               </svg>
@@ -146,28 +184,28 @@
     <div class="stage-box-slot" id="stageBoxSlot">
       <div class="carton" id="stageCarton">
         <svg class="carton-svg" viewBox="0 0 240 210" aria-hidden="true">
-          <rect class="carton-inner" x="30" y="72" width="180" height="32"/>
+          <rect class="carton-inner" x="30" y="72" width="180" height="34" rx="4"/>
           <g class="carton-letters">
-            <g transform="translate(46 58) rotate(-10)">
-              <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="5"/>
-              <path class="carton-letter-line" d="M2 2l31 21L64 2"/>
-              <circle class="carton-letter-heart" cx="33" cy="23" r="4"/>
+            <g transform="translate(42 54) rotate(-11)">
+              <rect class="carton-letter" x="0" y="0" width="66" height="44" rx="6"/>
+              <path class="carton-letter-line" d="M3 3l30 21L63 3"/>
+              <path class="carton-letter-heart" d="M33 30c-3.5-2.6-6-4.8-6-7.5a3.2 3.2 0 0 1 6-1.5 3.2 3.2 0 0 1 6 1.5c0 2.7-2.5 4.9-6 7.5z"/>
             </g>
-            <g transform="translate(92 48) rotate(5)">
-              <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="5"/>
-              <path class="carton-letter-line" d="M2 2l34 22L70 2"/>
-              <circle class="carton-letter-heart" cx="36" cy="24" r="4.5"/>
+            <g transform="translate(88 42) rotate(4)">
+              <rect class="carton-letter carton-letter--alt" x="0" y="0" width="72" height="48" rx="6"/>
+              <path class="carton-letter-line" d="M3 3l33 22L69 3"/>
+              <path class="carton-letter-heart" d="M36 32c-3.8-2.8-6.4-5.2-6.4-8a3.4 3.4 0 0 1 6.4-1.6 3.4 3.4 0 0 1 6.4 1.6c0 2.8-2.6 5.2-6.4 8z"/>
             </g>
-            <g transform="translate(132 58) rotate(12)">
-              <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="5"/>
-              <path class="carton-letter-line" d="M2 2l29 20L60 2"/>
-              <circle class="carton-letter-heart" cx="31" cy="22" r="4"/>
+            <g transform="translate(134 56) rotate(12)">
+              <rect class="carton-letter" x="0" y="0" width="62" height="42" rx="6"/>
+              <path class="carton-letter-line" d="M3 3l28 20L59 3"/>
+              <path class="carton-letter-heart" d="M31 28c-3.2-2.4-5.4-4.4-5.4-6.9a2.9 2.9 0 0 1 5.4-1.4 2.9 2.9 0 0 1 5.4 1.4c0 2.5-2.2 4.5-5.4 6.9z"/>
             </g>
           </g>
-          <rect class="carton-body" x="30" y="92" width="180" height="106" rx="8"/>
+          <rect class="carton-body" x="30" y="92" width="180" height="106" rx="10"/>
           <rect class="carton-shade" x="30" y="92" width="180" height="12"/>
-          <rect class="carton-tape" x="108" y="92" width="24" height="20"/>
-          <path class="carton-heart" d="M120 172c-16-12-26-22-26-34a14 14 0 0 1 26-7.2A14 14 0 0 1 146 138c0 12-10 22-26 34z"/>
+          <rect class="carton-tape" x="108" y="92" width="24" height="20" rx="2"/>
+          <path class="carton-heart" d="M120 176c-19-14.5-31-26-31-40a16.5 16.5 0 0 1 31-8.5 16.5 16.5 0 0 1 31 8.5c0 14-12 25.5-31 40z"/>
           <path class="carton-flap carton-flap--l" d="M30 92h90v18H30z"/>
           <path class="carton-flap carton-flap--r" d="M120 92h90v18h-90z"/>
         </svg>

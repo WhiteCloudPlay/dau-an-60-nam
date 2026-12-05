@@ -438,13 +438,13 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .quote-card {
   position: relative;
-  align-self: stretch;
+  align-self: end;
   min-width: 0;
-  margin-top: calc(-1 * var(--hero-notch, 76px) + 32px);
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 12px;
+  padding: 12px 12px max(12px, calc(var(--photo-w) * 0.375 - 27px));
   border: 1.5px solid var(--c-secondary);
   border-radius: 22px;
   background: var(--c-bg);
@@ -581,11 +581,14 @@ label { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 .logo-ripple-ring.is-active {
-  animation: logoRipple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: logoRipple 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.logo-ripple-ring--2.is-active {
+  animation-delay: 0.18s;
 }
 @keyframes logoRipple {
-  0% { transform: scale(1); opacity: 0.75; }
-  100% { transform: scale(1.42); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.65); opacity: 0; }
 }
 .logo-btn {
   position: relative;
@@ -599,7 +602,15 @@ label { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 6px 16px var(--c-shadow);
   transition: transform 0.2s ease;
 }
-.logo-btn:active { transform: scale(0.95); }
+.logo-btn:active { transform: scale(0.8); }
+.logo-btn.is-bouncing {
+  animation: logoBounceShrink 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes logoBounceShrink {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
 .photo-frame--logo {
   width: 100%;
   height: 100%;
@@ -1143,7 +1154,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .thanks-text {
   margin: 10px 0;
   font-weight: 700;
-  font-size: clamp(9.5px, 2.6vw, 11px);
+  font-size: clamp(10.5px, 2.9vw, 12.2px);
   line-height: 1.5;
   letter-spacing: 0.08em;
   color: var(--c-primary);
@@ -1746,8 +1757,140 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 
 /* =========================================================================
-   18. MAILBOX.HTML
+   18. MAILBOX.HTML (Tông hồng pastel dễ thương cho cả Người gửi & Admin)
    ========================================================================= */
+body[data-page="mailbox"] {
+  --c-bg: #FFF4F7;
+  --c-surface: #FFE6EE;
+  --c-primary: #C95B82;
+  --c-secondary: #E08AA8;
+  --c-neutral: #8F6374;
+  --c-text-dark: #5A3343;
+  --c-border: #F2C4D4;
+  --c-border-soft: rgba(201, 91, 130, 0.18);
+  --c-glass: rgba(255, 244, 247, 0.90);
+  --c-shadow: rgba(201, 91, 130, 0.14);
+  --c-shadow-strong: rgba(201, 91, 130, 0.24);
+  --c-glow: rgba(224, 138, 168, 0.42);
+  background: #FCEBF0;
+}
+body[data-page="mailbox"] .btn--primary {
+  background: #D46A90;
+  border-color: #C95B82;
+  color: #FFFFFF;
+}
+body[data-page="mailbox"] .btn--primary:hover { background: #C2537B; }
+body[data-page="mailbox"] .btn--secondary {
+  background: #E89AB5;
+  border-color: #DC82A1;
+  color: #FFFFFF;
+}
+body[data-page="mailbox"] .btn--secondary:hover { background: #D46A90; }
+body[data-page="mailbox"] .btn--neutral {
+  background: #B57A92;
+  border-color: #A26780;
+  color: #FFFFFF;
+}
+body[data-page="mailbox"] .btn--neutral:hover { background: #9B5F78; }
+
+/* Thông báo nổi bật màu trắng viền hồng đậm để Admin & người đọc dễ chú ý */
+body[data-page="mailbox"] .toast {
+  background: #FFFFFF;
+  color: #8E2448;
+  border: 2px solid #D94E78;
+  box-shadow: 0 12px 28px rgba(180, 56, 98, 0.28);
+}
+
+body[data-page="mailbox"] .letter-paper {
+  background: linear-gradient(180deg, #FFFBFD 0%, #FFF0F5 100%) !important;
+  border: 1.5px solid #F2C4D4;
+}
+body[data-page="mailbox"] .letter-paper::before {
+  border-color: rgba(224, 138, 168, 0.35);
+}
+body[data-page="mailbox"] .send-stage {
+  background: rgba(255, 244, 247, 0.96);
+}
+body[data-page="mailbox"] .env-seal { fill: #E53E51; }
+body[data-page="mailbox"] .carton-inner { fill: #A6754B; }
+body[data-page="mailbox"] .carton-body { fill: #E7BF96; stroke: #C9986B; stroke-width: 1.5; }
+body[data-page="mailbox"] .carton-shade { fill: #B88659; opacity: 0.28; }
+body[data-page="mailbox"] .carton-tape { fill: #F7E4CE; opacity: 0.7; }
+body[data-page="mailbox"] .carton-flap { fill: #D9AD82; stroke: #BA8B5F; stroke-width: 1.2; }
+body[data-page="mailbox"] .carton-heart { fill: #E53E51; }
+body[data-page="mailbox"] .carton-letter { fill: #FFFBFD; stroke: #E08AA8; stroke-width: 1.3; }
+body[data-page="mailbox"] .carton-letter--alt { fill: #FFE4EE; }
+body[data-page="mailbox"] .carton-letter-line { stroke: #E08AA8; }
+body[data-page="mailbox"] .carton-letter-heart { fill: #E53E51; }
+body[data-page="mailbox"] .heart-particle { fill: #E53E51; }
+body[data-page="mailbox"] .read-paper {
+  background: #FFFBFD;
+  border-color: #F2C4D4;
+}
+body[data-page="mailbox"] .modal-close {
+  background: #D46A90;
+  color: #FFFFFF;
+}
+body[data-page="mailbox"] .admin-count,
+body[data-page="mailbox"] .admin-empty {
+  background: #FFFFFF;
+  color: #8E2448;
+  border: 1.5px solid #F0B6C9;
+  border-radius: 999px;
+}
+body[data-page="mailbox"] .admin-empty {
+  padding: 6px 14px;
+}
+body[data-page="mailbox"] .admin-empty:empty {
+  display: none;
+}
+
+/* Giao diện cố định sau khi gửi thư (mỗi máy chỉ gửi 1 lần) */
+.sent-view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px 26px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 24px;
+  background: var(--c-surface);
+  box-shadow: 0 10px 24px var(--c-shadow);
+  text-align: center;
+}
+body.is-sent .letter-form { display: none; }
+body.is-sent .sent-view { display: flex; }
+.sent-box-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.carton--sent {
+  width: 240px;
+}
+.sent-notice {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #D94E78;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(180, 56, 98, 0.16);
+}
+.sent-notice__title {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #8E2448;
+}
+.sent-notice__sub {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #A14A68;
+}
 .mail-intro {
   padding: 18px var(--pad) 6px;
   text-align: center;

@@ -589,16 +589,21 @@
       });
     }
 
-    // Hiệu ứng gợn sáng khi chạm Logo trường (tham khảo mẫu logoRipple)
+    // Hiệu ứng thu nhỏ 20% rồi bật về kích thước cũ + vòng sóng kép khi chạm Logo trường
     const logoBtn = document.getElementById('logoBtn');
     const logoRing = document.getElementById('logoRippleRing');
+    const logoRing2 = document.getElementById('logoRippleRing2');
     if (logoBtn) {
       logoBtn.addEventListener('click', () => {
-        if (logoRing) {
-          logoRing.classList.remove('is-active');
-          void logoRing.offsetWidth;
-          logoRing.classList.add('is-active');
-        }
+        logoBtn.classList.remove('is-bouncing');
+        void logoBtn.offsetWidth;
+        logoBtn.classList.add('is-bouncing');
+        [logoRing, logoRing2].forEach((ring) => {
+          if (!ring) return;
+          ring.classList.remove('is-active');
+          void ring.offsetWidth;
+          ring.classList.add('is-active');
+        });
       });
     }
 
@@ -1203,6 +1208,7 @@
      ========================================================================= */
   function initMailbox() {
     const STORAGE_KEY = 'k60_mailbox_messages';
+    const SENT_KEY = 'k60_mailbox_sent';
     const ADMIN_USER = 'admin1201@cloud.com';
     const ADMIN_PASS = 'cloud1201k10';
 
@@ -1212,6 +1218,8 @@
     const messageInput = document.getElementById('messageInput');
     const letterError = document.getElementById('letterError');
     const sendBtn = document.getElementById('sendBtn');
+    const sentNoticeTitle = document.getElementById('sentNoticeTitle');
+    const sentNoticeSub = document.getElementById('sentNoticeSub');
 
     const sendStage = document.getElementById('sendStage');
     const stageCaption = document.getElementById('stageCaption');
@@ -1265,6 +1273,38 @@
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch (err) {
         console.warn('[Mailbox] Không lưu được localStorage:', err);
+      }
+    }
+
+    function hasSentOnDevice() {
+      try {
+        return window.localStorage.getItem(SENT_KEY) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function markSentOnDevice() {
+      try {
+        window.localStorage.setItem(SENT_KEY, '1');
+      } catch (err) {
+        console.warn('[Mailbox] Không lưu được trạng thái đã gửi:', err);
+      }
+    }
+
+    function applySentState(isReturning) {
+      const sent = hasSentOnDevice();
+      document.body.classList.toggle('is-sent', sent);
+      if (!sent) return;
+      if (sentNoticeTitle) {
+        sentNoticeTitle.textContent = isReturning
+          ? 'Hộp thư kỷ niệm đã nhận lời chúc của bạn'
+          : 'Cảm ơn bạn đã gửi lời chúc!';
+      }
+      if (sentNoticeSub) {
+        sentNoticeSub.textContent = isReturning
+          ? 'Đã gửi thư, bạn chỉ được gửi tối đa 1 lần'
+          : 'Lời nhắn của bạn đã được cất giữ trong hộp thư kỷ niệm 60 năm.';
       }
     }
 
@@ -1341,12 +1381,16 @@
       });
     }
 
-    // Gửi thư + Chuỗi hoạt ảnh 4 bước
+    // Gửi thư + Chuỗi hoạt ảnh mở thùng carton, rơi cong vào hộp & tỏa trái tim (mỗi máy 1 lần)
     let isAnimatingSend = false;
     if (letterForm) {
       letterForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (isAnimatingSend) return;
+        if (hasSentOnDevice()) {
+          applySentState(true);
+          return;
+        }
 
         const fromVal = (senderInput.value || '').trim();
         const bodyVal = (messageInput.value || '').trim();
@@ -1367,7 +1411,7 @@
         void sendBtn.offsetWidth;
         sendBtn.classList.add('btn-zoom');
 
-        // Lưu lời nhắn vào localStorage
+        // Lưu lời nhắn và đánh dấu máy này đã gửi
         const messages = readMessages();
         const entry = {
           id: Date.now(),
@@ -1377,59 +1421,56 @@
         };
         messages.push(entry);
         writeMessages(messages);
+        markSentOnDevice();
         updateAdminCount();
 
         if (!prefersReducedMotion() && sendStage) {
-          // Chuẩn bị sân khấu hoạt ảnh
+          // Chuẩn bị sân khấu hoạt ảnh với thùng carton mở sẵn bên dưới
           stagePaperFrom.textContent = `From: ${entry.from}`;
           stagePaperText.textContent = entry.content;
           stageEnvelope.style.transform = '';
           stageEnvelope.style.opacity = '';
           stageEnvelope.classList.remove('is-paper-in', 'is-closed');
-          stageBoxSlot.classList.remove('is-visible');
           stageCarton.classList.remove('is-closed', 'is-wiggle');
+          stageBoxSlot.classList.add('is-visible');
 
-          await wait(160);
+          await wait(140);
           letterPaper.classList.add('is-sending');
-          stageCaption.textContent = 'Đang cho thư vào phong bì...';
+          stageCaption.textContent = 'Đang gấp gọn lời nhắn gửi vào hộp...';
           sendStage.classList.add('is-active');
           sendStage.setAttribute('aria-hidden', 'false');
           lockScroll(true);
 
-          // Bước 1: Trượt giấy vào phong bì & đóng nắp + dấu trái tim
+          // Bước 1: Lời nhắn thu vào phong bì nhỏ & niêm phong trái tim
           await wait(140);
           stageEnvelope.classList.add('is-paper-in');
-          await wait(620);
+          await wait(560);
           stageEnvelope.classList.add('is-closed');
-          stageCaption.textContent = 'Niêm phong yêu thương...';
+          stageCaption.textContent = 'Đang gửi vào hộp carton kỷ niệm...';
 
-          // Bước 2: Hiện hộp carton mở nắp phía dưới
-          await wait(380);
-          stageBoxSlot.classList.add('is-visible');
-          await wait(320);
-
-          // Bước 3: Phong bì bay cong vào trong hộp carton
-          stageCaption.textContent = 'Đang gửi vào hộp thư kỷ niệm...';
+          // Bước 2: Chuyển động cong rơi vào trong thùng carton đang mở
+          await wait(240);
           await flyEnvelopeToBox();
 
-          // Bước 4: Đóng nắp hộp, rung nhẹ và tỏa trái tim nhỏ
-          stageCarton.classList.add('is-closed', 'is-wiggle');
-          spawnHearts(stageBoxSlot, 6);
-          stageCaption.textContent = 'Đã gửi thành công!';
-          await wait(1150);
+          // Bước 3: Thùng carton rung nhẹ & tỏa các hình trái tim nhỏ
+          stageCarton.classList.add('is-wiggle');
+          spawnHearts(stageBoxSlot, 8);
+          stageCaption.textContent = 'Cảm ơn bạn đã gửi lời chúc yêu thương!';
+          await wait(1250);
 
-          // Reset & tắt sân khấu
+          // Tắt sân khấu & giữ nguyên màn hình cố định tại thùng carton
           sendStage.classList.remove('is-active');
           sendStage.setAttribute('aria-hidden', 'true');
           lockScroll(false);
-          await wait(240);
+          await wait(200);
           letterPaper.classList.remove('is-sending');
         }
 
         letterForm.reset();
         sendBtn.disabled = false;
         isAnimatingSend = false;
-        showToast('Cảm ơn bạn đã gửi lời chúc đến Dấu ấn 60 năm!', 2800);
+        applySentState(false);
+        showToast('Cảm ơn bạn đã gửi lời chúc yêu thương đến Dấu ấn 60 năm!', 3600);
       });
     }
 
@@ -1598,6 +1639,7 @@
     });
 
     updateAdminCount();
+    applySentState(true);
   }
 
   /* =========================================================================
