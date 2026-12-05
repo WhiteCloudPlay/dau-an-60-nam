@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261206">
-  <script src="./script.js?v=20261206" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261206b">
+  <script src="./script.js?v=20261206b" defer></script>
 </head>
 <body data-page="index">
 
@@ -62,6 +62,13 @@
     <header id="hero" class="hero">
       <div class="hero-top">
         <svg class="hero-shape" aria-hidden="true">
+          <defs>
+            <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" class="hero-grad-stop--a"/>
+              <stop offset="56%" class="hero-grad-stop--b"/>
+              <stop offset="100%" class="hero-grad-stop--c"/>
+            </linearGradient>
+          </defs>
           <path class="hero-shape__fill" d=""></path>
           <path class="hero-shape__inner" d=""></path>
           <path class="hero-shape__line" vector-effect="non-scaling-stroke" d=""></path>
