@@ -797,17 +797,32 @@
 
         const preloader = new Image();
         preloader.onload = () => {
-          overlay.classList.remove('is-showing');
+          // Đặt ảnh mới sẵn sàng ngoài mép phải (không transition)
+          overlay.classList.add('is-slide-reset');
+          overlay.classList.remove('is-sliding-in');
           overlay.src = nextSrc;
+          overlay.style.visibility = 'visible';
           void overlay.offsetWidth;
-          overlay.classList.add('is-showing');
+
+          // Trượt ảnh mới vào từ phải sang trái, đồng thời đẩy nhẹ ảnh cũ sang trái
+          overlay.classList.remove('is-slide-reset');
+          baseImg.classList.remove('is-slide-reset');
+          baseImg.classList.add('is-sliding-out');
+          overlay.classList.add('is-sliding-in');
 
           window.setTimeout(() => {
+            baseImg.classList.add('is-slide-reset');
+            overlay.classList.add('is-slide-reset');
             baseImg.src = nextSrc;
+            baseImg.classList.remove('is-sliding-out');
+            overlay.classList.remove('is-sliding-in');
+            overlay.style.visibility = '';
+            void baseImg.offsetWidth;
+            baseImg.classList.remove('is-slide-reset');
+            overlay.classList.remove('is-slide-reset');
             currentIdx = nextIdx;
-            overlay.classList.remove('is-showing');
             isTransitioning = false;
-          }, 960);
+          }, 880);
         };
         preloader.onerror = () => {
           currentIdx = nextIdx;
