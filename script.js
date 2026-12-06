@@ -659,39 +659,37 @@
         const h = Math.max(2600, indexPageEl.scrollHeight + 40);
         starfallLayer.style.setProperty('--fall-h', `${h}px`);
       };
-      const starPath = 'M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6-4.9-4.7 6.7-.9z';
+      const starPath = 'M12 1.2l3.15 6.85 7.45.88-5.52 5.1 1.48 7.37L12 17.72 5.44 21.4l1.48-7.37L1.4 8.93l7.45-.88z';
       const starSpecs = [
-        // Sao nhỏ lấp lánh (7px–10px) – nhiều tốc độ từ nhanh nhẹ đến rất chậm
-        { x: 5,  sz: 8,  dur: 19, delay: -3,  op: 0.56, drift: 18,  rot: 180,  cls: '' },
-        { x: 18, sz: 7,  dur: 56, delay: -14, op: 0.50, drift: -14, rot: -150, cls: 'starfall-star--sage' },
-        { x: 33, sz: 9,  dur: 24, delay: -11, op: 0.58, drift: 22,  rot: 210,  cls: 'starfall-star--blush' },
-        { x: 47, sz: 8,  dur: 62, delay: -38, op: 0.48, drift: -16, rot: -190, cls: '' },
-        { x: 64, sz: 10, dur: 17, delay: -8,  op: 0.58, drift: 16,  rot: 220,  cls: 'starfall-star--blush' },
-        { x: 79, sz: 7,  dur: 48, delay: -29, op: 0.50, drift: -12, rot: -165, cls: 'starfall-star--sage' },
-        { x: 92, sz: 9,  dur: 27, delay: -19, op: 0.56, drift: -18, rot: 175,  cls: '' },
-        { x: 26, sz: 8,  dur: 34, delay: -22, op: 0.54, drift: 14,  rot: -175, cls: 'starfall-star--blush' },
-        // Sao vừa (12px–16px) – tốc độ đa dạng
-        { x: 11, sz: 13, dur: 22, delay: -15, op: 0.58, drift: 24,  rot: 195,  cls: 'starfall-star--blush' },
-        { x: 23, sz: 15, dur: 42, delay: -6,  op: 0.56, drift: -22, rot: -160, cls: '' },
-        { x: 39, sz: 12, dur: 18, delay: -12, op: 0.58, drift: 20,  rot: 230,  cls: 'starfall-star--sage' },
-        { x: 53, sz: 16, dur: 54, delay: -31, op: 0.54, drift: -24, rot: -145, cls: 'starfall-star--blush' },
-        { x: 68, sz: 13, dur: 29, delay: -4,  op: 0.56, drift: 18,  rot: 185,  cls: '' },
-        { x: 84, sz: 15, dur: 64, delay: -46, op: 0.52, drift: -20, rot: -170, cls: 'starfall-star--blush' },
-        { x: 16, sz: 14, dur: 37, delay: -28, op: 0.56, drift: 16,  rot: 165,  cls: '' },
-        { x: 44, sz: 13, dur: 49, delay: -17, op: 0.54, drift: -18, rot: -180, cls: 'starfall-star--sage' },
-        { x: 73, sz: 16, dur: 21, delay: -9,  op: 0.56, drift: 22,  rot: 205,  cls: 'starfall-star--blush' },
-        { x: 89, sz: 12, dur: 45, delay: -35, op: 0.54, drift: -16, rot: -155, cls: '' },
-        { x: 59, sz: 14, dur: 32, delay: -24, op: 0.56, drift: 20,  rot: 170,  cls: 'starfall-star--sage' },
-        { x: 30, sz: 15, dur: 58, delay: -42, op: 0.52, drift: -22, rot: -195, cls: '' },
-        // Sao lớn điểm nhấn (19px–24px) – rơi rất chậm hoặc vừa, độ mờ dịu để không che nội dung
-        { x: 8,  sz: 21, dur: 52, delay: -10, op: 0.44, drift: 26,  rot: 140,  cls: 'starfall-star--blush' },
-        { x: 21, sz: 19, dur: 26, delay: -20, op: 0.46, drift: -24, rot: -165, cls: '' },
-        { x: 37, sz: 24, dur: 68, delay: -51, op: 0.40, drift: 28,  rot: 130,  cls: 'starfall-star--blush' },
-        { x: 51, sz: 20, dur: 35, delay: -2,  op: 0.46, drift: -22, rot: -150, cls: '' },
-        { x: 66, sz: 23, dur: 60, delay: -37, op: 0.42, drift: 24,  rot: 155,  cls: 'starfall-star--sage' },
-        { x: 77, sz: 19, dur: 23, delay: -16, op: 0.46, drift: -26, rot: -185, cls: 'starfall-star--blush' },
-        { x: 88, sz: 22, dur: 47, delay: -27, op: 0.44, drift: -20, rot: 145,  cls: '' },
-        { x: 42, sz: 20, dur: 40, delay: -33, op: 0.45, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
+        // Sao nhỏ rõ cánh (14px–17px)
+        { x: 6,  sz: 14, dur: 20, delay: -4,  op: 0.56, drift: 18,  rot: 185,  cls: '' },
+        { x: 20, sz: 15, dur: 54, delay: -15, op: 0.52, drift: -16, rot: -155, cls: 'starfall-star--sage' },
+        { x: 35, sz: 16, dur: 25, delay: -11, op: 0.56, drift: 22,  rot: 210,  cls: 'starfall-star--blush' },
+        { x: 52, sz: 14, dur: 60, delay: -36, op: 0.50, drift: -18, rot: -190, cls: '' },
+        { x: 67, sz: 17, dur: 18, delay: -8,  op: 0.56, drift: 16,  rot: 220,  cls: 'starfall-star--blush' },
+        { x: 82, sz: 15, dur: 48, delay: -28, op: 0.52, drift: -14, rot: -165, cls: 'starfall-star--sage' },
+        { x: 92, sz: 16, dur: 28, delay: -19, op: 0.54, drift: -18, rot: 175,  cls: '' },
+        // Sao cỡ vừa (20px–28px)
+        { x: 11, sz: 22, dur: 23, delay: -14, op: 0.50, drift: 24,  rot: 195,  cls: 'starfall-star--blush' },
+        { x: 24, sz: 26, dur: 44, delay: -7,  op: 0.48, drift: -22, rot: -160, cls: '' },
+        { x: 39, sz: 20, dur: 19, delay: -12, op: 0.52, drift: 20,  rot: 225,  cls: 'starfall-star--sage' },
+        { x: 55, sz: 28, dur: 56, delay: -32, op: 0.46, drift: -24, rot: -145, cls: 'starfall-star--blush' },
+        { x: 70, sz: 21, dur: 30, delay: -5,  op: 0.50, drift: 18,  rot: 185,  cls: '' },
+        { x: 85, sz: 25, dur: 64, delay: -45, op: 0.46, drift: -20, rot: -170, cls: 'starfall-star--blush' },
+        { x: 16, sz: 24, dur: 38, delay: -27, op: 0.48, drift: 16,  rot: 165,  cls: '' },
+        { x: 46, sz: 22, dur: 50, delay: -18, op: 0.48, drift: -18, rot: -180, cls: 'starfall-star--sage' },
+        { x: 75, sz: 27, dur: 22, delay: -9,  op: 0.48, drift: 22,  rot: 205,  cls: 'starfall-star--blush' },
+        { x: 89, sz: 20, dur: 46, delay: -35, op: 0.50, drift: -16, rot: -155, cls: '' },
+        { x: 61, sz: 24, dur: 33, delay: -24, op: 0.48, drift: 20,  rot: 170,  cls: 'starfall-star--sage' },
+        // Sao lớn nổi bật rõ dáng ngôi sao (32px–42px), độ mờ dịu để không làm lu mờ nội dung
+        { x: 8,  sz: 34, dur: 52, delay: -10, op: 0.40, drift: 26,  rot: 140,  cls: 'starfall-star--blush' },
+        { x: 28, sz: 32, dur: 27, delay: -21, op: 0.42, drift: -24, rot: -165, cls: '' },
+        { x: 42, sz: 42, dur: 68, delay: -50, op: 0.36, drift: 28,  rot: 130,  cls: 'starfall-star--blush' },
+        { x: 58, sz: 36, dur: 36, delay: -3,  op: 0.40, drift: -22, rot: -150, cls: '' },
+        { x: 73, sz: 40, dur: 60, delay: -38, op: 0.36, drift: 24,  rot: 155,  cls: 'starfall-star--sage' },
+        { x: 84, sz: 33, dur: 24, delay: -16, op: 0.42, drift: -26, rot: -185, cls: 'starfall-star--blush' },
+        { x: 18, sz: 38, dur: 48, delay: -29, op: 0.38, drift: -20, rot: 145,  cls: '' },
+        { x: 64, sz: 35, dur: 41, delay: -33, op: 0.40, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
       ];
       const frag = document.createDocumentFragment();
       starSpecs.forEach((s) => {
