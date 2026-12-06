@@ -104,6 +104,13 @@
         job: 'Tiến sĩ • 12A',
         className: 'Lớp 12A • K31 (1996-1999) • Sinh năm 1981',
         bio: 'Giảng viên, Tiến sĩ ĐH Công Nghiệp HN'
+      },
+      {
+        image: './assets/images/alumni/k31/ts-nguyen-duc-thao.jpg',
+        name: 'TS. Nguyễn Đức Thảo',
+        job: 'Tiến sĩ • K31',
+        className: 'K31 (1996-1999) • Sinh năm 1981',
+        bio: 'Giám đốc đào tạo'
       }
     ],
     k32: [
@@ -144,20 +151,46 @@
      đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
      được bổ sung ảnh.
      ========================================================================= */
-  function buildAlbumRange(khoa, cls, count, sets, gvcn) {
+  function buildAlbumRange(khoa, cls, count, sets, gvcn, videos) {
     const list = [];
     const khoaLabel = khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)';
+    const pushVideos = () => {
+      if (!Array.isArray(videos) || !videos.length) return;
+      videos.forEach((v, idx) => {
+        if (v.type === 'youtube') {
+          list.push({
+            type: 'youtube',
+            videoId: v.videoId,
+            src: `https://www.youtube.com/watch?v=${v.videoId}`,
+            title: v.title || `Video kỷ niệm lớp ${cls} #${idx + 1}`,
+            caption: v.caption || `Niên khóa ${khoaLabel} – Video kỷ niệm`
+          });
+        } else {
+          list.push({
+            type: 'video',
+            src: v.src,
+            title: v.title || `Video kỷ niệm lớp ${cls}${videos.length > 1 ? ` #${idx + 1}` : ''}`,
+            caption: v.caption || `Niên khóa ${khoaLabel} – Thước phim thanh xuân`
+          });
+        }
+      });
+    };
+
+    if (!gvcn) pushVideos();
+
     for (let i = 1; i <= count; i++) {
       const num = String(i).padStart(3, '0');
       if (i === 1 && gvcn) {
         const gvName = typeof gvcn === 'string' ? gvcn : gvcn.name;
         const gvNote = typeof gvcn === 'object' && gvcn.note ? ` • ${gvcn.note}` : '';
         list.push({
+          type: 'image',
           src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
           title: `Giáo viên chủ nhiệm: ${gvName}`,
           caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
           isGvcn: true
         });
+        pushVideos();
         continue;
       }
       let groupTitle = `Kỷ niệm lớp ${cls}`;
@@ -171,6 +204,7 @@
       }
       const displayIdx = gvcn ? i - 1 : i;
       list.push({
+        type: 'image',
         src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
         title: `${groupTitle} • Ảnh #${displayIdx}`,
         caption: `Niên khóa ${khoaLabel} – Lưu giữ khoảnh khắc thanh xuân`
@@ -206,25 +240,41 @@
         'Nguyễn Thị Phương'
       ),
       '12B': buildAlbumRange('k31', '12B', 60, null, 'Lê Thị Mai'),
-      '12C': buildAlbumRange('k31', '12C', 57, null, 'Vũ Đức Quang'),
+      '12C': buildAlbumRange('k31', '12C', 57, null, 'Vũ Đức Quang', [
+        { type: 'video', src: './assets/album/k31/12C/video-01.mp4', title: 'Video kỷ niệm lớp 12C' }
+      ]),
       '12D': buildAlbumRange('k31', '12D', 21, null, 'Nguyễn Thị Lan'),
       '12E': buildAlbumRange('k31', '12E', 10),
       '12G': buildAlbumRange('k31', '12G', 14),
-      '12H': buildAlbumRange('k31', '12H', 20),
+      '12H': buildAlbumRange('k31', '12H', 20, null, null, [
+        { type: 'video', src: './assets/album/k31/12H/video-01.mp4', title: 'Video kỷ niệm lớp 12H' }
+      ]),
       '12I': buildAlbumRange('k31', '12I', 18),
-      '12K': buildAlbumRange('k31', '12K', 6)
+      '12K': buildAlbumRange('k31', '12K', 6),
+      '12Q': buildAlbumRange('k31', '12Q', 11)
     },
     k32: {
       A1: buildAlbumRange('k32', 'A1', 45),
       A3: buildAlbumRange('k32', 'A3', 3, null, 'Thái Thị Thanh Lam'),
-      A5: buildAlbumRange('k32', 'A5', 4),
+      A5: buildAlbumRange('k32', 'A5', 4, null, null, [
+        {
+          type: 'youtube',
+          videoId: 'E8pvue4J7OE',
+          title: 'Video kỷ niệm lớp 12A5 (20 năm ra trường 2003 - 2023)',
+          caption: 'Niên khóa K32 (1997 - 2000) – Thước phim hội khóa 12A5'
+        }
+      ]),
       A6: buildAlbumRange('k32', 'A6', 9),
+      A7: buildAlbumRange('k32', 'A7', 16),
       A8: buildAlbumRange('k32', 'A8', 7, null, {
         name: 'Đặng Thanh Phương',
         note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
       }),
       B2: buildAlbumRange('k32', 'B2', 2),
-      B4: buildAlbumRange('k32', 'B4', 3),
+      B4: buildAlbumRange('k32', 'B4', 3, null, null, [
+        { type: 'video', src: './assets/album/k32/B4/video-01.mp4', title: 'Video kỷ niệm lớp B4 #1' },
+        { type: 'video', src: './assets/album/k32/B4/video-02.mp4', title: 'Video kỷ niệm lớp B4 #2' }
+      ]),
       B5: buildAlbumRange('k32', 'B5', 24),
       B6: buildAlbumRange('k32', 'B6', 5)
     }
@@ -330,8 +380,9 @@
       .replace(/^-+|-+$/g, '')
       .toLowerCase()
       .slice(0, 64) || 'dau-an-60-nam';
-    const extMatch = src.split('?')[0].match(/\.(jpg|jpeg|png|webp)$/i);
+    const extMatch = src.split('?')[0].match(/\.(jpg|jpeg|png|webp|mp4|mov|webm)$/i);
     const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
+    const isVideoFile = /^(mp4|mov|webm)$/i.test(ext);
     const fileName = rawName.startsWith('dau-an-60-nam') ? `${rawName}.${ext}` : `dau-an-60-nam-${rawName}.${ext}`;
 
     try {
@@ -341,7 +392,7 @@
 
       // Trên iPhone/iPad: ưu tiên Share Sheet để người dùng chọn "Lưu hình ảnh" thẳng vào Thư viện ảnh
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      if (isIOS && typeof File !== 'undefined' && navigator.canShare) {
+      if (!isVideoFile && isIOS && typeof File !== 'undefined' && navigator.canShare) {
         const file = new File([blob], fileName, { type: blob.type || 'image/jpeg' });
         if (navigator.canShare({ files: [file] })) {
           try {
@@ -1397,10 +1448,18 @@
 
       const khoaData = ALBUM_DATA[currentKhoa] || {};
       const photos = Array.isArray(khoaData[className]) ? khoaData[className] : [];
-      const lightboxList = photos.map((p) => ({
-        src: p.src,
-        caption: `${p.title}${p.caption ? ' — ' + p.caption : ''}`
-      }));
+      const videoCount = photos.filter((p) => p.type === 'video' || p.type === 'youtube').length;
+      const imageCount = photos.length - videoCount;
+      const lightboxList = [];
+      const itemToLightboxIdx = new Map();
+      photos.forEach((p, idx) => {
+        if (p.type === 'video' || p.type === 'youtube') return;
+        itemToLightboxIdx.set(idx, lightboxList.length);
+        lightboxList.push({
+          src: p.src,
+          caption: `${p.title}${p.caption ? ' — ' + p.caption : ''}`
+        });
+      });
 
       feedEl.classList.add('is-switching');
 
@@ -1409,7 +1468,8 @@
 
         const head = document.createElement('h2');
         head.className = 'feed-head';
-        head.innerHTML = `Lớp ${className} <span class="feed-head__count">(${photos.length} ảnh)</span>`;
+        const countLabel = videoCount > 0 ? `${imageCount} ảnh • ${videoCount} video` : `${imageCount} ảnh`;
+        head.innerHTML = `Lớp ${className} <span class="feed-head__count">(${countLabel})</span>`;
         feedEl.appendChild(head);
 
         if (!photos.length) {
@@ -1428,26 +1488,60 @@
           const frag = document.createDocumentFragment();
           for (let i = rendered; i < end; i++) {
             const item = photos[i];
+            const isVideo = item.type === 'video' || item.type === 'youtube';
             const figure = document.createElement('figure');
-            figure.className = item.isGvcn ? 'album-photo album-photo--gvcn' : 'album-photo';
+            figure.className = item.isGvcn
+              ? 'album-photo album-photo--gvcn'
+              : isVideo
+                ? 'album-photo album-photo--video'
+                : 'album-photo';
 
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'img-frame album-frame tap-card';
-            btn.setAttribute('aria-label', `Phóng to ${item.title}`);
+            let mediaEl;
+            if (item.type === 'video') {
+              const wrap = document.createElement('div');
+              wrap.className = 'album-video-wrap';
+              const vid = document.createElement('video');
+              vid.className = 'album-video';
+              vid.src = item.src;
+              vid.controls = true;
+              vid.playsInline = true;
+              vid.setAttribute('playsinline', '');
+              vid.preload = 'metadata';
+              wrap.appendChild(vid);
+              mediaEl = wrap;
+            } else if (item.type === 'youtube') {
+              const wrap = document.createElement('div');
+              wrap.className = 'album-video-wrap album-video-wrap--yt';
+              const iframe = document.createElement('iframe');
+              iframe.className = 'album-yt';
+              iframe.src = `https://www.youtube.com/embed/${item.videoId}?rel=0`;
+              iframe.title = item.title || 'Video kỷ niệm';
+              iframe.loading = 'lazy';
+              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+              iframe.setAttribute('allowfullscreen', '');
+              wrap.appendChild(iframe);
+              mediaEl = wrap;
+            } else {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'img-frame album-frame tap-card';
+              btn.setAttribute('aria-label', `Phóng to ${item.title}`);
 
-            const img = document.createElement('img');
-            img.alt = item.title;
-            if (i > 0) img.loading = 'lazy';
-            const fallback = document.createElement('span');
-            fallback.className = 'img-fallback';
-            fallback.textContent = 'Chưa cập nhật ảnh';
+              const img = document.createElement('img');
+              img.alt = item.title;
+              if (i > 0) img.loading = 'lazy';
+              const fallback = document.createElement('span');
+              fallback.className = 'img-fallback';
+              fallback.textContent = 'Chưa cập nhật ảnh';
 
-            btn.append(img, fallback);
-            bindImage(img, item.src, btn);
-            btn.addEventListener('click', () => {
-              if (lightbox) lightbox.open(lightboxList, i);
-            });
+              btn.append(img, fallback);
+              bindImage(img, item.src, btn);
+              const lbIdx = itemToLightboxIdx.get(i);
+              btn.addEventListener('click', () => {
+                if (lightbox && typeof lbIdx === 'number') lightbox.open(lightboxList, lbIdx);
+              });
+              mediaEl = btn;
+            }
 
             const cap = document.createElement('figcaption');
             cap.className = 'album-caption';
@@ -1461,24 +1555,34 @@
             d.textContent = item.caption || '';
             info.append(t, d);
 
-            const saveBtn = document.createElement('button');
-            saveBtn.type = 'button';
-            saveBtn.className = 'album-save-btn';
-            saveBtn.setAttribute('aria-label', `Lưu ${item.title} về máy`);
-            saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg><span>Lưu</span>';
-            saveBtn.addEventListener('click', async (e) => {
-              e.stopPropagation();
-              saveBtn.disabled = true;
-              try {
-                await saveImageToDevice(item.src, `${currentKhoa}-${className}-${i + 1}`);
-              } finally {
-                saveBtn.disabled = false;
-              }
-            });
+            if (item.type === 'youtube') {
+              const ytLink = document.createElement('a');
+              ytLink.className = 'album-save-btn';
+              ytLink.href = item.src;
+              ytLink.target = '_blank';
+              ytLink.rel = 'noopener noreferrer';
+              ytLink.setAttribute('aria-label', `Mở ${item.title} trên YouTube`);
+              ytLink.textContent = 'YouTube';
+              cap.append(info, ytLink);
+            } else {
+              const saveBtn = document.createElement('button');
+              saveBtn.type = 'button';
+              saveBtn.className = 'album-save-btn';
+              saveBtn.setAttribute('aria-label', `Lưu ${item.title} về máy`);
+              saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg><span>Lưu</span>';
+              saveBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                saveBtn.disabled = true;
+                try {
+                  await saveImageToDevice(item.src, `${currentKhoa}-${className}-${i + 1}`);
+                } finally {
+                  saveBtn.disabled = false;
+                }
+              });
+              cap.append(info, saveBtn);
+            }
 
-            cap.append(info, saveBtn);
-
-            figure.append(btn, cap);
+            figure.append(mediaEl, cap);
             frag.appendChild(figure);
           }
 
