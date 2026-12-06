@@ -219,18 +219,18 @@
   }
 
   function spawnHearts(container, count) {
-    if (!container || prefersReducedMotion()) return;
-    const total = count || 6;
+    if (!container) return;
+    const total = count || 2;
     for (let i = 0; i < total; i++) {
       const span = document.createElement('span');
-      const dx = Math.round((Math.random() - 0.5) * 90);
-      const rot = Math.round((Math.random() - 0.5) * 36);
-      const leftPct = 28 + Math.random() * 44;
-      const delay = (i * 0.08).toFixed(2);
+      const dx = total === 2 ? (i === 0 ? -24 : 24) : Math.round((Math.random() - 0.5) * 90);
+      const rot = total === 2 ? (i === 0 ? -14 : 14) : Math.round((Math.random() - 0.5) * 36);
+      const leftPct = total === 2 ? (i === 0 ? 38 : 56) : (28 + Math.random() * 44);
+      const delay = (i * 0.14).toFixed(2);
       span.innerHTML = `<svg class="heart-particle${i % 2 ? ' heart-particle--alt' : ''}" aria-hidden="true"><use href="#ic-heart"/></svg>`;
       const svg = span.firstElementChild;
       svg.style.left = `${leftPct}%`;
-      svg.style.top = '38%';
+      svg.style.top = '28%';
       svg.style.setProperty('--dx', `${dx}px`);
       svg.style.setProperty('--rot', `${rot}deg`);
       svg.style.animationDelay = `${delay}s`;
@@ -1453,9 +1453,9 @@
           await wait(240);
           await flyEnvelopeToBox();
 
-          // Bước 3: Thùng carton rung nhẹ & tỏa các hình trái tim nhỏ
+          // Bước 3: Thùng carton rung nhẹ & tỏa 2 hình trái tim bay lên
           stageCarton.classList.add('is-wiggle');
-          spawnHearts(stageBoxSlot, 8);
+          spawnHearts(stageBoxSlot, 2);
           stageCaption.textContent = 'Cảm ơn bạn đã gửi lời chúc yêu thương!';
           await wait(1250);
 
@@ -1574,7 +1574,7 @@
         adminCarton.classList.remove('is-wiggle');
         void adminCarton.offsetWidth;
         adminCarton.classList.add('is-wiggle');
-        spawnHearts(adminBoxBtn, 6);
+        spawnHearts(adminBoxBtn, 2);
 
         const picked = msgs[Math.floor(Math.random() * msgs.length)];
         currentMessageId = picked.id;

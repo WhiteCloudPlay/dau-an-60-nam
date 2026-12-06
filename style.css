@@ -796,8 +796,8 @@ label { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
   font-size: clamp(45px, 12.5vw, 50px);
   line-height: 1.08;
-  color: var(--c-peach);
-  text-shadow: 0 2px 6px rgba(123, 78, 84, 0.18);
+  color: #8E4E56;
+  text-shadow: 0 2px 6px rgba(123, 78, 84, 0.22);
 }
 .tribute-divider {
   width: 64px;
@@ -1112,7 +1112,7 @@ label { -webkit-tap-highlight-color: transparent; }
   position: relative;
   margin-top: 20px;
   padding: 0 var(--pad) calc(80px + var(--safe-b));
-  background: linear-gradient(180deg, var(--c-surface) 0%, #E7DFC1 100%);
+  background: linear-gradient(180deg, #626D49 0%, #4E5839 100%);
   scroll-margin-top: 30px;
 }
 .footer-heading {
@@ -1127,19 +1127,21 @@ label { -webkit-tap-highlight-color: transparent; }
 .footer-line {
   flex: 1;
   height: 2px;
-  background: var(--c-olive);
+  background: var(--c-clover);
   border-radius: 2px;
 }
 .footer-title {
   margin: 0;
-  padding: 2px 8px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--c-daisy);
+  background: #5E6946;
+  border: 1.5px solid rgba(215, 206, 147, 0.55);
   font-weight: 800;
   font-size: clamp(20px, 5.8vw, 24px);
   letter-spacing: 0.04em;
-  color: var(--c-ink);
+  color: #FAF7EC;
   white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(42, 48, 30, 0.22);
 }
 .letter-zone {
   position: relative;
@@ -1202,7 +1204,7 @@ label { -webkit-tap-highlight-color: transparent; }
   font-family: var(--f-hand);
   font-size: 19px;
   font-weight: 600;
-  color: var(--c-plum);
+  color: #F5E9AA;
 }
 @keyframes wiggle {
   0%, 100% { transform: rotate(0deg); }
@@ -1219,23 +1221,23 @@ label { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: var(--c-secondary);
+  color: var(--c-clover);
 }
 .thanks-deco::before,
 .thanks-deco::after {
   content: "";
   width: 46px;
   height: 1.5px;
-  background: var(--c-secondary);
+  background: rgba(215, 206, 147, 0.72);
 }
-.thanks-deco .icon { width: 16px; height: 16px; fill: var(--c-blush); stroke: none; }
+.thanks-deco .icon { width: 16px; height: 16px; fill: #F5E9AA; stroke: none; }
 .thanks-text {
   margin: 10px 0;
   font-weight: 700;
   font-size: clamp(10.5px, 2.9vw, 12.2px);
   line-height: 1.5;
   letter-spacing: 0.08em;
-  color: var(--c-ink);
+  color: #FAF7EC;
 }
 .contact {
   display: flex;
@@ -1261,7 +1263,7 @@ label { -webkit-tap-highlight-color: transparent; }
   margin-right: 4px;
   font-weight: 700;
   font-size: 14px;
-  color: var(--c-primary);
+  color: #FAF7EC;
 }
 .contact-link {
   display: inline-flex;
@@ -1274,8 +1276,8 @@ label { -webkit-tap-highlight-color: transparent; }
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 .contact-link svg { width: 26px; height: 26px; }
-.contact-link--fb { color: var(--c-primary); }
-.contact-link--tt { color: var(--c-peach); }
+.contact-link--fb { color: #FAF7EC; }
+.contact-link--tt { color: #F4C4B6; }
 .contact-link:hover,
 .contact-link:active {
   transform: scale(1.1);
@@ -1284,10 +1286,10 @@ label { -webkit-tap-highlight-color: transparent; }
 .sub-footer {
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px solid rgba(163, 163, 128, 0.35);
+  border-top: 1px solid rgba(239, 235, 206, 0.28);
   text-align: center;
   font-size: 12px;
-  color: var(--c-neutral);
+  color: #EFEBCE;
 }
 
 /* =========================================================================
@@ -2380,8 +2382,8 @@ body.is-admin .admin-view { display: block; }
 .heart-particle {
   position: absolute;
   z-index: 6;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   fill: var(--c-secondary);
   pointer-events: none;
   animation: floatUp 1.4s ease-out forwards;
