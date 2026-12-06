@@ -509,7 +509,7 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .quote-madeby {
   float: none;
-  margin: 0 0 0 8px;
+  margin: 0 10px 0 auto;
   padding: 0 8px;
   background: transparent;
   font-family: var(--f-arnolde);
@@ -690,7 +690,7 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .arch-path { fill: none; stroke: none; }
 .arch-text {
-  fill: var(--c-ink);
+  fill: #698077;
   font-family: var(--f-hero);
   font-weight: 800;
   font-size: clamp(26px, 7.2vw, 30px);
