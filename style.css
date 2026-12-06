@@ -1849,6 +1849,22 @@ body[data-khoa="k32"] .album-head__title { color: var(--c-plum); }
   margin: 0;
   min-width: 0;
 }
+.album-photo--gvcn .album-frame {
+  border: 2.5px solid var(--c-clover);
+  box-shadow: 0 10px 22px rgba(83, 90, 63, 0.22);
+}
+.album-photo--gvcn .album-frame > img {
+  object-position: center 20%;
+}
+.album-photo--gvcn .album-caption__title {
+  color: var(--c-primary);
+}
+body[data-khoa="k32"] .album-photo--gvcn .album-frame {
+  border-color: var(--c-peach);
+}
+body[data-khoa="k32"] .album-photo--gvcn .album-caption__title {
+  color: var(--c-plum);
+}
 .album-frame {
   aspect-ratio: 16 / 11;
   background: var(--c-daisy);

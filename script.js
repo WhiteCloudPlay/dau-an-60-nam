@@ -65,32 +65,54 @@
         name: 'TS. Lê Thu Hà',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Phó viện trưởng'
+        bio: 'Tiến sĩ – Học Viện Báo Chí và Tuyên truyền'
       },
       {
         image: './assets/images/alumni/k32/ts-pham-thi-han.jpg',
         name: 'TS. Phạm Thị Hân',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Phó trưởng khoa'
+        bio: 'Tiến sĩ – Bệnh Viện K'
       },
       {
         image: './assets/images/alumni/k32/ts-nguyen-thi-hong-khanh.jpg',
         name: 'TS. Nguyễn Thị Hồng Khánh',
-        job: 'Tiến sĩ • K32',
-        className: 'K32 (1997-2000)',
-        bio: 'Cựu học sinh tiêu biểu Khóa 32 – Học vị: Tiến sĩ'
+        job: 'Tiến sĩ • 12A8',
+        className: 'Lớp 12A8 (Bí thư) • K32 (1997-2000)',
+        bio: 'Tiến sĩ – Giảng viên khoa Điện toán và công nghệ số năng lượng, Trường Đại học Điện Lực; Giám đốc công ty công nghệ và giáo dục Trí Anh'
+      },
+      {
+        image: './assets/images/alumni/k32/ts-diep-thi-thu.jpg',
+        name: 'TS. Diệp Thị Thư',
+        job: 'Tiến sĩ • 12A9',
+        className: 'Lớp 12A9 (Lớp trưởng) • K32 (1997-2000)',
+        bio: 'Tiến sĩ • Cựu học sinh Lớp 12A9 (Lớp trưởng) – Khóa 32'
       }
     ]
   };
 
   /* =========================================================================
      3. CẤU HÌNH DỮ LIỆU ALBUM THEO NIÊN KHÓA VÀ TỪNG LỚP
-     Có thể thay từng mảng bằng danh sách { src, title, caption } tùy chỉnh
+     Lưu ý: Ảnh bắt đầu bằng "cn" (Giáo viên chủ nhiệm) luôn được xếp làm ảnh
+     đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
+     được bổ sung ảnh.
      ========================================================================= */
-  function buildAlbumRange(khoa, cls, count, sets) {
+  function buildAlbumRange(khoa, cls, count, sets, gvcn) {
     const list = [];
+    const khoaLabel = khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)';
     for (let i = 1; i <= count; i++) {
+      const num = String(i).padStart(3, '0');
+      if (i === 1 && gvcn) {
+        const gvName = typeof gvcn === 'string' ? gvcn : gvcn.name;
+        const gvNote = typeof gvcn === 'object' && gvcn.note ? ` • ${gvcn.note}` : '';
+        list.push({
+          src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
+          title: `Giáo viên chủ nhiệm: ${gvName}`,
+          caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
+          isGvcn: true
+        });
+        continue;
+      }
       let groupTitle = `Kỷ niệm lớp ${cls}`;
       if (Array.isArray(sets)) {
         for (let s = 0; s < sets.length; s++) {
@@ -100,11 +122,11 @@
           }
         }
       }
-      const num = String(i).padStart(3, '0');
+      const displayIdx = gvcn ? i - 1 : i;
       list.push({
         src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
-        title: `${groupTitle} • Ảnh #${i}`,
-        caption: `Niên khóa ${khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)'} – Lưu giữ khoảnh khắc thanh xuân`
+        title: `${groupTitle} • Ảnh #${displayIdx}`,
+        caption: `Niên khóa ${khoaLabel} – Lưu giữ khoảnh khắc thanh xuân`
       });
     }
     return list;
@@ -125,24 +147,35 @@
 
   const ALBUM_DATA = {
     k31: {
-      '12A': buildAlbumRange('k31', '12A', 423, [
-        { from: 1, to: 93, label: 'Kỷ niệm lớp 12A' },
-        { from: 94, to: 176, label: 'Họp lớp 12A' },
-        { from: 177, to: 423, label: 'Kỷ niệm 5 năm ra trường' }
-      ]),
-      '12B': buildAlbumRange('k31', '12B', 59),
-      '12C': buildAlbumRange('k31', '12C', 57),
-      '12E': buildAlbumRange('k31', '12E', 9),
+      '12A': buildAlbumRange(
+        'k31',
+        '12A',
+        423,
+        [
+          { from: 2, to: 93, label: 'Kỷ niệm lớp 12A' },
+          { from: 94, to: 176, label: 'Họp lớp 12A' },
+          { from: 177, to: 423, label: 'Kỷ niệm 5 năm ra trường' }
+        ],
+        'Nguyễn Thị Phương'
+      ),
+      '12B': buildAlbumRange('k31', '12B', 60, null, 'Lê Thị Mai'),
+      '12C': buildAlbumRange('k31', '12C', 57, null, 'Vũ Đức Quang'),
+      '12D': buildAlbumRange('k31', '12D', 21, null, 'Nguyễn Thị Lan'),
+      '12E': buildAlbumRange('k31', '12E', 10),
       '12G': buildAlbumRange('k31', '12G', 14),
       '12H': buildAlbumRange('k31', '12H', 20),
-      '12I': buildAlbumRange('k31', '12I', 18)
+      '12I': buildAlbumRange('k31', '12I', 18),
+      '12K': buildAlbumRange('k31', '12K', 6)
     },
     k32: {
       A1: buildAlbumRange('k32', 'A1', 45),
-      A3: buildAlbumRange('k32', 'A3', 2),
+      A3: buildAlbumRange('k32', 'A3', 3, null, 'Thái Thị Thanh Lam'),
       A5: buildAlbumRange('k32', 'A5', 4),
       A6: buildAlbumRange('k32', 'A6', 9),
-      A8: buildAlbumRange('k32', 'A8', 7),
+      A8: buildAlbumRange('k32', 'A8', 7, null, {
+        name: 'Đặng Thanh Phương',
+        note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
+      }),
       B2: buildAlbumRange('k32', 'B2', 2),
       B4: buildAlbumRange('k32', 'B4', 3),
       B5: buildAlbumRange('k32', 'B5', 24),
@@ -1145,7 +1178,7 @@
           for (let i = rendered; i < end; i++) {
             const item = photos[i];
             const figure = document.createElement('figure');
-            figure.className = 'album-photo';
+            figure.className = item.isGvcn ? 'album-photo album-photo--gvcn' : 'album-photo';
 
             const btn = document.createElement('button');
             btn.type = 'button';
