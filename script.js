@@ -571,47 +571,47 @@
       document.fonts.ready.then(updateHeroShape);
     }
 
-    // Hiệu ứng sao rơi nhẹ, chậm từ đầu trang xuống cuối trang (mờ dần về cuối)
+    // Hiệu ứng sao rơi nhẹ, chậm xuyên suốt khung nhìn và mờ dần về cuối trang
     const starfallLayer = document.getElementById('starfallLayer');
-    const indexPageEl = document.querySelector('.page--index');
-    if (starfallLayer && indexPageEl) {
-      const updateStarfallHeight = () => {
-        const h = Math.max(2400, indexPageEl.scrollHeight + 40);
-        starfallLayer.style.setProperty('--fall-h', `${h}px`);
-      };
+    if (starfallLayer) {
+      const starPath = 'M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6-4.9-4.7 6.7-.9z';
       const starSpecs = [
-        { x: 8,  sz: 9,  dur: 34, delay: -4,  op: 0.34, drift: 16,  rot: 150, cls: '' },
-        { x: 18, sz: 11, dur: 40, delay: -15, op: 0.32, drift: -18, rot: -130, cls: 'starfall-star--blush' },
-        { x: 27, sz: 8,  dur: 30, delay: -22, op: 0.30, drift: 14,  rot: 170, cls: 'starfall-star--cream' },
-        { x: 36, sz: 10, dur: 38, delay: -9,  op: 0.34, drift: -14, rot: 140, cls: 'starfall-star--blush' },
-        { x: 46, sz: 7,  dur: 32, delay: -26, op: 0.28, drift: 20,  rot: -160, cls: '' },
-        { x: 55, sz: 12, dur: 44, delay: -12, op: 0.30, drift: -16, rot: 135, cls: 'starfall-star--blush' },
-        { x: 64, sz: 9,  dur: 35, delay: -30, op: 0.34, drift: 15,  rot: -145, cls: '' },
-        { x: 73, sz: 10, dur: 41, delay: -19, op: 0.32, drift: -20, rot: 165, cls: 'starfall-star--blush' },
-        { x: 82, sz: 8,  dur: 29, delay: -7,  op: 0.32, drift: 12,  rot: -125, cls: 'starfall-star--cream' },
-        { x: 91, sz: 11, dur: 37, delay: -24, op: 0.34, drift: -15, rot: 155, cls: '' },
-        { x: 14, sz: 8,  dur: 36, delay: -31, op: 0.28, drift: 18,  rot: 120, cls: '' },
-        { x: 42, sz: 9,  dur: 42, delay: -35, op: 0.30, drift: -12, rot: -150, cls: 'starfall-star--blush' },
-        { x: 68, sz: 7,  dur: 31, delay: -14, op: 0.28, drift: 16,  rot: 140, cls: 'starfall-star--cream' },
-        { x: 87, sz: 10, dur: 39, delay: -28, op: 0.32, drift: -18, rot: -140, cls: 'starfall-star--blush' }
+        { x: 7,  sz: 13, dur: 14, delay: -2,  op: 0.62, drift: 22,  rot: 160,  cls: '' },
+        { x: 15, sz: 15, dur: 18, delay: -7,  op: 0.64, drift: -24, rot: -140, cls: 'starfall-star--blush' },
+        { x: 24, sz: 11, dur: 13, delay: -10, op: 0.55, drift: 18,  rot: 180,  cls: 'starfall-star--sage' },
+        { x: 33, sz: 14, dur: 16, delay: -4,  op: 0.62, drift: -18, rot: 150,  cls: 'starfall-star--blush' },
+        { x: 43, sz: 12, dur: 15, delay: -12, op: 0.58, drift: 24,  rot: -170, cls: '' },
+        { x: 52, sz: 16, dur: 19, delay: -6,  op: 0.60, drift: -20, rot: 135,  cls: 'starfall-star--blush' },
+        { x: 61, sz: 12, dur: 14, delay: -13, op: 0.58, drift: 18,  rot: -145, cls: '' },
+        { x: 70, sz: 15, dur: 17, delay: -8,  op: 0.62, drift: -22, rot: 165,  cls: 'starfall-star--blush' },
+        { x: 79, sz: 11, dur: 13, delay: -3,  op: 0.56, drift: 16,  rot: -130, cls: 'starfall-star--sage' },
+        { x: 89, sz: 14, dur: 16, delay: -11, op: 0.60, drift: -18, rot: 155,  cls: '' },
+        { x: 11, sz: 12, dur: 17, delay: -14, op: 0.54, drift: 20,  rot: 125,  cls: 'starfall-star--sage' },
+        { x: 38, sz: 13, dur: 18, delay: -15, op: 0.60, drift: -16, rot: -150, cls: 'starfall-star--blush' },
+        { x: 66, sz: 11, dur: 14, delay: -5,  op: 0.56, drift: 20,  rot: 145,  cls: 'starfall-star--sage' },
+        { x: 84, sz: 15, dur: 19, delay: -9,  op: 0.62, drift: -22, rot: -140, cls: 'starfall-star--blush' },
+        { x: 28, sz: 13, dur: 16, delay: -1,  op: 0.58, drift: 16,  rot: 170,  cls: '' },
+        { x: 75, sz: 12, dur: 15, delay: -12, op: 0.58, drift: -14, rot: -160, cls: '' }
       ];
       const frag = document.createDocumentFragment();
       starSpecs.forEach((s) => {
-        const wrap = document.createElement('span');
-        wrap.innerHTML = `<svg class="starfall-star${s.cls ? ' ' + s.cls : ''}" aria-hidden="true"><use href="#ic-star"/></svg>`;
-        const el = wrap.firstElementChild;
-        el.style.setProperty('--x', `${s.x}%`);
-        el.style.setProperty('--sz', `${s.sz}px`);
-        el.style.setProperty('--dur', `${s.dur}s`);
-        el.style.setProperty('--delay', `${s.delay}s`);
-        el.style.setProperty('--op', String(s.op));
-        el.style.setProperty('--drift', `${s.drift}px`);
-        el.style.setProperty('--rot', `${s.rot}deg`);
-        frag.appendChild(el);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', `starfall-star${s.cls ? ' ' + s.cls : ''}`);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', starPath);
+        svg.appendChild(path);
+        svg.style.setProperty('--x', `${s.x}%`);
+        svg.style.setProperty('--sz', `${s.sz}px`);
+        svg.style.setProperty('--dur', `${s.dur}s`);
+        svg.style.setProperty('--delay', `${s.delay}s`);
+        svg.style.setProperty('--op', String(s.op));
+        svg.style.setProperty('--drift', `${s.drift}px`);
+        svg.style.setProperty('--rot', `${s.rot}deg`);
+        frag.appendChild(svg);
       });
       starfallLayer.appendChild(frag);
-      updateStarfallHeight();
-      window.addEventListener('resize', updateStarfallHeight);
     }
 
     // Tooltip avatar Quote Card
