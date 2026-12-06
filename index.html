@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261206g">
-  <script src="./script.js?v=20261206g" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261206h">
+  <script src="./script.js?v=20261206h" defer></script>
 </head>
 <body data-page="index">
 
@@ -109,19 +109,21 @@
 
       <!-- Hàng giữa: Quote Card + Ảnh lớp -->
       <div class="hero-mid">
-        <aside class="quote-card" aria-label="Lời chào mở đầu">
-          <span class="quote-madeby">Made by</span>
-          <div class="avatar-wrap">
-            <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Xem tên tập thể thực hiện">
-              <span class="img-frame photo-frame--avatar">
-                <img data-img="avatar" alt="Avatar tập thể thực hiện">
-                <span class="img-fallback">Chưa cập nhật ảnh</span>
-              </span>
-            </button>
-            <span class="avatar-tooltip" role="tooltip">Thực hiện: Cloud</span>
+        <fieldset class="quote-card" aria-label="Lời chào mở đầu">
+          <legend class="quote-madeby">Made by</legend>
+          <div class="quote-card__inner">
+            <div class="avatar-wrap">
+              <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Xem tên tập thể thực hiện">
+                <span class="img-frame photo-frame--avatar">
+                  <img data-img="avatar" alt="Avatar tập thể thực hiện">
+                  <span class="img-fallback">Chưa cập nhật ảnh</span>
+                </span>
+              </button>
+              <span class="avatar-tooltip" role="tooltip">Thực hiện: Cloud</span>
+            </div>
+            <p class="quote-text">"Chào mừng đến với Dấu ấn 60 năm!!!"</p>
           </div>
-          <p class="quote-text">"Chào mừng đến với Dấu ấn 60 năm!!!"</p>
-        </aside>
+        </fieldset>
 
         <div class="class-wrap">
           <button type="button" class="img-frame photo-frame--class tap-card" data-lightbox-group="hero" data-lightbox-idx="1" aria-label="Phóng to ảnh lớp">
