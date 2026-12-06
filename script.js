@@ -1425,6 +1425,11 @@
     const SENT_KEY = 'k60_mailbox_sent';
     const ADMIN_USER = 'admin1201@cloud.com';
     const ADMIN_PASS = 'cloud1201k10';
+    const API_URL = '/api/messages';
+    const USE_CLOUD_API = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    let adminCreds = null;
+    let adminMessages = [];
+    let isLoadingAdmin = false;
 
     const letterPaper = document.getElementById('letterPaper');
     const letterForm = document.getElementById('letterForm');
@@ -1538,11 +1543,58 @@
     }
 
     function updateAdminCount() {
-      const msgs = readMessages();
-      if (adminCount) adminCount.textContent = `${msgs.length} lời nhắn đang chờ đọc`;
-      if (adminEmpty) {
-        adminEmpty.textContent = msgs.length === 0 ? 'Hiện chưa có lời nhắn mới' : '';
+      const msgs = USE_CLOUD_API ? adminMessages : readMessages();
+      if (adminCount) {
+        adminCount.textContent = isLoadingAdmin
+          ? 'Đang tải hộp thư...'
+          : `${msgs.length} lời nhắn đang chờ đọc`;
       }
+      if (adminEmpty) {
+        adminEmpty.textContent = !isLoadingAdmin && msgs.length === 0 ? 'Hiện chưa có lời nhắn mới' : '';
+      }
+    }
+
+    async function fetchCloudMessages(creds) {
+      const auth = creds || adminCreds;
+      if (!auth) throw new Error('UNAUTHORIZED');
+      const res = await window.fetch(API_URL, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          'x-admin-user': auth.user,
+          'x-admin-pass': auth.pass
+        }
+      });
+      if (res.status === 401) throw new Error('UNAUTHORIZED');
+      if (!res.ok) throw new Error('SERVER_ERROR');
+      const data = await res.json();
+      return Array.isArray(data.messages) ? data.messages : [];
+    }
+
+    async function postCloudMessage(from, content) {
+      const res = await window.fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, content })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Không gửi được lời nhắn. Vui lòng thử lại.');
+      }
+      return data.message;
+    }
+
+    async function deleteCloudMessage(msg) {
+      if (!adminCreds || !msg) return;
+      const target = msg.pathname || msg.id;
+      if (!target) return;
+      await window.fetch(`${API_URL}?pathname=${encodeURIComponent(target)}`, {
+        method: 'DELETE',
+        headers: {
+          'x-admin-user': adminCreds.user,
+          'x-admin-pass': adminCreds.pass
+        }
+      });
     }
 
     function wait(ms) {
@@ -1625,16 +1677,28 @@
         void sendBtn.offsetWidth;
         sendBtn.classList.add('btn-zoom');
 
-        // Lưu lời nhắn và đánh dấu máy này đã gửi
-        const messages = readMessages();
-        const entry = {
+        // Lưu lời nhắn lên máy chủ đám mây (hoặc localStorage nếu mở file://)
+        let entry = {
           id: Date.now(),
           from: fromVal || 'Ẩn danh',
           content: bodyVal,
           createdAt: new Date().toISOString()
         };
-        messages.push(entry);
-        writeMessages(messages);
+        if (USE_CLOUD_API) {
+          try {
+            const saved = await postCloudMessage(entry.from, entry.content);
+            if (saved) entry = saved;
+          } catch (err) {
+            letterError.textContent = err.message || 'Không kết nối được máy chủ. Vui lòng thử lại!';
+            sendBtn.disabled = false;
+            isAnimatingSend = false;
+            return;
+          }
+        } else {
+          const messages = readMessages();
+          messages.push(entry);
+          writeMessages(messages);
+        }
         markSentOnDevice();
         updateAdminCount();
 
@@ -1732,6 +1796,8 @@
     if (adminToggleBtn) {
       adminToggleBtn.addEventListener('click', () => {
         if (document.body.classList.contains('is-admin')) {
+          adminCreds = null;
+          adminMessages = [];
           setAdminMode(false);
           showToast('Đã thoát chế độ Admin', 2000);
         } else {
@@ -1751,10 +1817,40 @@
     }
 
     if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
+      loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const user = (loginUser.value || '').trim();
         const pass = loginPass.value || '';
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+        if (USE_CLOUD_API) {
+          loginError.textContent = '';
+          if (submitBtn) submitBtn.disabled = true;
+          isLoadingAdmin = true;
+          try {
+            const list = await fetchCloudMessages({ user, pass });
+            adminCreds = { user, pass };
+            adminMessages = list;
+            isLoadingAdmin = false;
+            closeModal(loginModal);
+            setAdminMode(true);
+            showToast(`Đăng nhập Admin thành công (${list.length} lời nhắn)!`, 2400);
+          } catch (err) {
+            isLoadingAdmin = false;
+            loginError.textContent =
+              err.message === 'UNAUTHORIZED'
+                ? 'Sai Username hoặc Password. Vui lòng thử lại.'
+                : 'Không tải được hộp thư từ máy chủ. Vui lòng thử lại.';
+            loginCard.classList.remove('shake');
+            void loginCard.offsetWidth;
+            loginCard.classList.add('shake');
+            loginPass.focus();
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+          return;
+        }
+
         if (user === ADMIN_USER && pass === ADMIN_PASS) {
           loginError.textContent = '';
           closeModal(loginModal);
@@ -1771,10 +1867,22 @@
     }
 
     // Admin chạm vào hộp carton để mở ngẫu nhiên 1 bức thư
-    let currentMessageId = null;
+    let currentMessage = null;
     if (adminBoxBtn) {
       adminBoxBtn.addEventListener('click', async () => {
-        const msgs = readMessages();
+        if (USE_CLOUD_API && adminCreds && adminMessages.length === 0) {
+          isLoadingAdmin = true;
+          updateAdminCount();
+          try {
+            adminMessages = await fetchCloudMessages();
+          } catch (_) {
+            /* giữ mảng rỗng */
+          } finally {
+            isLoadingAdmin = false;
+            updateAdminCount();
+          }
+        }
+        const msgs = USE_CLOUD_API ? adminMessages : readMessages();
         if (!msgs.length) {
           updateAdminCount();
           adminCarton.classList.remove('is-wiggle');
@@ -1790,7 +1898,7 @@
         spawnHearts(adminBoxBtn, 2);
 
         const picked = msgs[Math.floor(Math.random() * msgs.length)];
-        currentMessageId = picked.id;
+        currentMessage = picked;
         readFrom.textContent = `From: ${picked.from || 'Ẩn danh'}`;
         readDate.textContent = picked.createdAt ? `Gửi lúc ${formatTime(picked.createdAt)}` : '';
         readContent.textContent = picked.content || '';
@@ -1809,7 +1917,7 @@
       });
     }
 
-    // Nút "Xem sau": đóng thu gọn lại, giữ nguyên trong localStorage
+    // Nút "Xem sau": đóng thu gọn lại, giữ nguyên trong hộp thư
     if (btnReadLater) {
       btnReadLater.addEventListener('click', () => {
         if (prefersReducedMotion()) {
@@ -1824,13 +1932,21 @@
       });
     }
 
-    // Nút "Đã đọc": xóa lời nhắn khỏi localStorage
+    // Nút "Đã đọc": xóa lời nhắn khỏi hộp thư đám mây (hoặc localStorage)
     if (btnReadDelete) {
-      btnReadDelete.addEventListener('click', () => {
-        if (currentMessageId !== null) {
-          const remaining = readMessages().filter((m) => m.id !== currentMessageId);
-          writeMessages(remaining);
-          currentMessageId = null;
+      btnReadDelete.addEventListener('click', async () => {
+        const targetMsg = currentMessage;
+        currentMessage = null;
+        if (targetMsg) {
+          if (USE_CLOUD_API) {
+            adminMessages = adminMessages.filter((m) => m.id !== targetMsg.id);
+            deleteCloudMessage(targetMsg).catch((err) =>
+              console.warn('[Mailbox] Lỗi xóa lời nhắn trên máy chủ:', err)
+            );
+          } else {
+            const remaining = readMessages().filter((m) => m.id !== targetMsg.id);
+            writeMessages(remaining);
+          }
         }
         const finalize = () => {
           closeModal(readModal);
