@@ -319,6 +319,62 @@
     }
   }
 
+  // Lưu ảnh kỷ niệm về máy (hỗ trợ cả Android, iOS và máy tính)
+  async function saveImageToDevice(src, filenameHint) {
+    if (!src) return;
+    const rawName = String(filenameHint || 'dau-an-60-nam')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'd')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .toLowerCase()
+      .slice(0, 64) || 'dau-an-60-nam';
+    const extMatch = src.split('?')[0].match(/\.(jpg|jpeg|png|webp)$/i);
+    const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
+    const fileName = rawName.startsWith('dau-an-60-nam') ? `${rawName}.${ext}` : `dau-an-60-nam-${rawName}.${ext}`;
+
+    try {
+      const res = await window.fetch(src);
+      if (!res.ok) throw new Error('FETCH_FAILED');
+      const blob = await res.blob();
+
+      // Trên iPhone/iPad: ưu tiên Share Sheet để người dùng chọn "Lưu hình ảnh" thẳng vào Thư viện ảnh
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS && typeof File !== 'undefined' && navigator.canShare) {
+        const file = new File([blob], fileName, { type: blob.type || 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'Dấu Ấn 60 Năm' });
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+        }
+      }
+
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+      showToast('Đã lưu ảnh về máy!', 2200);
+    } catch (_) {
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = fileName;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Đang tải ảnh về máy...', 2200);
+    }
+  }
+
   /* =========================================================================
      5. LIGHTBOX DÙNG CHUNG (Hỗ trợ pinch zoom, chạm đúp, vuốt chuyển ảnh)
      ========================================================================= */
@@ -328,6 +384,7 @@
 
     const stage = document.getElementById('lbStage');
     const imgEl = document.getElementById('lbImg');
+    const downloadBtn = document.getElementById('lbDownload');
     const closeBtn = document.getElementById('lbClose');
     const prevBtn = document.getElementById('lbPrev');
     const nextBtn = document.getElementById('lbNext');
@@ -441,6 +498,19 @@
     }
 
     closeBtn.addEventListener('click', close);
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const item = items[currentIndex];
+        if (!item || !item.src) return;
+        downloadBtn.disabled = true;
+        try {
+          await saveImageToDevice(item.src, item.caption || 'ky-niem');
+        } finally {
+          downloadBtn.disabled = false;
+        }
+      });
+    }
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
 
@@ -885,6 +955,8 @@
     const alumniModalJob = document.getElementById('alumniModalJob');
     const alumniModalMeta = document.getElementById('alumniModalMeta');
     const alumniModalBio = document.getElementById('alumniModalBio');
+    const alumniDownloadBtn = document.getElementById('alumniDownloadBtn');
+    let currentAlumniPerson = null;
     let activeTrackPause = null;
     let modalLastFocus = null;
 
@@ -892,6 +964,7 @@
       if (!alumniModal) return;
       modalLastFocus = document.activeElement;
       activeTrackPause = resumeCb || null;
+      currentAlumniPerson = person;
       const displayName = person.name || nameFromPath(person.image);
       alumniModalName.textContent = displayName;
       alumniModalJob.textContent = person.job || '';
@@ -918,6 +991,18 @@
       if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
         modalLastFocus.focus({ preventScroll: true });
       }
+    }
+
+    if (alumniDownloadBtn) {
+      alumniDownloadBtn.addEventListener('click', async () => {
+        if (!currentAlumniPerson || !currentAlumniPerson.image) return;
+        alumniDownloadBtn.disabled = true;
+        try {
+          await saveImageToDevice(currentAlumniPerson.image, currentAlumniPerson.name || 'cuu-hoc-sinh');
+        } finally {
+          alumniDownloadBtn.disabled = false;
+        }
+      });
     }
 
     if (alumniModal) {
@@ -1313,13 +1398,32 @@
 
             const cap = document.createElement('figcaption');
             cap.className = 'album-caption';
+            const info = document.createElement('div');
+            info.className = 'album-caption__info';
             const t = document.createElement('span');
             t.className = 'album-caption__title';
             t.textContent = item.title;
             const d = document.createElement('span');
             d.className = 'album-caption__text';
             d.textContent = item.caption || '';
-            cap.append(t, d);
+            info.append(t, d);
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'album-save-btn';
+            saveBtn.setAttribute('aria-label', `Lưu ${item.title} về máy`);
+            saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg><span>Lưu</span>';
+            saveBtn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              saveBtn.disabled = true;
+              try {
+                await saveImageToDevice(item.src, `${currentKhoa}-${className}-${i + 1}`);
+              } finally {
+                saveBtn.disabled = false;
+              }
+            });
+
+            cap.append(info, saveBtn);
 
             figure.append(btn, cap);
             frag.appendChild(figure);

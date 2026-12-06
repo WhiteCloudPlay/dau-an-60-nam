@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261206t">
-  <script src="./script.js?v=20261206t" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261206u">
+  <script src="./script.js?v=20261206u" defer></script>
 </head>
 <body data-page="album">
 
@@ -43,6 +43,10 @@
       </symbol>
       <symbol id="ic-right" viewBox="0 0 24 24">
         <path d="M9 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+        <path d="M4 19h16"/>
       </symbol>
     </defs>
   </svg>
@@ -79,6 +83,10 @@
     <div class="lb-stage" id="lbStage">
       <div class="lb-loading" aria-hidden="true"></div>
       <img id="lbImg" class="lb-img" src="" alt="Ảnh phóng to">
+      <button type="button" class="lb-download" id="lbDownload" aria-label="Lưu ảnh về máy">
+        <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+        <span>Lưu ảnh</span>
+      </button>
       <button type="button" class="lb-close" id="lbClose" aria-label="Đóng xem ảnh">
         <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
       </button>
