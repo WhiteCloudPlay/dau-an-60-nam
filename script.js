@@ -581,30 +581,37 @@
       };
       const starPath = 'M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6-4.9-4.7 6.7-.9z';
       const starSpecs = [
-        { x: 6,  sz: 13, dur: 36, delay: -2,  op: 0.56, drift: 22,  rot: 180,  cls: '' },
-        { x: 14, sz: 15, dur: 44, delay: -9,  op: 0.60, drift: -24, rot: -160, cls: 'starfall-star--blush' },
-        { x: 22, sz: 12, dur: 34, delay: -16, op: 0.52, drift: 18,  rot: 200,  cls: 'starfall-star--sage' },
-        { x: 31, sz: 14, dur: 40, delay: -5,  op: 0.58, drift: -18, rot: 170,  cls: 'starfall-star--blush' },
-        { x: 40, sz: 12, dur: 38, delay: -24, op: 0.54, drift: 22,  rot: -190, cls: '' },
-        { x: 49, sz: 16, dur: 46, delay: -12, op: 0.56, drift: -20, rot: 150,  cls: 'starfall-star--blush' },
-        { x: 58, sz: 13, dur: 35, delay: -29, op: 0.56, drift: 18,  rot: -170, cls: '' },
-        { x: 67, sz: 15, dur: 42, delay: -19, op: 0.58, drift: -22, rot: 185,  cls: 'starfall-star--blush' },
-        { x: 76, sz: 12, dur: 33, delay: -7,  op: 0.52, drift: 16,  rot: -155, cls: 'starfall-star--sage' },
-        { x: 86, sz: 14, dur: 41, delay: -26, op: 0.56, drift: -18, rot: 175,  cls: '' },
-        { x: 93, sz: 12, dur: 37, delay: -14, op: 0.54, drift: -16, rot: -165, cls: 'starfall-star--blush' },
-        { x: 10, sz: 13, dur: 43, delay: -33, op: 0.52, drift: 20,  rot: 145,  cls: 'starfall-star--sage' },
-        { x: 27, sz: 15, dur: 39, delay: -31, op: 0.58, drift: -16, rot: -180, cls: 'starfall-star--blush' },
-        { x: 45, sz: 12, dur: 35, delay: -18, op: 0.54, drift: 18,  rot: 160,  cls: '' },
-        { x: 63, sz: 14, dur: 45, delay: -36, op: 0.56, drift: -20, rot: -150, cls: 'starfall-star--blush' },
-        { x: 81, sz: 13, dur: 38, delay: -22, op: 0.54, drift: 16,  rot: 190,  cls: 'starfall-star--sage' },
-        { x: 19, sz: 12, dur: 41, delay: -38, op: 0.52, drift: 16,  rot: -140, cls: '' },
-        { x: 35, sz: 14, dur: 47, delay: -41, op: 0.58, drift: -18, rot: 165,  cls: 'starfall-star--blush' },
-        { x: 54, sz: 13, dur: 36, delay: -28, op: 0.54, drift: 20,  rot: -175, cls: 'starfall-star--sage' },
-        { x: 72, sz: 15, dur: 43, delay: -34, op: 0.58, drift: -22, rot: 155,  cls: 'starfall-star--blush' },
-        { x: 89, sz: 12, dur: 34, delay: -11, op: 0.54, drift: -14, rot: -185, cls: '' },
-        { x: 25, sz: 13, dur: 40, delay: -4,  op: 0.54, drift: 18,  rot: 170,  cls: '' },
-        { x: 61, sz: 12, dur: 37, delay: -8,  op: 0.52, drift: -16, rot: -160, cls: 'starfall-star--sage' },
-        { x: 78, sz: 14, dur: 44, delay: -39, op: 0.58, drift: 20,  rot: 180,  cls: 'starfall-star--blush' }
+        // Sao nhỏ lấp lánh (7px–10px) – nhiều tốc độ từ nhanh nhẹ đến rất chậm
+        { x: 5,  sz: 8,  dur: 19, delay: -3,  op: 0.56, drift: 18,  rot: 180,  cls: '' },
+        { x: 18, sz: 7,  dur: 56, delay: -14, op: 0.50, drift: -14, rot: -150, cls: 'starfall-star--sage' },
+        { x: 33, sz: 9,  dur: 24, delay: -11, op: 0.58, drift: 22,  rot: 210,  cls: 'starfall-star--blush' },
+        { x: 47, sz: 8,  dur: 62, delay: -38, op: 0.48, drift: -16, rot: -190, cls: '' },
+        { x: 64, sz: 10, dur: 17, delay: -8,  op: 0.58, drift: 16,  rot: 220,  cls: 'starfall-star--blush' },
+        { x: 79, sz: 7,  dur: 48, delay: -29, op: 0.50, drift: -12, rot: -165, cls: 'starfall-star--sage' },
+        { x: 92, sz: 9,  dur: 27, delay: -19, op: 0.56, drift: -18, rot: 175,  cls: '' },
+        { x: 26, sz: 8,  dur: 34, delay: -22, op: 0.54, drift: 14,  rot: -175, cls: 'starfall-star--blush' },
+        // Sao vừa (12px–16px) – tốc độ đa dạng
+        { x: 11, sz: 13, dur: 22, delay: -15, op: 0.58, drift: 24,  rot: 195,  cls: 'starfall-star--blush' },
+        { x: 23, sz: 15, dur: 42, delay: -6,  op: 0.56, drift: -22, rot: -160, cls: '' },
+        { x: 39, sz: 12, dur: 18, delay: -12, op: 0.58, drift: 20,  rot: 230,  cls: 'starfall-star--sage' },
+        { x: 53, sz: 16, dur: 54, delay: -31, op: 0.54, drift: -24, rot: -145, cls: 'starfall-star--blush' },
+        { x: 68, sz: 13, dur: 29, delay: -4,  op: 0.56, drift: 18,  rot: 185,  cls: '' },
+        { x: 84, sz: 15, dur: 64, delay: -46, op: 0.52, drift: -20, rot: -170, cls: 'starfall-star--blush' },
+        { x: 16, sz: 14, dur: 37, delay: -28, op: 0.56, drift: 16,  rot: 165,  cls: '' },
+        { x: 44, sz: 13, dur: 49, delay: -17, op: 0.54, drift: -18, rot: -180, cls: 'starfall-star--sage' },
+        { x: 73, sz: 16, dur: 21, delay: -9,  op: 0.56, drift: 22,  rot: 205,  cls: 'starfall-star--blush' },
+        { x: 89, sz: 12, dur: 45, delay: -35, op: 0.54, drift: -16, rot: -155, cls: '' },
+        { x: 59, sz: 14, dur: 32, delay: -24, op: 0.56, drift: 20,  rot: 170,  cls: 'starfall-star--sage' },
+        { x: 30, sz: 15, dur: 58, delay: -42, op: 0.52, drift: -22, rot: -195, cls: '' },
+        // Sao lớn điểm nhấn (19px–24px) – rơi rất chậm hoặc vừa, độ mờ dịu để không che nội dung
+        { x: 8,  sz: 21, dur: 52, delay: -10, op: 0.44, drift: 26,  rot: 140,  cls: 'starfall-star--blush' },
+        { x: 21, sz: 19, dur: 26, delay: -20, op: 0.46, drift: -24, rot: -165, cls: '' },
+        { x: 37, sz: 24, dur: 68, delay: -51, op: 0.40, drift: 28,  rot: 130,  cls: 'starfall-star--blush' },
+        { x: 51, sz: 20, dur: 35, delay: -2,  op: 0.46, drift: -22, rot: -150, cls: '' },
+        { x: 66, sz: 23, dur: 60, delay: -37, op: 0.42, drift: 24,  rot: 155,  cls: 'starfall-star--sage' },
+        { x: 77, sz: 19, dur: 23, delay: -16, op: 0.46, drift: -26, rot: -185, cls: 'starfall-star--blush' },
+        { x: 88, sz: 22, dur: 47, delay: -27, op: 0.44, drift: -20, rot: 145,  cls: '' },
+        { x: 42, sz: 20, dur: 40, delay: -33, op: 0.45, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
       ];
       const frag = document.createDocumentFragment();
       starSpecs.forEach((s) => {
