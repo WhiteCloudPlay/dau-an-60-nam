@@ -31,6 +31,53 @@
     letterPaper: './assets/images/giay-thu.svg'
   };
 
+  // Danh sách ảnh tự động đổi cho 4 khung ảnh trên trang chủ (mỗi khung tốc độ khác nhau)
+  const HOME_SLIDESHOWS = {
+    school: {
+      intervalMs: 4200,
+      initialDelayMs: 2600,
+      images: [
+        './assets/images/home/anhtruong/01.jpg',
+        './assets/images/home/anhtruong/02.jpg',
+        './assets/images/home/anhtruong/03.jpg'
+      ]
+    },
+    classGroup: {
+      intervalMs: 5500,
+      initialDelayMs: 3900,
+      images: [
+        './assets/images/home/anhlop/01.jpg',
+        './assets/images/home/anhlop/02.jpg',
+        './assets/images/home/anhlop/03.jpg',
+        './assets/images/home/anhlop/04.jpg'
+      ]
+    },
+    heroGallery1: {
+      intervalMs: 3600,
+      initialDelayMs: 1800,
+      images: [
+        './assets/images/home/pic1/01.jpg',
+        './assets/images/home/pic1/02.jpg',
+        './assets/images/home/pic1/03.jpg',
+        './assets/images/home/pic1/04.jpg',
+        './assets/images/home/pic1/05.jpg',
+        './assets/images/home/pic1/06.jpg'
+      ]
+    },
+    heroGallery2: {
+      intervalMs: 4900,
+      initialDelayMs: 3200,
+      images: [
+        './assets/images/home/pic2/01.jpg',
+        './assets/images/home/pic2/02.jpg',
+        './assets/images/home/pic2/03.jpg',
+        './assets/images/home/pic2/04.jpg',
+        './assets/images/home/pic2/05.jpg',
+        './assets/images/home/pic2/06.jpg'
+      ]
+    }
+  };
+
   /* =========================================================================
      2. DANH SÁCH CỰU HỌC SINH VINH DANH (Ảnh từ Product/Webpics/Vinh Danh,
         chức danh đối chiếu từ file Word KHOÁ 31.docx và KHOÁ 32.docx)
@@ -720,6 +767,59 @@
         target.classList.add('is-highlight');
         window.setTimeout(() => target.classList.remove('is-highlight'), 1400);
       });
+    });
+
+    // Hiệu ứng đổi ảnh mượt mà với tốc độ khác nhau cho 4 khung ảnh trang chủ
+    Object.keys(HOME_SLIDESHOWS).forEach((key) => {
+      const cfg = HOME_SLIDESHOWS[key];
+      if (!cfg || !Array.isArray(cfg.images) || cfg.images.length < 2) return;
+      const baseImg = document.querySelector(`img[data-img="${key}"]`);
+      const frame = baseImg ? baseImg.closest('.img-frame') : null;
+      if (!baseImg || !frame) return;
+
+      const overlay = document.createElement('img');
+      overlay.className = 'slideshow-layer';
+      overlay.alt = '';
+      overlay.setAttribute('aria-hidden', 'true');
+      frame.appendChild(overlay);
+
+      let currentIdx = 0;
+      let isTransitioning = false;
+
+      const advance = () => {
+        if (document.hidden || isTransitioning) return;
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('is-open')) return;
+
+        const nextIdx = (currentIdx + 1) % cfg.images.length;
+        const nextSrc = cfg.images[nextIdx];
+        isTransitioning = true;
+
+        const preloader = new Image();
+        preloader.onload = () => {
+          overlay.classList.remove('is-showing');
+          overlay.src = nextSrc;
+          void overlay.offsetWidth;
+          overlay.classList.add('is-showing');
+
+          window.setTimeout(() => {
+            baseImg.src = nextSrc;
+            currentIdx = nextIdx;
+            overlay.classList.remove('is-showing');
+            isTransitioning = false;
+          }, 960);
+        };
+        preloader.onerror = () => {
+          currentIdx = nextIdx;
+          isTransitioning = false;
+        };
+        preloader.src = nextSrc;
+      };
+
+      window.setTimeout(() => {
+        advance();
+        window.setInterval(advance, cfg.intervalMs);
+      }, cfg.initialDelayMs);
     });
 
     // Lightbox cho nhóm ảnh Hero
