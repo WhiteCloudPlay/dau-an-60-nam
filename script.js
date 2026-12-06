@@ -1224,6 +1224,59 @@
       letterLink.addEventListener('pointercancel', clearPress);
     }
 
+    // Mở thẳng ứng dụng Facebook / TikTok trên điện thoại nếu đã cài app (tự fallback về web nếu chưa cài)
+    document.querySelectorAll('a[data-social-app]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const ua = navigator.userAgent || '';
+        const isAndroid = /Android/i.test(ua);
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+        if (!isAndroid && !isIOS) return; // Máy tính giữ nguyên mở tab web mới
+
+        const app = link.getAttribute('data-social-app');
+        const webUrl = link.getAttribute('href');
+        if (!webUrl) return;
+
+        if (app === 'facebook') {
+          const fbId = link.getAttribute('data-fb-id') || '';
+          if (!fbId) return;
+          e.preventDefault();
+          if (isAndroid) {
+            const fallback = encodeURIComponent(webUrl);
+            window.location.href = `intent://profile/${fbId}#Intent;package=com.facebook.katana;scheme=fb;S.browser_fallback_url=${fallback};end`;
+            return;
+          }
+          // iOS: thử mở trực tiếp app Facebook, nếu chưa cài sau 1.2s tự mở web
+          let openedApp = false;
+          const onHide = () => {
+            openedApp = true;
+          };
+          document.addEventListener('visibilitychange', onHide, { once: true });
+          window.addEventListener('pagehide', onHide, { once: true });
+          window.location.href = `fb://profile/${fbId}`;
+          window.setTimeout(() => {
+            document.removeEventListener('visibilitychange', onHide);
+            window.removeEventListener('pagehide', onHide);
+            if (!openedApp && !document.hidden) {
+              window.location.href = webUrl;
+            }
+          }, 1200);
+          return;
+        }
+
+        if (app === 'tiktok') {
+          e.preventDefault();
+          if (isAndroid) {
+            const noProto = webUrl.replace(/^https?:\/\//i, '');
+            const fallback = encodeURIComponent(webUrl);
+            window.location.href = `intent://${noProto}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${fallback};end`;
+            return;
+          }
+          // iOS Universal Link: điều hướng trực tiếp (không target="_blank") để iOS tự mở thẳng app TikTok nếu đã cài
+          window.location.href = webUrl;
+        }
+      });
+    });
+
     // Bottom Navigation: Scroll mượt không tải lại trang + Scroll-Spy
     const navItems = Array.from(document.querySelectorAll('.bottom-nav .nav-item[data-nav-target]'));
     const sections = navItems
