@@ -256,7 +256,7 @@
       '12H': buildAlbumRange('k31', '12H', 20, null, null, [
         { type: 'video', src: './assets/album/k31/12H/video-01.mp4', title: 'Video kỷ niệm lớp 12H' }
       ]),
-      '12I': buildAlbumRange('k31', '12I', 18),
+      '12I': buildAlbumRange('k31', '12I', 20, null, 'Nguyễn Văn Hưng'),
       '12K': buildAlbumRange('k31', '12K', 6),
       '12Q': buildAlbumRange('k31', '12Q', 11)
     },
@@ -271,12 +271,14 @@
           caption: 'Niên khóa K32 (1997 - 2000) – Thước phim hội khóa 12A5'
         }
       ]),
-      A6: buildAlbumRange('k32', 'A6', 9),
+      A6: buildAlbumRange('k32', 'A6', 26, null, 'Thầy Nguyễn Ánh Dương và cô Vũ Thị Kim Oanh'),
       A7: buildAlbumRange('k32', 'A7', 16),
       A8: buildAlbumRange('k32', 'A8', 7, null, {
         name: 'Đặng Thanh Phương',
         note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
       }),
+      A9: buildAlbumRange('k32', 'A9', 3),
+      B1: buildAlbumRange('k32', 'B1', 17, null, 'Phạm Thị Hải'),
       B2: buildAlbumRange('k32', 'B2', 2),
       B4: buildAlbumRange('k32', 'B4', 3, null, null, [
         { type: 'video', src: './assets/album/k32/B4/video-01.mp4', title: 'Video kỷ niệm lớp B4 #1' },
