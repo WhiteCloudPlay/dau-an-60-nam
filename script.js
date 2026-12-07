@@ -111,6 +111,20 @@
         job: 'Tiến sĩ • K31',
         className: 'K31 (1996-1999) • Sinh năm 1981',
         bio: 'Giám đốc đào tạo'
+      },
+      {
+        image: './assets/images/alumni/k31/ts-nguyen-thi-thu-nga.jpg',
+        name: 'TS. Nguyễn Thị Thu Nga',
+        job: 'Tiến sĩ • 12B',
+        className: 'Lớp 12B • K31 (1996-1999)',
+        bio: 'TS Lịch sử – Học viện Chính trị Quốc gia Hồ Chí Minh'
+      },
+      {
+        image: './assets/images/alumni/k31/ts-phung-duc-manh.jpg',
+        name: 'TS. Phùng Đức Mạnh',
+        job: 'Tiến sĩ • K31',
+        className: 'K31 (1996-1999)',
+        bio: 'Tiến sĩ – Tổng cục Công nghiệp quốc phòng'
       }
     ],
     k32: [
