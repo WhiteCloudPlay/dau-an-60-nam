@@ -134,13 +134,6 @@
         job: 'Tiến sĩ • 12A8',
         className: 'Lớp 12A8 (Bí thư) • K32 (1997-2000)',
         bio: 'Tiến sĩ – Giảng viên khoa Điện toán và công nghệ số năng lượng, Trường Đại học Điện Lực; Giám đốc công ty công nghệ và giáo dục Trí Anh'
-      },
-      {
-        image: './assets/images/alumni/k32/ts-diep-thi-thu.jpg',
-        name: 'TS. Diệp Thị Thư',
-        job: 'Tiến sĩ • 12A9',
-        className: 'Lớp 12A9 (Lớp trưởng) • K32 (1997-2000)',
-        bio: 'Tiến sĩ • Cựu học sinh Lớp 12A9 (Lớp trưởng) – Khóa 32'
       }
     ]
   };
