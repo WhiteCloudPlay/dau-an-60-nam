@@ -1293,9 +1293,8 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .letter-link {
   display: block;
-  width: min(62vw, 230px);
+  width: min(64vw, 240px);
   margin-inline: auto;
-  transform: translateX(10%);
   border-radius: 20px;
 }
 .letter-img {

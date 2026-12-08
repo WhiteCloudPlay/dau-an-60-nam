@@ -23,7 +23,7 @@
     // Ảnh PNG tách nền khu vực Lời tri ân (bó hoa & phong thư)
     tribute: './assets/images/anh-tri-an.png',
     // Ảnh PNG tách nền lá thư và bút lông vũ ở Footer
-    letter: './assets/images/la-thu-but-long-vu.png',
+    letter: './assets/images/la-thu-but-long-vu.png?v=20261209c',
     // Ảnh SVG cuốn sổ lò xo cho 2 niên khóa
     notebookK31: './assets/images/so-lo-xo-k31.svg',
     notebookK32: './assets/images/so-lo-xo-k32.svg',
