@@ -1284,17 +1284,21 @@ label { -webkit-tap-highlight-color: transparent; }
   z-index: 2;
   display: flex;
   justify-content: center;
-  padding: 8px 0 18px;
+  padding: 14px 0 22px;
 }
-.letter-float { animation: breathe 3.6s ease-in-out infinite; }
+.letter-float {
+  width: 100%;
+  animation: breathe 3.6s ease-in-out infinite;
+}
 @keyframes breathe {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(0, -7px, 0) scale(1.015); }
 }
 .letter-link {
   display: block;
-  width: min(64vw, 240px);
+  width: min(76vw, 290px);
   margin-inline: auto;
+  transform: translateX(13%);
   border-radius: 20px;
 }
 .letter-img {
@@ -1334,7 +1338,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .letter-link.is-missing .letter-img { display: none; }
 .letter-link.is-missing .letter-fallback { display: inline-flex; }
 .letter-hint {
-  margin: 6px 0 0;
+  margin: 22px 0 0;
   text-align: center;
   font-family: var(--f-hand);
   font-size: 19px;
