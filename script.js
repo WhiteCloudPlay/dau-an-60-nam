@@ -821,6 +821,59 @@
         { x: 18, sz: 38, dur: 48, delay: -29, op: 0.38, drift: -20, rot: 145,  cls: '' },
         { x: 64, sz: 35, dur: 41, delay: -33, op: 0.40, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
       ];
+      const popStar = (svg, spec) => {
+        if (svg.classList.contains('is-popped')) return;
+        const layerRect = starfallLayer.getBoundingClientRect();
+        const starRect = svg.getBoundingClientRect();
+        const cx = starRect.left - layerRect.left + starRect.width / 2;
+        const cy = starRect.top - layerRect.top + starRect.height / 2;
+        const color =
+          spec.cls === 'starfall-star--blush'
+            ? '#D8A48F'
+            : spec.cls === 'starfall-star--sage'
+              ? '#8FA38B'
+              : '#C9B462';
+
+        svg.classList.add('is-popped');
+
+        // Vòng sóng nổ bóng bay
+        const ring = document.createElement('span');
+        ring.className = 'star-pop-ring';
+        ring.style.left = `${cx.toFixed(1)}px`;
+        ring.style.top = `${cy.toFixed(1)}px`;
+        ring.style.setProperty('--pop-sz', `${Math.max(26, spec.sz * 1.45)}px`);
+        ring.style.setProperty('--pop-color', color);
+        starfallLayer.appendChild(ring);
+        ring.addEventListener('animationend', () => ring.remove(), { once: true });
+
+        // 9 mảnh tia sáng bắn tỏa ra xung quanh rồi biến mất
+        const sparkCount = 9;
+        const palette = [color, '#FFE28A', '#F2B4A0', '#FFFFFF'];
+        for (let k = 0; k < sparkCount; k++) {
+          const angle = (Math.PI * 2 * k) / sparkCount + (Math.random() - 0.5) * 0.45;
+          const dist = Math.max(22, spec.sz * 0.95) + Math.random() * 24;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist + 10;
+          const spark = document.createElement('span');
+          spark.className = 'star-pop-spark';
+          spark.style.left = `${cx.toFixed(1)}px`;
+          spark.style.top = `${cy.toFixed(1)}px`;
+          spark.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+          spark.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+          spark.style.setProperty('--sp-sz', `${(4 + Math.random() * 4).toFixed(1)}px`);
+          spark.style.setProperty('--pop-color', palette[k % palette.length]);
+          starfallLayer.appendChild(spark);
+          spark.addEventListener('animationend', () => spark.remove(), { once: true });
+        }
+
+        // Sau 2.4 giây cho ngôi sao rơi lại từ đầu trang để bầu trời sao luôn sống động
+        window.setTimeout(() => {
+          svg.style.setProperty('--delay', '0s');
+          svg.classList.remove('is-popped');
+          void svg.offsetWidth;
+        }, 2400);
+      };
+
       const frag = document.createDocumentFragment();
       starSpecs.forEach((s) => {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -837,6 +890,10 @@
         svg.style.setProperty('--op', String(s.op));
         svg.style.setProperty('--drift', `${s.drift}px`);
         svg.style.setProperty('--rot', `${s.rot}deg`);
+        svg.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popStar(svg, s);
+        });
         frag.appendChild(svg);
       });
       starfallLayer.appendChild(frag);
