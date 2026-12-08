@@ -959,10 +959,17 @@
         preloader.src = nextSrc;
       };
 
-      window.setTimeout(() => {
-        advance();
-        window.setInterval(advance, cfg.intervalMs);
-      }, cfg.initialDelayMs);
+      const startCycle = () => {
+        window.setTimeout(() => {
+          advance();
+          window.setInterval(advance, cfg.intervalMs);
+        }, cfg.initialDelayMs + 1500);
+      };
+      if (document.readyState === 'complete') {
+        startCycle();
+      } else {
+        window.addEventListener('load', startCycle, { once: true });
+      }
     });
 
     // Lightbox cho nhóm ảnh Hero
@@ -1071,7 +1078,7 @@
           closeAlumniModal();
         }
       });
-      document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && alumniModal.classList.contains('is-open')) closeAlumniModal();
       });
     }
@@ -1516,6 +1523,11 @@
               vid.playsInline = true;
               vid.setAttribute('playsinline', '');
               vid.preload = 'metadata';
+              vid.addEventListener('play', () => {
+                feedEl.querySelectorAll('video').forEach((other) => {
+                  if (other !== vid && !other.paused) other.pause();
+                });
+              });
               wrap.appendChild(vid);
               mediaEl = wrap;
             } else if (item.type === 'youtube') {
@@ -1683,6 +1695,33 @@
 
     updateHeader();
     renderTabs(false);
+
+    // Nút Lên đầu trang khi cuộn sâu trong Album
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      let topTick = false;
+      const syncTopBtn = () => {
+        topTick = false;
+        backToTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!topTick) {
+            topTick = true;
+            window.requestAnimationFrame(syncTopBtn);
+          }
+        },
+        { passive: true }
+      );
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+        });
+      });
+      syncTopBtn();
+    }
   }
 
   /* =========================================================================
@@ -1723,6 +1762,9 @@
     const adminBoxBtn = document.getElementById('adminBoxBtn');
     const adminCarton = document.getElementById('adminCarton');
     const adminEmpty = document.getElementById('adminEmpty');
+    const btnAdminExport = document.getElementById('btnAdminExport');
+    const btnAdminRefresh = document.getElementById('btnAdminRefresh');
+    const btnAdminClearAll = document.getElementById('btnAdminClearAll');
 
     const loginModal = document.getElementById('loginModal');
     const loginCard = document.getElementById('loginCard');
@@ -1793,6 +1835,41 @@
           ? 'Đã gửi thư, bạn chỉ được gửi tối đa 1 lần'
           : 'Lời nhắn của bạn đã được cất giữ trong hộp thư kỷ niệm 60 năm.';
       }
+    }
+
+    async function clearAllCloudMessages() {
+      if (!adminCreds) throw new Error('UNAUTHORIZED');
+      const res = await window.fetch(`${API_URL}?all=1`, {
+        method: 'DELETE',
+        headers: {
+          'x-admin-user': adminCreds.user,
+          'x-admin-pass': adminCreds.pass
+        }
+      });
+      if (!res.ok) throw new Error('DELETE_ALL_FAILED');
+      return res.json();
+    }
+
+    function exportMessagesCsv(msgs) {
+      const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+      const header = ['STT', 'Người gửi', 'Thời gian gửi', 'Nội dung lời nhắn'];
+      const rows = msgs.map((m, idx) => [
+        String(idx + 1),
+        m.from || 'Ẩn danh',
+        m.createdAt ? formatTime(m.createdAt) : '',
+        m.content || ''
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map((r) => r.map(escapeCsv).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `loi-chuc-60-nam-${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 2500);
     }
 
     function formatTime(iso) {
@@ -2227,6 +2304,73 @@
         }
         readCard.classList.add('is-fading');
         window.setTimeout(finalize, 460);
+      });
+    }
+
+    // Nút Admin: Tải toàn bộ lời nhắn (.csv), Làm mới, Xóa toàn bộ lời nhắn cũ
+    if (btnAdminExport) {
+      btnAdminExport.addEventListener('click', () => {
+        const msgs = USE_CLOUD_API ? adminMessages : readMessages();
+        if (!msgs.length) {
+          showToast('Chưa có lời nhắn nào để tải về', 2200);
+          return;
+        }
+        exportMessagesCsv(msgs);
+        showToast(`Đã tải về ${msgs.length} lời nhắn (.csv)!`, 2400);
+      });
+    }
+
+    if (btnAdminRefresh) {
+      btnAdminRefresh.addEventListener('click', async () => {
+        if (!USE_CLOUD_API) {
+          updateAdminCount();
+          showToast('Đã làm mới danh sách lời nhắn', 1800);
+          return;
+        }
+        if (!adminCreds) return;
+        btnAdminRefresh.disabled = true;
+        isLoadingAdmin = true;
+        updateAdminCount();
+        try {
+          adminMessages = await fetchCloudMessages();
+          showToast(`Đã cập nhật: ${adminMessages.length} lời nhắn`, 2000);
+        } catch (_) {
+          showToast('Không thể làm mới lúc này, thử lại sau nhé!', 2400);
+        } finally {
+          isLoadingAdmin = false;
+          btnAdminRefresh.disabled = false;
+          updateAdminCount();
+        }
+      });
+    }
+
+    if (btnAdminClearAll) {
+      btnAdminClearAll.addEventListener('click', async () => {
+        const msgs = USE_CLOUD_API ? adminMessages : readMessages();
+        if (!msgs.length) {
+          showToast('Hộp thư hiện đang trống', 2000);
+          return;
+        }
+        const ok = window.confirm(
+          `Bạn có chắc chắn muốn xóa toàn bộ ${msgs.length} lời nhắn cũ không? Hành động này không thể hoàn tác.`
+        );
+        if (!ok) return;
+
+        btnAdminClearAll.disabled = true;
+        try {
+          if (USE_CLOUD_API) {
+            await clearAllCloudMessages();
+            adminMessages = [];
+          } else {
+            writeMessages([]);
+          }
+          updateAdminCount();
+          showToast('Đã xóa toàn bộ lời nhắn cũ!', 2400);
+        } catch (_) {
+          showToast('Lỗi khi xóa lời nhắn. Vui lòng thử lại!', 2400);
+        } finally {
+          btnAdminClearAll.disabled = false;
+        }
       });
     }
 

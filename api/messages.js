@@ -151,6 +151,21 @@ export default async function handler(req, res) {
       }
 
       const body = await readJsonBody(req);
+      const isClearAll =
+        String((req.query && req.query.all) || '').toLowerCase() === '1' ||
+        String((req.query && req.query.all) || '').toLowerCase() === 'true' ||
+        body.all === true;
+
+      if (isClearAll) {
+        const blobs = await listAllMessageBlobs();
+        const paths = blobs.map((b) => b.pathname).filter((p) => p && p.startsWith(PREFIX));
+        const CHUNK = 50;
+        for (let i = 0; i < paths.length; i += CHUNK) {
+          await del(paths.slice(i, i + CHUNK));
+        }
+        return res.status(200).json({ ok: true, deletedAll: true, deletedCount: paths.length });
+      }
+
       let pathname = String((req.query && req.query.pathname) || body.pathname || '').trim();
       const id = String((req.query && req.query.id) || body.id || '').trim();
       if (!pathname && id) {
