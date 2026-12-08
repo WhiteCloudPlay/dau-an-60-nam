@@ -897,6 +897,8 @@ label { -webkit-tap-highlight-color: transparent; }
   min-width: 0;
   display: flex;
   justify-content: center;
+  align-self: end;
+  padding-top: 24px;
 }
 .tribute-img {
   width: 100%;
