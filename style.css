@@ -2009,6 +2009,8 @@ body[data-khoa="k32"] .album-head__title { color: var(--c-plum); }
 .album-photo {
   margin: 0;
   min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
 }
 .album-photo--gvcn .album-frame {
   border: 2.5px solid var(--c-clover);
@@ -3153,7 +3155,43 @@ body.is-admin .admin-view { display: block; }
 }
 
 /* =========================================================================
-   21. Giảm chuyển động
+   21. TỐI ƯU TỰ ĐỘNG CHO ĐIỆN THOẠI CẤU HÌNH YẾU / MẠNG CHẬM (body.is-lite)
+   ========================================================================= */
+body.is-tab-hidden .starfall-star,
+body.is-tab-hidden .star,
+body.is-tab-hidden .letter-float,
+body.is-tab-hidden .tribute-img {
+  animation-play-state: paused !important;
+}
+body.is-lite .bottom-nav,
+body.is-lite .topbar,
+body.is-lite .modal--soft {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.is-lite .bottom-nav,
+body.is-lite .topbar {
+  background: var(--c-bg);
+}
+body.is-lite .star,
+body.is-lite .starfall-star,
+body.is-lite .tribute-img,
+body.is-lite .notebook-img,
+body.is-lite .letter-img {
+  filter: none !important;
+  will-change: auto;
+}
+body.is-lite .starfall-layer {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+body.is-lite .letter-float,
+body.is-lite .tribute-img {
+  animation: none;
+}
+
+/* =========================================================================
+   22. Giảm chuyển động
    ========================================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

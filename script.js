@@ -295,6 +295,28 @@
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Tự động nhận diện máy cấu hình yếu / mạng chậm để tối ưu hiệu năng mượt mà
+  const PERF_PROFILE = (() => {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(conn && conn.saveData);
+    const slowNet = Boolean(conn && /^(slow-2g|2g|3g)$/i.test(String(conn.effectiveType || '')));
+    const lowRam = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 3;
+    const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+    return {
+      isLite: Boolean(saveData || lowRam || lowCpu),
+      isSaveData: Boolean(saveData || slowNet)
+    };
+  })();
+
+  function applyPerformanceProfile() {
+    document.body.classList.toggle('is-lite', PERF_PROFILE.isLite);
+    const syncVisibility = () => {
+      document.body.classList.toggle('is-tab-hidden', Boolean(document.hidden));
+    };
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+  }
+
   function nameFromPath(path) {
     if (!path) return 'Cựu học sinh';
     const file = path.split('/').pop().replace(/\.[^.]+$/, '');
@@ -846,8 +868,8 @@
         starfallLayer.appendChild(ring);
         ring.addEventListener('animationend', () => ring.remove(), { once: true });
 
-        // 9 mảnh tia sáng bắn tỏa ra xung quanh rồi biến mất
-        const sparkCount = 9;
+        // 9 mảnh tia sáng (giảm còn 6 mảnh trên máy yếu để luôn giữ 60fps)
+        const sparkCount = PERF_PROFILE.isLite ? 6 : 9;
         const palette = [color, '#FFE28A', '#F2B4A0', '#FFFFFF'];
         for (let k = 0; k < sparkCount; k++) {
           const angle = (Math.PI * 2 * k) / sparkCount + (Math.random() - 0.5) * 0.45;
@@ -874,9 +896,12 @@
         }, 2400);
       };
 
+      const activeSpecs = PERF_PROFILE.isLite
+        ? starSpecs.filter((_, idx) => idx % 2 === 0)
+        : starSpecs;
       const starNodes = [];
       const frag = document.createDocumentFragment();
-      starSpecs.forEach((s) => {
+      activeSpecs.forEach((s) => {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 24 24');
         svg.setAttribute('aria-hidden', 'true');
@@ -987,7 +1012,19 @@
     });
 
     // Hiệu ứng đổi ảnh mượt mà với tốc độ khác nhau cho 4 khung ảnh trang chủ
-    Object.keys(HOME_SLIDESHOWS).forEach((key) => {
+    // Tự tạm dừng khi phần Hero ra khỏi màn hình & tiết kiệm dữ liệu khi bật Save-Data / mạng chậm
+    const heroSectionEl = document.getElementById('hero');
+    let heroInView = true;
+    if (heroSectionEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => {
+          heroInView = entries[0] ? entries[0].isIntersecting : true;
+        },
+        { threshold: 0.05 }
+      ).observe(heroSectionEl);
+    }
+
+    if (!PERF_PROFILE.isSaveData) Object.keys(HOME_SLIDESHOWS).forEach((key) => {
       const cfg = HOME_SLIDESHOWS[key];
       if (!cfg || !Array.isArray(cfg.images) || cfg.images.length < 2) return;
       const baseImg = document.querySelector(`img[data-img="${key}"]`);
@@ -997,6 +1034,7 @@
       const overlay = document.createElement('img');
       overlay.className = 'slideshow-layer';
       overlay.alt = '';
+      overlay.decoding = 'async';
       overlay.setAttribute('aria-hidden', 'true');
       frame.appendChild(overlay);
 
@@ -1004,7 +1042,7 @@
       let isTransitioning = false;
 
       const advance = () => {
-        if (document.hidden || isTransitioning) return;
+        if (document.hidden || !heroInView || isTransitioning) return;
         const lb = document.getElementById('lightbox');
         if (lb && lb.classList.contains('is-open')) return;
 
@@ -1260,12 +1298,22 @@
         }
       }
 
-      // Auto-scroll bằng requestAnimationFrame với delta-time (chạy phải -> trái mượt 60fps)
+      // Auto-scroll bằng requestAnimationFrame với delta-time (tự tạm dừng khi cuộn khỏi màn hình)
+      let trackInView = true;
+      let rafId = 0;
+      function scheduleTick() {
+        if (!rafId && trackInView && !document.hidden) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
       function tick(now) {
+        rafId = 0;
+        if (!trackInView || document.hidden) return;
         const dt = Math.min(50, Math.max(0, now - lastTime));
         lastTime = now;
         if (!singleWidth) measureLoop();
-        if (!document.hidden && !paused && !modalPaused && !isDragging && singleWidth > 0) {
+        if (!paused && !modalPaused && !isDragging && singleWidth > 0) {
           virtualLeft += (speedPxPerSec * dt) / 1000;
           trackEl.scrollLeft = virtualLeft;
           if (Math.abs(trackEl.scrollLeft - virtualLeft) > 4) {
@@ -1273,8 +1321,20 @@
           }
           normalizeInfinite();
         }
-        window.requestAnimationFrame(tick);
+        scheduleTick();
       }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          (entries) => {
+            trackInView = entries[0] ? entries[0].isIntersecting : true;
+            if (trackInView) scheduleTick();
+          },
+          { rootMargin: '80px 0px' }
+        ).observe(trackEl);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && trackInView) scheduleTick();
+      });
 
       // Sự kiện chạm/vuốt trên điện thoại và kéo chuột trên desktop
       trackEl.addEventListener('touchstart', () => {
@@ -1342,8 +1402,7 @@
       }
       window.requestAnimationFrame(() => {
         measureLoop();
-        lastTime = performance.now();
-        window.requestAnimationFrame(tick);
+        scheduleTick();
       });
       window.addEventListener('resize', measureLoop);
     }
@@ -1520,7 +1579,7 @@
     const feedEl = document.getElementById('photoFeed');
     const switchBtns = Array.from(document.querySelectorAll('[data-switch-khoa]'));
 
-    const BATCH_SIZE = 12;
+    const BATCH_SIZE = PERF_PROFILE.isLite ? 8 : 12;
     let feedObserver = null;
 
     function updateHeader() {
@@ -2511,6 +2570,7 @@
      9. KHỞI CHẠY THEO TRANG
      ========================================================================= */
   document.addEventListener('DOMContentLoaded', () => {
+    applyPerformanceProfile();
     applyImageConfig();
     const page = document.body.dataset.page;
     const lightbox = createLightbox();
