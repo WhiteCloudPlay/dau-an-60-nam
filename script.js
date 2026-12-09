@@ -400,9 +400,11 @@
     }
   }
 
-  // Lưu ảnh kỷ niệm về máy (hỗ trợ cả Android, iOS và máy tính)
-  async function saveImageToDevice(src, filenameHint) {
-    if (!src) return;
+  // Bộ đệm File ảnh sẵn sàng trong RAM để trên iPhone/iPad gọi navigator.share() đồng bộ
+  // ngay trong cú chạm (tránh Safari hết hạn user-gesture sau khi await fetch rồi rơi về thư mục Tệp)
+  const photoFileCache = new Map();
+
+  function buildDownloadMeta(src, filenameHint) {
     const rawName = String(filenameHint || 'dau-an-60-nam')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -411,39 +413,90 @@
       .replace(/^-+|-+$/g, '')
       .toLowerCase()
       .slice(0, 64) || 'dau-an-60-nam';
-    const extMatch = src.split('?')[0].match(/\.(jpg|jpeg|png|webp|mp4|mov|webm)$/i);
+    const extMatch = String(src || '').split('?')[0].match(/\.(jpg|jpeg|png|webp|mp4|mov|webm)$/i);
     const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
     const isVideoFile = /^(mp4|mov|webm)$/i.test(ext);
+    const mimeType =
+      ext === 'png'
+        ? 'image/png'
+        : ext === 'webp'
+          ? 'image/webp'
+          : ext === 'mp4'
+            ? 'video/mp4'
+            : 'image/jpeg';
     const fileName = rawName.startsWith('dau-an-60-nam') ? `${rawName}.${ext}` : `dau-an-60-nam-${rawName}.${ext}`;
+    return { ext, isVideoFile, mimeType, fileName };
+  }
+
+  function isAppleMobileDevice() {
+    return (
+      (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    );
+  }
+
+  function warmPhotoFileCache(src, filenameHint) {
+    if (!src || !isAppleMobileDevice() || typeof File === 'undefined') return;
+    if (photoFileCache.has(src)) return;
+    const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
+    if (isVideoFile) return;
+    window
+      .fetch(src)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((rawBlob) => {
+        if (!rawBlob) return;
+        const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
+        const file = new File([blob], fileName, { type: mimeType });
+        if (photoFileCache.size > 12) {
+          const firstKey = photoFileCache.keys().next().value;
+          if (firstKey) photoFileCache.delete(firstKey);
+        }
+        photoFileCache.set(src, { file, blob, fileName, mimeType });
+      })
+      .catch(() => { /* bỏ qua lỗi mạng khi preload */ });
+  }
+
+  // Lưu ảnh kỷ niệm về máy (iPhone/iPad: mở ngay bảng Chia sẻ -> "Lưu hình ảnh" vào app Ảnh; Android/PC: tải thẳng ảnh chuẩn MIME)
+  async function saveImageToDevice(src, filenameHint) {
+    if (!src) return;
+    const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
+    const isAppleMobile = isAppleMobileDevice();
+
+    // 1. Nếu là iPhone/iPad và ảnh đã có sẵn trong cache -> gọi navigator.share() NGAY LẬP TỨC trước mọi await!
+    if (!isVideoFile && isAppleMobile && typeof File !== 'undefined' && navigator.share && photoFileCache.has(src)) {
+      const cached = photoFileCache.get(src);
+      const canShareFile = !navigator.canShare || navigator.canShare({ files: [cached.file] });
+      if (canShareFile) {
+        try {
+          await navigator.share({ files: [cached.file] });
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === 'AbortError') return;
+        }
+      }
+    }
 
     try {
       const res = await window.fetch(src);
       if (!res.ok) throw new Error('FETCH_FAILED');
       const rawBlob = await res.blob();
-      const mimeType =
-        ext === 'png'
-          ? 'image/png'
-          : ext === 'webp'
-            ? 'image/webp'
-            : ext === 'mp4'
-              ? 'video/mp4'
-              : 'image/jpeg';
       const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
 
-      // Trên iPhone & iPad (kể cả iPadOS báo userAgent Macintosh): mở bảng Chia sẻ hệ thống để chọn "Lưu hình ảnh" thẳng vào app Ảnh (Photos)
-      const isAppleMobile =
-        (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (!isVideoFile && isAppleMobile && typeof File !== 'undefined' && navigator.share) {
+      if (!isVideoFile && isAppleMobile && typeof File !== 'undefined') {
         const file = new File([blob], fileName, { type: mimeType });
-        const canShareFile = !navigator.canShare || navigator.canShare({ files: [file] });
-        if (canShareFile) {
-          try {
-            showToast('Chọn "Lưu hình ảnh" để lưu thẳng vào app Ảnh (Photos)!', 3000);
-            await navigator.share({ files: [file] });
-            return;
-          } catch (shareErr) {
-            if (shareErr && shareErr.name === 'AbortError') return;
+        photoFileCache.set(src, { file, blob, fileName, mimeType });
+        if (navigator.share) {
+          const canShareFile = !navigator.canShare || navigator.canShare({ files: [file] });
+          if (canShareFile) {
+            try {
+              await navigator.share({ files: [file] });
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') return;
+              // Nếu Safari hết hạn user-gesture sau fetch: ảnh đã được cache, nhắc chạm lại 1 lần nữa để mở bảng "Lưu hình ảnh"
+              showToast('Ảnh đã sẵn sàng! Chạm "Lưu ảnh" thêm 1 lần để lưu vào app Ảnh (Photos)', 3400);
+              return;
+            }
           }
         }
       }
@@ -552,6 +605,7 @@
       imgEl.src = item.src;
       imgEl.alt = item.caption || 'Ảnh kỷ niệm';
       if (imgEl.complete && imgEl.naturalWidth > 0) onLoad();
+      warmPhotoFileCache(item.src, item.caption || 'ky-niem');
 
       captionEl.textContent = item.caption || '';
       counterEl.textContent = items.length > 1 ? `${currentIndex + 1} / ${items.length}` : '';
@@ -1180,6 +1234,7 @@
       alumniModalBio.textContent = person.bio || '';
       alumniModalBio.hidden = !person.bio;
       bindImage(alumniModalImg, person.image, alumniModalFrame);
+      warmPhotoFileCache(person.image, displayName);
 
       alumniModal.classList.add('is-open');
       alumniModal.setAttribute('aria-hidden', 'false');
@@ -1752,6 +1807,9 @@
               saveBtn.className = 'album-save-btn';
               saveBtn.setAttribute('aria-label', `Lưu ${item.title} về máy`);
               saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg><span>Lưu</span>';
+              saveBtn.addEventListener('pointerdown', () => {
+                warmPhotoFileCache(item.src, `${currentKhoa}-${className}-${i + 1}`);
+              }, { passive: true });
               saveBtn.addEventListener('click', async (e) => {
                 e.stopPropagation();
                 saveBtn.disabled = true;
