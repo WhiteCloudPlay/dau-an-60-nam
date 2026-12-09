@@ -791,35 +791,35 @@
       };
       const starPath = 'M12 1.2l3.15 6.85 7.45.88-5.52 5.1 1.48 7.37L12 17.72 5.44 21.4l1.48-7.37L1.4 8.93l7.45-.88z';
       const starSpecs = [
-        // Sao nhỏ rõ cánh (14px–17px)
-        { x: 6,  sz: 14, dur: 20, delay: -4,  op: 0.56, drift: 18,  rot: 185,  cls: '' },
-        { x: 20, sz: 15, dur: 54, delay: -15, op: 0.52, drift: -16, rot: -155, cls: 'starfall-star--sage' },
-        { x: 35, sz: 16, dur: 25, delay: -11, op: 0.56, drift: 22,  rot: 210,  cls: 'starfall-star--blush' },
-        { x: 52, sz: 14, dur: 60, delay: -36, op: 0.50, drift: -18, rot: -190, cls: '' },
-        { x: 67, sz: 17, dur: 18, delay: -8,  op: 0.56, drift: 16,  rot: 220,  cls: 'starfall-star--blush' },
-        { x: 82, sz: 15, dur: 48, delay: -28, op: 0.52, drift: -14, rot: -165, cls: 'starfall-star--sage' },
-        { x: 92, sz: 16, dur: 28, delay: -19, op: 0.54, drift: -18, rot: 175,  cls: '' },
+        // Sao nhỏ rõ cánh (14px–17px) – rơi chậm, nhẹ nhàng
+        { x: 6,  sz: 14, dur: 38, delay: -6,  op: 0.56, drift: 18,  rot: 185,  cls: '' },
+        { x: 20, sz: 15, dur: 76, delay: -22, op: 0.52, drift: -16, rot: -155, cls: 'starfall-star--sage' },
+        { x: 35, sz: 16, dur: 46, delay: -18, op: 0.56, drift: 22,  rot: 210,  cls: 'starfall-star--blush' },
+        { x: 52, sz: 14, dur: 84, delay: -48, op: 0.50, drift: -18, rot: -190, cls: '' },
+        { x: 67, sz: 17, dur: 34, delay: -12, op: 0.56, drift: 16,  rot: 220,  cls: 'starfall-star--blush' },
+        { x: 82, sz: 15, dur: 68, delay: -38, op: 0.52, drift: -14, rot: -165, cls: 'starfall-star--sage' },
+        { x: 92, sz: 16, dur: 50, delay: -30, op: 0.54, drift: -18, rot: 175,  cls: '' },
         // Sao cỡ vừa (20px–28px)
-        { x: 11, sz: 22, dur: 23, delay: -14, op: 0.50, drift: 24,  rot: 195,  cls: 'starfall-star--blush' },
-        { x: 24, sz: 26, dur: 44, delay: -7,  op: 0.48, drift: -22, rot: -160, cls: '' },
-        { x: 39, sz: 20, dur: 19, delay: -12, op: 0.52, drift: 20,  rot: 225,  cls: 'starfall-star--sage' },
-        { x: 55, sz: 28, dur: 56, delay: -32, op: 0.46, drift: -24, rot: -145, cls: 'starfall-star--blush' },
-        { x: 70, sz: 21, dur: 30, delay: -5,  op: 0.50, drift: 18,  rot: 185,  cls: '' },
-        { x: 85, sz: 25, dur: 64, delay: -45, op: 0.46, drift: -20, rot: -170, cls: 'starfall-star--blush' },
-        { x: 16, sz: 24, dur: 38, delay: -27, op: 0.48, drift: 16,  rot: 165,  cls: '' },
-        { x: 46, sz: 22, dur: 50, delay: -18, op: 0.48, drift: -18, rot: -180, cls: 'starfall-star--sage' },
-        { x: 75, sz: 27, dur: 22, delay: -9,  op: 0.48, drift: 22,  rot: 205,  cls: 'starfall-star--blush' },
-        { x: 89, sz: 20, dur: 46, delay: -35, op: 0.50, drift: -16, rot: -155, cls: '' },
-        { x: 61, sz: 24, dur: 33, delay: -24, op: 0.48, drift: 20,  rot: 170,  cls: 'starfall-star--sage' },
-        // Sao lớn nổi bật rõ dáng ngôi sao (32px–42px), độ mờ dịu để không làm lu mờ nội dung
-        { x: 8,  sz: 34, dur: 52, delay: -10, op: 0.40, drift: 26,  rot: 140,  cls: 'starfall-star--blush' },
-        { x: 28, sz: 32, dur: 27, delay: -21, op: 0.42, drift: -24, rot: -165, cls: '' },
-        { x: 42, sz: 42, dur: 68, delay: -50, op: 0.36, drift: 28,  rot: 130,  cls: 'starfall-star--blush' },
-        { x: 58, sz: 36, dur: 36, delay: -3,  op: 0.40, drift: -22, rot: -150, cls: '' },
-        { x: 73, sz: 40, dur: 60, delay: -38, op: 0.36, drift: 24,  rot: 155,  cls: 'starfall-star--sage' },
-        { x: 84, sz: 33, dur: 24, delay: -16, op: 0.42, drift: -26, rot: -185, cls: 'starfall-star--blush' },
-        { x: 18, sz: 38, dur: 48, delay: -29, op: 0.38, drift: -20, rot: 145,  cls: '' },
-        { x: 64, sz: 35, dur: 41, delay: -33, op: 0.40, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
+        { x: 11, sz: 22, dur: 42, delay: -24, op: 0.50, drift: 24,  rot: 195,  cls: 'starfall-star--blush' },
+        { x: 24, sz: 26, dur: 66, delay: -11, op: 0.48, drift: -22, rot: -160, cls: '' },
+        { x: 39, sz: 20, dur: 36, delay: -19, op: 0.52, drift: 20,  rot: 225,  cls: 'starfall-star--sage' },
+        { x: 55, sz: 28, dur: 80, delay: -44, op: 0.46, drift: -24, rot: -145, cls: 'starfall-star--blush' },
+        { x: 70, sz: 21, dur: 52, delay: -9,  op: 0.50, drift: 18,  rot: 185,  cls: '' },
+        { x: 85, sz: 25, dur: 88, delay: -60, op: 0.46, drift: -20, rot: -170, cls: 'starfall-star--blush' },
+        { x: 16, sz: 24, dur: 60, delay: -41, op: 0.48, drift: 16,  rot: 165,  cls: '' },
+        { x: 46, sz: 22, dur: 72, delay: -28, op: 0.48, drift: -18, rot: -180, cls: 'starfall-star--sage' },
+        { x: 75, sz: 27, dur: 40, delay: -16, op: 0.48, drift: 22,  rot: 205,  cls: 'starfall-star--blush' },
+        { x: 89, sz: 20, dur: 68, delay: -50, op: 0.50, drift: -16, rot: -155, cls: '' },
+        { x: 61, sz: 24, dur: 54, delay: -36, op: 0.48, drift: 20,  rot: 170,  cls: 'starfall-star--sage' },
+        // Sao lớn nổi bật rõ dáng ngôi sao (32px–42px)
+        { x: 8,  sz: 34, dur: 74, delay: -16, op: 0.40, drift: 26,  rot: 140,  cls: 'starfall-star--blush' },
+        { x: 28, sz: 32, dur: 48, delay: -34, op: 0.42, drift: -24, rot: -165, cls: '' },
+        { x: 42, sz: 42, dur: 92, delay: -66, op: 0.36, drift: 28,  rot: 130,  cls: 'starfall-star--blush' },
+        { x: 58, sz: 36, dur: 58, delay: -6,  op: 0.40, drift: -22, rot: -150, cls: '' },
+        { x: 73, sz: 40, dur: 84, delay: -52, op: 0.36, drift: 24,  rot: 155,  cls: 'starfall-star--sage' },
+        { x: 84, sz: 33, dur: 44, delay: -28, op: 0.42, drift: -26, rot: -185, cls: 'starfall-star--blush' },
+        { x: 18, sz: 38, dur: 70, delay: -42, op: 0.38, drift: -20, rot: 145,  cls: '' },
+        { x: 64, sz: 35, dur: 62, delay: -49, op: 0.40, drift: 22,  rot: -160, cls: 'starfall-star--blush' }
       ];
       const popStar = (svg, spec) => {
         if (svg.classList.contains('is-popped')) return;
@@ -874,6 +874,7 @@
         }, 2400);
       };
 
+      const starNodes = [];
       const frag = document.createDocumentFragment();
       starSpecs.forEach((s) => {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -890,15 +891,46 @@
         svg.style.setProperty('--op', String(s.op));
         svg.style.setProperty('--drift', `${s.drift}px`);
         svg.style.setProperty('--rot', `${s.rot}deg`);
-        svg.addEventListener('pointerdown', (e) => {
-          e.stopPropagation();
-          popStar(svg, s);
-        });
+        starNodes.push({ svg, spec: s });
         frag.appendChild(svg);
       });
       starfallLayer.appendChild(frag);
       updateStarfallHeight();
       window.addEventListener('resize', updateStarfallHeight);
+      window.addEventListener('load', updateStarfallHeight, { once: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateStarfallHeight).observe(indexPageEl);
+      }
+
+      // Bắt chạm toàn trang (Header -> Footer) với bán kính nhận chạm rộng >= 38px quanh mỗi ngôi sao
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (e.target && e.target.closest('a, button, input, textarea, [role="button"], .modal, .lightbox, .bottom-nav')) {
+            return;
+          }
+          const px = e.clientX;
+          const py = e.clientY;
+          let best = null;
+          let bestDist = Infinity;
+          for (let i = 0; i < starNodes.length; i++) {
+            const node = starNodes[i];
+            if (node.svg.classList.contains('is-popped')) continue;
+            const rect = node.svg.getBoundingClientRect();
+            if (rect.bottom < -40 || rect.top > window.innerHeight + 40) continue;
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const hitRadius = Math.max(38, rect.width * 1.15);
+            const dist = Math.hypot(px - cx, py - cy);
+            if (dist <= hitRadius && dist < bestDist) {
+              bestDist = dist;
+              best = node;
+            }
+          }
+          if (best) popStar(best.svg, best.spec);
+        },
+        { passive: true }
+      );
     }
 
     // Tooltip avatar Quote Card
