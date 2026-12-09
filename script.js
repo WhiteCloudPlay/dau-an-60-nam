@@ -89,28 +89,28 @@
         name: 'PGS.TS Lê Khải Hòa',
         job: 'Phó Giáo sư – Tiến sĩ • 12G',
         className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Chủ nhiệm khoa, Phó Giáo Sư, Tiến Sĩ'
+        bio: 'Chủ nhiệm khoa – Học viện Hậu cần (Chuyên ngành: Cơ học Vật rắn)'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-dang-tien-12g.jpg',
         name: 'TS. Nguyễn Đăng Tiến',
         job: 'Tiến sĩ • 12G',
         className: 'Lớp 12G • K31 (1996-1999) • Sinh năm 1980',
-        bio: 'Giảng viên, Trưởng khoa'
+        bio: 'Giảng viên, Trưởng khoa Du lịch & Ngoại ngữ – Trường Đại học Sao Đỏ'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-thi-thu-phuong-12a.jpg',
         name: 'TS. Nguyễn Thị Thu Phương',
         job: 'Tiến sĩ • 12A',
         className: 'Lớp 12A • K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Giảng viên, Tiến sĩ ĐH Công Nghiệp HN'
+        bio: 'Giảng viên, Tiến sĩ Hóa học – Trường Đại học Công nghiệp Hà Nội'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-duc-thao.jpg',
         name: 'TS. Nguyễn Đức Thảo',
         job: 'Tiến sĩ • K31',
         className: 'K31 (1996-1999) • Sinh năm 1981',
-        bio: 'Giám đốc đào tạo'
+        bio: 'Giám đốc đào tạo – Công ty TNHH Samsung Display Vietnam (Kỹ thuật điều khiển & Tự động hóa)'
       },
       {
         image: './assets/images/alumni/k31/ts-nguyen-thi-thu-nga.jpg',
@@ -123,7 +123,7 @@
         image: './assets/images/alumni/k31/ts-phung-duc-manh.jpg',
         name: 'TS. Phùng Đức Mạnh',
         job: 'Tiến sĩ • K31',
-        className: 'K31 (1996-1999)',
+        className: 'K31 (1996-1999) • Sinh năm 1981',
         bio: 'Tiến sĩ – Tổng cục Công nghiệp quốc phòng'
       }
     ],
@@ -133,14 +133,14 @@
         name: 'TS. Lê Thu Hà',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Tiến sĩ – Học Viện Báo Chí và Tuyên truyền'
+        bio: 'Phó Viện trưởng – Viện Báo chí - Truyền thông, Học viện Báo chí và Tuyên truyền'
       },
       {
         image: './assets/images/alumni/k32/ts-pham-thi-han.jpg',
         name: 'TS. Phạm Thị Hân',
         job: 'Tiến sĩ • K32',
         className: 'K32 (1997-2000) • Sinh năm 1982',
-        bio: 'Tiến sĩ – Bệnh Viện K'
+        bio: 'Phó Trưởng khoa – Khoa Giải phẫu bệnh - Sinh học phân tử Quán Sứ, Bệnh viện K'
       },
       {
         image: './assets/images/alumni/k32/ts-nguyen-thi-hong-khanh.jpg',
@@ -148,6 +148,13 @@
         job: 'Tiến sĩ • 12A8',
         className: 'Lớp 12A8 (Bí thư) • K32 (1997-2000)',
         bio: 'Tiến sĩ – Giảng viên khoa Điện toán và công nghệ số năng lượng, Trường Đại học Điện Lực; Giám đốc công ty công nghệ và giáo dục Trí Anh'
+      },
+      {
+        image: './assets/images/alumni/k32/ts-nguyen-phuc-hau.jpg',
+        name: 'TS. Nguyễn Phúc Hậu',
+        job: 'Tiến sĩ • K32',
+        className: 'K32 (1997-2000) • Tiến sĩ (2021)',
+        bio: 'Tiến sĩ, Giảng viên (2021) – Chuyên ngành: Tin học và Kỹ thuật tính toán – Trường Đại học Điện lực'
       }
     ]
   };
