@@ -26,6 +26,7 @@
 
 /* ---------- 2. Design tokens ---------- */
 :root {
+  color-scheme: light dark;
   /* A. Bảng màu chính – Kỷ niệm 60 năm (index.html, album.html, Bottom Nav) */
   --c-olive: #A3A380;        /* Olive Petal – xanh ô-liu trầm */
   --c-clover: #D7CE93;       /* Golden Clover – vàng cỏ ba lá nhạt */
@@ -2882,7 +2883,213 @@ body.is-admin .admin-view { display: block; }
 }
 
 /* =========================================================================
-   20. Giảm chuyển động
+   20. DARK MODE ẤM ÁP & SÁNG SỦA (chống vỡ màu khi trình duyệt bật Force Dark)
+   ========================================================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Nền ô-liu ấm nhẹ (không đen kịt), giữ đúng phong cách Vintage Scrapbook */
+    --c-bg: #272B21;
+    --c-surface: #32372A;
+    --c-daisy: #383E30;
+    --c-olive: #B5BC94;
+    --c-clover: #F0E3A4;
+    --c-blush: #EEBAA6;
+    --c-peach: #E6A9AF;
+    --c-peach-deep: #C4767F;
+    --c-ink: #FAF6E8;
+    --c-text-dark: #F4EFE0;
+    --c-neutral: #E2DBCA;
+    --c-primary: #C8D2A4;
+    --c-secondary: #EEBAA6;
+    --c-terra: #F2B99E;
+    --c-plum: #F2B8C0;
+    --c-sage-tint: #353D2D;
+    --c-rose-tint: #453538;
+    --c-border: rgba(240, 231, 204, 0.24);
+    --c-border-soft: rgba(240, 231, 204, 0.14);
+    --c-shadow: rgba(0, 0, 0, 0.34);
+    --c-shadow-strong: rgba(0, 0, 0, 0.5);
+    --c-glow: rgba(240, 227, 164, 0.45);
+
+    /* Hộp thư (mailbox.html) – hồng phấn trầm ấm, sáng chữ rõ nét */
+    --m-bg: #2C2428;
+    --m-blush: #3C3035;
+    --m-rose: #E592A0;
+    --m-slate: rgba(247, 232, 236, 0.24);
+    --m-steel: #C4B4BA;
+    --m-taupe: #FAF0F3;
+    --m-white: #362B30;
+    --m-sub: #E2CFD5;
+    --m-error: #FF8DA6;
+    --m-shadow: rgba(0, 0, 0, 0.36);
+    --m-shadow-strong: rgba(0, 0, 0, 0.52);
+  }
+
+  /* Quote Card & Hero */
+  .quote-card {
+    background: #313729;
+    border-color: rgba(200, 210, 164, 0.6);
+  }
+  .quote-madeby { color: #F0E3A4; }
+  .quote-text { color: #FAF6E8; }
+  .arch-text { fill: #A9CDBE; }
+  .welcome-khoa { color: #F2B99E; }
+  .khoa-pill {
+    background: #353D2D;
+    border-color: rgba(200, 210, 164, 0.65);
+    color: #FAF6E8;
+  }
+  .khoa-pill[data-scroll-album="#album-k32"] {
+    background: #463538;
+    border-color: rgba(230, 169, 175, 0.7);
+  }
+
+  /* Lời tri ân – chữ sáng rõ, từ khóa nổi bật không bị tối chìm */
+  .tribute {
+    background: linear-gradient(180deg, #272B21 0%, #2D3226 100%);
+  }
+  .tribute-title {
+    color: #F2AAB2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+  }
+  .tribute-body { color: #ECE5D5; }
+  .tribute-body strong {
+    background: linear-gradient(90deg, #AEDAB7 0%, #F8C6C6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  }
+
+  /* Vinh danh cựu học sinh */
+  .honor { background: #2D3226; }
+  .ribbon {
+    background: #4A5836;
+    color: #FAF6E8;
+  }
+  .ribbon-fold { background: #2E3721; }
+  .honor-strip--k31 {
+    background: linear-gradient(180deg, #353D2C 0%, #2F3627 100%);
+  }
+  .honor-strip--k32 {
+    background: linear-gradient(180deg, #433437 0%, #3A2C2F 100%);
+  }
+  .alumni-card {
+    background: #2C3126;
+    border-color: rgba(240, 231, 204, 0.2);
+  }
+  .alumni-name { color: #FAF6E8; }
+  .alumni-job { color: #DFD7C4; }
+
+  /* Album trang chủ & trang album.html */
+  .album-sec {
+    background: linear-gradient(180deg, #2D3226 0%, #272B21 100%);
+  }
+  .album-heading {
+    background: linear-gradient(135deg, #D8E2B6 0%, #F4C4B0 52%, #F0ABB3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .album-card { background: #33392B; }
+  .album-card--k32 { background: #433437; }
+  .album-card__name { color: #FAF6E8; }
+  .album-card__years { color: #DFD7C4; }
+
+  /* Footer */
+  .site-footer {
+    background: linear-gradient(180deg, #32372A 0%, #25291F 100%);
+  }
+  .footer-title {
+    background: #3A4031;
+    color: #FAF6E8;
+  }
+  .thanks-text { color: #FAF6E8; }
+  .sub-footer { color: #C9C1AF; }
+
+  /* Thanh điều hướng đáy, Topbar & Nút bấm giữ tương phản cao */
+  .bottom-nav,
+  .topbar {
+    background: rgba(37, 41, 31, 0.94);
+    border-color: rgba(240, 231, 204, 0.18);
+  }
+  .nav-item { color: #CFC8B6; }
+  .nav-item.active { color: #F0E3A4; }
+  .btn--primary {
+    background: #4E5E36;
+    border-color: #6B7E4E;
+    color: #FAF6E8;
+  }
+  .btn--secondary {
+    background: #9E5E66;
+    border-color: #B8727B;
+    color: #FAF6E8;
+  }
+  .btn--neutral {
+    background: #464B3E;
+    border-color: rgba(240, 231, 204, 0.25);
+    color: #FAF6E8;
+  }
+  .khoa-switch__btn.is-active,
+  .class-tab.is-active {
+    background: #4E5E36;
+    border-color: #7D925E;
+    color: #FAF6E8;
+  }
+  body[data-khoa="k32"] .khoa-switch__btn.is-active,
+  body[data-khoa="k32"] .class-tab.is-active {
+    background: #A86069;
+    border-color: #CA7D86;
+    color: #FAF6E8;
+  }
+  .album-save-btn {
+    background: #3A4131;
+    color: #E8F0CE;
+    border-color: rgba(240, 231, 204, 0.25);
+  }
+  .back-to-top {
+    background: #4E5E36;
+    color: #FAF6E8;
+  }
+  body[data-khoa="k32"] .back-to-top { background: #A86069; }
+  .modal-close {
+    background: #4E5E36;
+    color: #FAF6E8;
+  }
+  .btn-save-photo {
+    background: #38402E;
+    border-color: #8CA06C;
+    color: #FAF6E8;
+  }
+
+  /* Hộp thư (mailbox.html) trong Dark Mode */
+  body[data-page="mailbox"] .topbar {
+    background: rgba(44, 36, 40, 0.94);
+    border-bottom-color: rgba(247, 232, 236, 0.16);
+  }
+  body[data-page="mailbox"] .btn.btn-back {
+    background: #534249;
+    border-color: rgba(247, 232, 236, 0.24);
+    color: #FAF0F3;
+  }
+  body[data-page="mailbox"] .btn--primary {
+    background: #B86373;
+    border-color: #D47E8E;
+    color: #FFFFFF;
+  }
+  body[data-page="mailbox"] .letter-paper {
+    background-color: #3A2F34;
+    border-color: rgba(247, 232, 236, 0.22);
+  }
+  body[data-page="mailbox"] .admin-card,
+  body[data-page="mailbox"] .sent-notice {
+    background: #362B30;
+    border-color: rgba(247, 232, 236, 0.2);
+  }
+}
+
+/* =========================================================================
+   21. Giảm chuyển động
    ========================================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
