@@ -2962,9 +2962,26 @@ body.is-admin .admin-view { display: block; }
     border-color: rgba(212, 222, 176, 0.72);
     color: #FFFDF5;
   }
+  .khoa-pill:hover {
+    background: #5C694D;
+    color: #FFFFFF;
+  }
+  .khoa-pill:active {
+    background: #6B7B56;
+    color: #FFFFFF;
+  }
   .khoa-pill[data-scroll-album="#album-k32"] {
     background: #5E484D;
     border-color: rgba(235, 178, 184, 0.75);
+    color: #FFFDF5;
+  }
+  .khoa-pill[data-scroll-album="#album-k32"]:hover {
+    background: #775961;
+    color: #FFFFFF;
+  }
+  .khoa-pill[data-scroll-album="#album-k32"]:active {
+    background: #B56A74;
+    color: #FFFFFF;
   }
 
   /* Lời tri ân – sáng sủa, từ khóa rõ nét */
