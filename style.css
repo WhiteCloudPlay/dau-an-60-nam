@@ -2924,6 +2924,22 @@ body.is-admin .admin-view { display: block; }
     --m-shadow-strong: rgba(0, 0, 0, 0.44);
   }
 
+  /* Khung nền ngoài trên iPad/Desktop tối hơn trang chính để trang nổi bật đúng chiều sâu */
+  html,
+  body {
+    background: #252A1F;
+  }
+  body[data-page="mailbox"] {
+    background: #282024;
+  }
+  .page {
+    background: var(--c-bg);
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.45);
+  }
+  .hero-bg {
+    filter: brightness(0.8) contrast(1.08) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.36));
+  }
+
   /* Quote Card & Hero */
   .hero-title,
   .title-60,
@@ -3115,8 +3131,19 @@ body.is-admin .admin-view { display: block; }
     color: #FFFFFF;
   }
   body[data-page="mailbox"] .letter-paper {
-    background-color: #4D3E44;
-    border-color: rgba(250, 236, 240, 0.26);
+    background-image: none !important;
+    background: linear-gradient(180deg, #4E3F45 0%, #45373D 100%);
+    border-color: rgba(250, 236, 240, 0.28);
+  }
+  body[data-page="mailbox"] .letter-from,
+  body[data-page="mailbox"] .letter-body,
+  body[data-page="mailbox"] .letter-label {
+    color: #FFF4F7;
+  }
+  body[data-page="mailbox"] .field-input {
+    background: #3E3136;
+    color: #FFF4F7;
+    border-color: rgba(250, 236, 240, 0.28);
   }
   body[data-page="mailbox"] .admin-card,
   body[data-page="mailbox"] .sent-notice {
