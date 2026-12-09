@@ -2888,218 +2888,235 @@ body.is-admin .admin-view { display: block; }
    ========================================================================= */
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Nền ô-liu ấm nhẹ (không đen kịt), giữ đúng phong cách Vintage Scrapbook */
-    --c-bg: #272B21;
-    --c-surface: #32372A;
-    --c-daisy: #383E30;
-    --c-olive: #B5BC94;
-    --c-clover: #F0E3A4;
-    --c-blush: #EEBAA6;
-    --c-peach: #E6A9AF;
-    --c-peach-deep: #C4767F;
-    --c-ink: #FAF6E8;
-    --c-text-dark: #F4EFE0;
-    --c-neutral: #E2DBCA;
-    --c-primary: #C8D2A4;
-    --c-secondary: #EEBAA6;
-    --c-terra: #F2B99E;
-    --c-plum: #F2B8C0;
-    --c-sage-tint: #353D2D;
-    --c-rose-tint: #453538;
-    --c-border: rgba(240, 231, 204, 0.24);
-    --c-border-soft: rgba(240, 231, 204, 0.14);
-    --c-shadow: rgba(0, 0, 0, 0.34);
-    --c-shadow-strong: rgba(0, 0, 0, 0.5);
-    --c-glow: rgba(240, 227, 164, 0.45);
+    /* Nền ô-liu sáng ấm dễ chịu (không tối đen), giữ trọn nét Vintage Scrapbook */
+    --c-bg: #383E30;
+    --c-surface: #444B3A;
+    --c-daisy: #4C5442;
+    --c-olive: #C2C9A2;
+    --c-clover: #F4E8AE;
+    --c-blush: #F2C2AE;
+    --c-peach: #EBB2B8;
+    --c-peach-deep: #CC7E87;
+    --c-ink: #FFFDF5;
+    --c-text-dark: #FAF5E6;
+    --c-neutral: #EDE7D7;
+    --c-primary: #D4DEB0;
+    --c-secondary: #F2C2AE;
+    --c-terra: #F6C2A8;
+    --c-plum: #F7C2C9;
+    --c-sage-tint: #49523D;
+    --c-rose-tint: #5C464B;
+    --c-border: rgba(248, 240, 214, 0.28);
+    --c-border-soft: rgba(248, 240, 214, 0.16);
+    --c-shadow: rgba(0, 0, 0, 0.28);
+    --c-shadow-strong: rgba(0, 0, 0, 0.42);
+    --c-glow: rgba(244, 232, 174, 0.52);
 
-    /* Hộp thư (mailbox.html) – hồng phấn trầm ấm, sáng chữ rõ nét */
-    --m-bg: #2C2428;
-    --m-blush: #3C3035;
-    --m-rose: #E592A0;
-    --m-slate: rgba(247, 232, 236, 0.24);
-    --m-steel: #C4B4BA;
-    --m-taupe: #FAF0F3;
-    --m-white: #362B30;
-    --m-sub: #E2CFD5;
-    --m-error: #FF8DA6;
-    --m-shadow: rgba(0, 0, 0, 0.36);
-    --m-shadow-strong: rgba(0, 0, 0, 0.52);
+    /* Hộp thư (mailbox.html) – hồng phấn trầm sáng ấm */
+    --m-bg: #3B3035;
+    --m-blush: #4D3E44;
+    --m-rose: #EA9AA8;
+    --m-slate: rgba(250, 236, 240, 0.28);
+    --m-steel: #D2C2C8;
+    --m-taupe: #FFF4F7;
+    --m-white: #47383F;
+    --m-sub: #ECDCE1;
+    --m-error: #FF94AC;
+    --m-shadow: rgba(0, 0, 0, 0.3);
+    --m-shadow-strong: rgba(0, 0, 0, 0.44);
   }
 
   /* Quote Card & Hero */
   .hero-title,
   .title-60,
-  .title-sub { color: #FAF7EC; }
-  .title-nam { color: #F5E8A8; }
-  .avatar-tooltip { background: #4E5E36; color: #FAF7EC; }
+  .title-sub { color: #FFFDF5; }
+  .title-nam { color: #F7EBAC; }
+  .avatar-tooltip { background: #5E7044; color: #FFFDF5; }
   .quote-card {
-    background: #313729;
-    border-color: rgba(200, 210, 164, 0.6);
+    background: #454D3B;
+    border-color: rgba(212, 222, 176, 0.68);
   }
-  .quote-madeby { color: #F0E3A4; }
-  .quote-text { color: #FAF6E8; }
-  .arch-text { fill: #A9CDBE; }
-  .welcome-khoa { color: #F2B99E; }
+  .quote-madeby { color: #F4E8AE; }
+  .quote-text { color: #FFFDF5; }
+  .arch-text { fill: #B7DACB; }
+  .welcome-khoa { color: #F6C2A8; }
   .khoa-pill {
-    background: #353D2D;
-    border-color: rgba(200, 210, 164, 0.65);
-    color: #FAF6E8;
+    background: #4A543E;
+    border-color: rgba(212, 222, 176, 0.72);
+    color: #FFFDF5;
   }
   .khoa-pill[data-scroll-album="#album-k32"] {
-    background: #463538;
-    border-color: rgba(230, 169, 175, 0.7);
+    background: #5E484D;
+    border-color: rgba(235, 178, 184, 0.75);
   }
 
-  /* Lời tri ân – chữ sáng rõ, từ khóa nổi bật không bị tối chìm */
+  /* Lời tri ân – sáng sủa, từ khóa rõ nét */
   .tribute {
-    background: linear-gradient(180deg, #272B21 0%, #2D3226 100%);
+    background: linear-gradient(180deg, #383E30 0%, #3F4636 100%);
   }
   .tribute-title {
-    color: #F2AAB2;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    color: #F6B4BC;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
   }
-  .tribute-body { color: #ECE5D5; }
-  .tribute-body strong { color: #F5BFC4; }
-  .tribute-body strong:nth-of-type(odd) { color: #AEDAB7; }
+  .tribute-body { color: #F3EDE0; }
+  .tribute-body strong { color: #F9C8CD; }
+  .tribute-body strong:nth-of-type(odd) { color: #BBE6C4; }
 
-  /* Vinh danh cựu học sinh */
-  .honor { background: #2D3226; }
+  /* Vinh danh cựu học sinh – sáng, nổi bật khung ảnh & thẻ niên khóa */
+  .honor { background: #3F4636; }
   .ribbon {
-    background: #5E6F45;
+    background: #708253;
     color: #FFFFFF;
-    box-shadow: inset 0 0 0 1.5px rgba(240, 227, 164, 0.78), 0 8px 18px rgba(0, 0, 0, 0.34);
+    box-shadow: inset 0 0 0 1.5px rgba(244, 232, 174, 0.85), 0 8px 18px rgba(0, 0, 0, 0.28);
   }
   .ribbon::before,
-  .ribbon::after { background: #4B5A36; }
-  .ribbon-fold--l { border-color: transparent #344024 transparent transparent; }
-  .ribbon-fold--r { border-color: #344024 transparent transparent transparent; }
+  .ribbon::after { background: #5B6B42; }
+  .ribbon-fold--l { border-color: transparent #3E4B2C transparent transparent; }
+  .ribbon-fold--r { border-color: #3E4B2C transparent transparent transparent; }
   .honor-strip--k31 {
-    background-color: #4E5B3E;
-    border-top-color: rgba(240, 227, 164, 0.38);
-    border-bottom-color: rgba(240, 227, 164, 0.38);
+    background-color: #667452;
+    border-top-color: rgba(244, 232, 174, 0.55);
+    border-bottom-color: rgba(244, 232, 174, 0.55);
   }
   .honor-strip--k32 {
-    background-color: #66494E;
-    border-top-color: rgba(240, 213, 200, 0.4);
-    border-bottom-color: rgba(240, 213, 200, 0.4);
+    background-color: #886168;
+    border-top-color: rgba(245, 218, 206, 0.55);
+    border-bottom-color: rgba(245, 218, 206, 0.55);
   }
   .alumni-card {
-    background: #2C3126;
-    border-color: rgba(240, 231, 204, 0.2);
+    background: #535D45;
+    border: 1.5px solid #EFE2A4;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
   }
-  .alumni-name { color: #FAF6E8; }
-  .alumni-job { color: #DFD7C4; }
+  .honor-strip--k32 .alumni-card {
+    background: #6B4D53;
+    border-color: #F5D6C8;
+  }
+  .alumni-name { color: #FFFFFF; }
+  .alumni-job { color: #F0EAD8; }
+  .strip-label {
+    background: #5A6847;
+    border-color: #F4E8AE;
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26);
+  }
+  .honor-strip--k32 .strip-label {
+    background: #7D555D;
+    border-color: #F5D6C8;
+    color: #FFFFFF;
+  }
 
   /* Album trang chủ & trang album.html */
+  .album-section,
   .album-sec {
-    background: linear-gradient(180deg, #2D3226 0%, #272B21 100%);
+    background: linear-gradient(180deg, #3F4636 0%, #383E30 100%);
   }
   .album-title {
-    color: #F2C3B2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    color: #F5C9B8;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
   }
-  .album-card { background: #33392B; }
-  .album-card--k32 { background: #433437; }
-  .album-card__name { color: #FAF6E8; }
-  .album-card__years { color: #DFD7C4; }
-  .album-card__cta { background: #4E5E36; color: #FAF7EC; }
-  .album-card--k32 .album-card__cta { background: #A86069; color: #FAF7EC; }
-  .letter-fallback { background: #4E5E36; color: #FAF7EC; }
-  .lb-nav { background: #4E5E36; color: #FAF7EC; }
-  .lb-caption { color: #FAF7EC; }
+  .album-card { background: #4A533E; }
+  .album-card--k32 { background: #60494E; }
+  .album-card__name { color: #FFFDF5; }
+  .album-card__years { color: #EAE2D0; }
+  .album-card__cta { background: #657848; color: #FFFFFF; }
+  .album-card--k32 .album-card__cta { background: #B56A74; color: #FFFFFF; }
+  .letter-fallback { background: #657848; color: #FFFFFF; }
+  .lb-nav { background: #5E7044; color: #FFFFFF; }
+  .lb-caption { color: #FFFDF5; }
   .lb-close,
-  .lb-download { background: #363C2E; color: #FAF7EC; }
-  .toast { background: #4E5E36; color: #FAF7EC; }
+  .lb-download { background: #47503B; color: #FFFDF5; }
+  .toast { background: #5E7044; color: #FFFFFF; }
 
   /* Footer */
   .site-footer {
-    background: linear-gradient(180deg, #32372A 0%, #25291F 100%);
+    background: linear-gradient(180deg, #444B3A 0%, #363C2E 100%);
   }
   .footer-title {
-    background: #3A4031;
-    color: #FAF6E8;
+    background: #4E5643;
+    color: #FFFDF5;
   }
-  .thanks-text { color: #FAF6E8; }
-  .sub-footer { color: #C9C1AF; }
+  .thanks-text { color: #FFFDF5; }
+  .sub-footer { color: #DCD4C2; }
 
   /* Thanh điều hướng đáy, Topbar & Nút bấm giữ tương phản cao */
   .bottom-nav,
   .topbar {
-    background: rgba(37, 41, 31, 0.94);
-    border-color: rgba(240, 231, 204, 0.18);
+    background: rgba(52, 58, 44, 0.94);
+    border-color: rgba(248, 240, 214, 0.22);
   }
-  .nav-item { color: #CFC8B6; }
-  .nav-item.active { color: #F0E3A4; }
+  .nav-item { color: #DDD6C4; }
+  .nav-item.active { color: #F4E8AE; }
   .btn--primary {
-    background: #4E5E36;
-    border-color: #6B7E4E;
-    color: #FAF6E8;
+    background: #617445;
+    border-color: #829860;
+    color: #FFFFFF;
   }
   .btn--secondary {
-    background: #9E5E66;
-    border-color: #B8727B;
-    color: #FAF6E8;
+    background: #B06A73;
+    border-color: #CA808A;
+    color: #FFFFFF;
   }
   .btn--neutral {
-    background: #464B3E;
-    border-color: rgba(240, 231, 204, 0.25);
-    color: #FAF6E8;
+    background: #555D4B;
+    border-color: rgba(248, 240, 214, 0.28);
+    color: #FFFFFF;
   }
   .khoa-switch__btn.is-active,
   .class-tab.is-active {
-    background: #4E5E36;
-    border-color: #7D925E;
-    color: #FAF6E8;
+    background: #617445;
+    border-color: #8EA46B;
+    color: #FFFFFF;
   }
   body[data-khoa="k32"] .khoa-switch__btn.is-active,
   body[data-khoa="k32"] .class-tab.is-active {
-    background: #A86069;
-    border-color: #CA7D86;
-    color: #FAF6E8;
+    background: #B56A74;
+    border-color: #D48892;
+    color: #FFFFFF;
   }
   .album-save-btn {
-    background: #3A4131;
-    color: #E8F0CE;
-    border-color: rgba(240, 231, 204, 0.25);
+    background: #4C5540;
+    color: #F2F7DC;
+    border-color: rgba(248, 240, 214, 0.28);
   }
   .back-to-top {
-    background: #4E5E36;
-    color: #FAF6E8;
+    background: #617445;
+    color: #FFFFFF;
   }
-  body[data-khoa="k32"] .back-to-top { background: #A86069; }
+  body[data-khoa="k32"] .back-to-top { background: #B56A74; }
   .modal-close {
-    background: #4E5E36;
-    color: #FAF6E8;
+    background: #617445;
+    color: #FFFFFF;
   }
   .btn-save-photo {
-    background: #38402E;
-    border-color: #8CA06C;
-    color: #FAF6E8;
+    background: #4B553F;
+    border-color: #9CB27A;
+    color: #FFFFFF;
   }
 
   /* Hộp thư (mailbox.html) trong Dark Mode */
   body[data-page="mailbox"] .topbar {
-    background: rgba(44, 36, 40, 0.94);
-    border-bottom-color: rgba(247, 232, 236, 0.16);
+    background: rgba(59, 48, 53, 0.94);
+    border-bottom-color: rgba(250, 236, 240, 0.2);
   }
   body[data-page="mailbox"] .btn.btn-back {
-    background: #534249;
-    border-color: rgba(247, 232, 236, 0.24);
-    color: #FAF0F3;
+    background: #66525A;
+    border-color: rgba(250, 236, 240, 0.28);
+    color: #FFF4F7;
   }
   body[data-page="mailbox"] .btn--primary {
-    background: #B86373;
-    border-color: #D47E8E;
+    background: #C46F7F;
+    border-color: #DE8A9A;
     color: #FFFFFF;
   }
   body[data-page="mailbox"] .letter-paper {
-    background-color: #3A2F34;
-    border-color: rgba(247, 232, 236, 0.22);
+    background-color: #4D3E44;
+    border-color: rgba(250, 236, 240, 0.26);
   }
   body[data-page="mailbox"] .admin-card,
   body[data-page="mailbox"] .sent-notice {
-    background: #362B30;
-    border-color: rgba(247, 232, 236, 0.2);
+    background: #483940;
+    border-color: rgba(250, 236, 240, 0.24);
   }
 }
 
