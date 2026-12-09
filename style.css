@@ -2927,6 +2927,11 @@ body.is-admin .admin-view { display: block; }
   }
 
   /* Quote Card & Hero */
+  .hero-title,
+  .title-60,
+  .title-sub { color: #FAF7EC; }
+  .title-nam { color: #F5E8A8; }
+  .avatar-tooltip { background: #4E5E36; color: #FAF7EC; }
   .quote-card {
     background: #313729;
     border-color: rgba(200, 210, 164, 0.6);
@@ -2997,6 +3002,14 @@ body.is-admin .admin-view { display: block; }
   .album-card--k32 { background: #433437; }
   .album-card__name { color: #FAF6E8; }
   .album-card__years { color: #DFD7C4; }
+  .album-card__cta { background: #4E5E36; color: #FAF7EC; }
+  .album-card--k32 .album-card__cta { background: #A86069; color: #FAF7EC; }
+  .letter-fallback { background: #4E5E36; color: #FAF7EC; }
+  .lb-nav { background: #4E5E36; color: #FAF7EC; }
+  .lb-caption { color: #FAF7EC; }
+  .lb-close,
+  .lb-download { background: #363C2E; color: #FAF7EC; }
+  .toast { background: #4E5E36; color: #FAF7EC; }
 
   /* Footer */
   .site-footer {
