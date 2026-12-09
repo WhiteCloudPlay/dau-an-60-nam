@@ -419,15 +419,28 @@
     try {
       const res = await window.fetch(src);
       if (!res.ok) throw new Error('FETCH_FAILED');
-      const blob = await res.blob();
+      const rawBlob = await res.blob();
+      const mimeType =
+        ext === 'png'
+          ? 'image/png'
+          : ext === 'webp'
+            ? 'image/webp'
+            : ext === 'mp4'
+              ? 'video/mp4'
+              : 'image/jpeg';
+      const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
 
-      // Trên iPhone/iPad: ưu tiên Share Sheet để người dùng chọn "Lưu hình ảnh" thẳng vào Thư viện ảnh
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      if (!isVideoFile && isIOS && typeof File !== 'undefined' && navigator.canShare) {
-        const file = new File([blob], fileName, { type: blob.type || 'image/jpeg' });
-        if (navigator.canShare({ files: [file] })) {
+      // Trên iPhone & iPad (kể cả iPadOS báo userAgent Macintosh): mở bảng Chia sẻ hệ thống để chọn "Lưu hình ảnh" thẳng vào app Ảnh (Photos)
+      const isAppleMobile =
+        (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!isVideoFile && isAppleMobile && typeof File !== 'undefined' && navigator.share) {
+        const file = new File([blob], fileName, { type: mimeType });
+        const canShareFile = !navigator.canShare || navigator.canShare({ files: [file] });
+        if (canShareFile) {
           try {
-            await navigator.share({ files: [file], title: 'Dấu Ấn 60 Năm' });
+            showToast('Chọn "Lưu hình ảnh" để lưu thẳng vào app Ảnh (Photos)!', 3000);
+            await navigator.share({ files: [file] });
             return;
           } catch (shareErr) {
             if (shareErr && shareErr.name === 'AbortError') return;
