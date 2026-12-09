@@ -890,7 +890,7 @@
         svg.style.setProperty('--op', String(s.op));
         svg.style.setProperty('--drift', `${s.drift}px`);
         svg.style.setProperty('--rot', `${s.rot}deg`);
-        svg.addEventListener('click', (e) => {
+        svg.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           popStar(svg, s);
         });
@@ -1787,6 +1787,7 @@
   function initMailbox() {
     const STORAGE_KEY = 'k60_mailbox_messages';
     const SENT_KEY = 'k60_mailbox_sent';
+    const SENT_EPOCH_KEY = 'k60_mailbox_sent_epoch';
     const ADMIN_USER = 'admin1201@cloud.com';
     const ADMIN_PASS = 'cloud1201k10';
     const API_URL = '/api/messages';
@@ -1794,6 +1795,7 @@
     let adminCreds = null;
     let adminMessages = [];
     let isLoadingAdmin = false;
+    let currentResetEpoch = '0';
 
     const letterPaper = document.getElementById('letterPaper');
     const letterForm = document.getElementById('letterForm');
@@ -1873,9 +1875,35 @@
     function markSentOnDevice() {
       try {
         window.localStorage.setItem(SENT_KEY, '1');
+        window.localStorage.setItem(SENT_EPOCH_KEY, currentResetEpoch);
       } catch (err) {
         console.warn('[Mailbox] Không lưu được trạng thái đã gửi:', err);
       }
+    }
+
+    function clearSentOnDevice(newEpoch) {
+      try {
+        window.localStorage.removeItem(SENT_KEY);
+        if (typeof newEpoch === 'string') {
+          window.localStorage.setItem(SENT_EPOCH_KEY, newEpoch);
+        }
+      } catch (_) { /* ignore */ }
+    }
+
+    async function syncResetEpoch() {
+      if (!USE_CLOUD_API) return;
+      try {
+        const res = await window.fetch(`${API_URL}?meta=1`, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const serverEpoch = String((data && data.epoch) || '0');
+        currentResetEpoch = serverEpoch;
+        const localEpoch = window.localStorage.getItem(SENT_EPOCH_KEY) || '0';
+        if (serverEpoch !== '0' && localEpoch !== serverEpoch) {
+          clearSentOnDevice(serverEpoch);
+          applySentState(true);
+        }
+      } catch (_) { /* giữ nguyên trạng thái cục bộ nếu mất mạng */ }
     }
 
     function applySentState(isReturning) {
@@ -2416,13 +2444,18 @@
         btnAdminClearAll.disabled = true;
         try {
           if (USE_CLOUD_API) {
-            await clearAllCloudMessages();
+            const res = await clearAllCloudMessages();
             adminMessages = [];
+            const nextEpoch = String((res && res.epoch) || Date.now());
+            currentResetEpoch = nextEpoch;
+            clearSentOnDevice(nextEpoch);
           } else {
             writeMessages([]);
+            clearSentOnDevice(String(Date.now()));
           }
+          applySentState(true);
           updateAdminCount();
-          showToast('Đã xóa toàn bộ lời nhắn cũ!', 2400);
+          showToast('Đã xóa toàn bộ lời nhắn cũ & reset lượt gửi cho mọi thiết bị!', 3000);
         } catch (_) {
           showToast('Lỗi khi xóa lời nhắn. Vui lòng thử lại!', 2400);
         } finally {
@@ -2439,6 +2472,7 @@
 
     updateAdminCount();
     applySentState(true);
+    syncResetEpoch();
   }
 
   /* =========================================================================

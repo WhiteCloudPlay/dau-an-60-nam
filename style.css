@@ -304,10 +304,14 @@ label { -webkit-tap-highlight-color: transparent; }
   left: var(--x, 50%);
   width: var(--sz, 22px);
   height: var(--sz, 22px);
+  padding: 12px;
+  margin: -12px;
+  box-sizing: content-box;
   fill: #C9B462;
   opacity: 0;
   pointer-events: auto;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(0 1px 2px rgba(58, 56, 46, 0.14));
   will-change: transform, opacity;
@@ -955,8 +959,8 @@ label { -webkit-tap-highlight-color: transparent; }
   min-width: 0;
   display: flex;
   justify-content: center;
-  align-self: end;
-  padding-top: 24px;
+  align-self: center;
+  padding-top: 26px;
 }
 .tribute-img {
   width: 100%;
@@ -2933,11 +2937,12 @@ body.is-admin .admin-view { display: block; }
   .title-nam { color: #F7EBAC; }
   .avatar-tooltip { background: #5E7044; color: #FFFDF5; }
   .quote-card {
-    background: #454D3B;
-    border-color: rgba(212, 222, 176, 0.68);
+    background: #5B664E;
+    border-color: rgba(244, 232, 174, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
   }
-  .quote-madeby { color: #F4E8AE; }
-  .quote-text { color: #FFFDF5; }
+  .quote-madeby { color: #FFF1AE; }
+  .quote-text { color: #FFFFFF; }
   .arch-text { fill: #B7DACB; }
   .welcome-khoa { color: #F6C2A8; }
   .khoa-pill {

@@ -4,6 +4,30 @@ import { put, list, get, del } from '@vercel/blob';
 const ADMIN_USER = process.env.MAILBOX_ADMIN_USER || 'admin1201@cloud.com';
 const ADMIN_PASS = process.env.MAILBOX_ADMIN_PASS || 'cloud1201k10';
 const PREFIX = 'messages/';
+const RESET_EPOCH_PATH = 'meta/reset-epoch.json';
+
+async function getResetEpoch() {
+  try {
+    const file = await get(RESET_EPOCH_PATH, { access: 'private', useCache: false });
+    if (!file || file.statusCode !== 200 || !file.stream) return '0';
+    const txt = await readStreamText(file.stream);
+    const parsed = JSON.parse(txt);
+    return String(parsed.epoch || '0');
+  } catch (_) {
+    return '0';
+  }
+}
+
+async function bumpResetEpoch() {
+  const epoch = String(Date.now());
+  await put(RESET_EPOCH_PATH, JSON.stringify({ epoch }), {
+    access: 'private',
+    contentType: 'application/json',
+    addRandomSuffix: false,
+    allowOverwrite: true
+  });
+  return epoch;
+}
 
 function safeEqual(a, b) {
   const bufA = Buffer.from(String(a || ''), 'utf8');
@@ -107,6 +131,12 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'GET') {
+      // Endpoint công khai nhẹ trả về mã phiên reset hộp thư (không lộ lời nhắn)
+      if (String((req.query && req.query.meta) || '') === '1') {
+        const epoch = await getResetEpoch();
+        return res.status(200).json({ ok: true, epoch });
+      }
+
       if (!isAuthorizedAdmin(req)) {
         return res.status(401).json({ ok: false, error: 'Unauthorized' });
       }
@@ -163,7 +193,8 @@ export default async function handler(req, res) {
         for (let i = 0; i < paths.length; i += CHUNK) {
           await del(paths.slice(i, i + CHUNK));
         }
-        return res.status(200).json({ ok: true, deletedAll: true, deletedCount: paths.length });
+        const epoch = await bumpResetEpoch();
+        return res.status(200).json({ ok: true, deletedAll: true, deletedCount: paths.length, epoch });
       }
 
       let pathname = String((req.query && req.query.pathname) || body.pathname || '').trim();
