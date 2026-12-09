@@ -3007,20 +3007,26 @@ body.is-admin .admin-view { display: block; }
   }
 
   /* Album trang chủ & trang album.html */
-  .album-section,
-  .album-sec {
+  .album-section {
     background: linear-gradient(180deg, #3F4636 0%, #383E30 100%);
   }
   .album-title {
     color: #F5C9B8;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
   }
-  .album-card { background: #4A533E; }
-  .album-card--k32 { background: #60494E; }
-  .album-card__name { color: #FFFDF5; }
-  .album-card__years { color: #EAE2D0; }
-  .album-card__cta { background: #657848; color: #FFFFFF; }
-  .album-card--k32 .album-card__cta { background: #B56A74; color: #FFFFFF; }
+  .album-item {
+    background: #48513C;
+    border-color: rgba(212, 222, 176, 0.48);
+  }
+  .album-item--k32 {
+    background: #5C464B;
+    border-color: rgba(235, 178, 184, 0.5);
+  }
+  .album-item__label { color: #E4DEC9; }
+  .album-item__khoa { color: #FFFDF5; }
+  .album-item--k32 .album-item__khoa { color: #FAD0D5; }
+  .album-item__cta { background: #657848; color: #FFFFFF; }
+  .album-item--k32 .album-item__cta { background: #B56A74; color: #FFFFFF; }
   .letter-fallback { background: #657848; color: #FFFFFF; }
   .lb-nav { background: #5E7044; color: #FFFFFF; }
   .lb-caption { color: #FFFDF5; }
