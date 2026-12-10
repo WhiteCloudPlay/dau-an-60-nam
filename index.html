@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261210d">
-  <script src="./script.js?v=20261210d" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261210e">
+  <script src="./script.js?v=20261210e" defer></script>
 </head>
 <body data-page="index">
 
@@ -352,10 +352,7 @@
 
   <!-- Lightbox xem ảnh toàn màn hình -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" aria-hidden="true">
-    <p class="lb-hint lb-hint--top">Lưu ảnh: iPhone/iPad chọn “Lưu hình ảnh” (hoặc nhấn giữ ảnh) • Android bấm “Lưu ảnh” sẽ tự vào Bộ sưu tập</p>
-    <div class="lb-stage" id="lbStage">
-      <div class="lb-loading" aria-hidden="true"></div>
-      <img id="lbImg" class="lb-img" src="" alt="Ảnh phóng to">
+    <div class="lb-topbar">
       <button type="button" class="lb-download" id="lbDownload" aria-label="Lưu ảnh về máy">
         <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
         <span>Lưu ảnh</span>
@@ -363,6 +360,11 @@
       <button type="button" class="lb-close" id="lbClose" aria-label="Đóng xem ảnh">
         <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
       </button>
+    </div>
+    <p class="lb-hint lb-hint--top">Lưu ảnh: iPhone/iPad chọn “Lưu hình ảnh” (hoặc nhấn giữ ảnh) • Android bấm “Lưu ảnh” sẽ tự vào Bộ sưu tập</p>
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-loading" aria-hidden="true"></div>
+      <img id="lbImg" class="lb-img" src="" alt="Ảnh phóng to">
       <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Ảnh trước">
         <svg class="icon" aria-hidden="true"><use href="#ic-left"/></svg>
       </button>

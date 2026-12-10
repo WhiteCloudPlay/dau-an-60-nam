@@ -1567,10 +1567,16 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .lightbox.is-loading .lb-loading { opacity: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.lb-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(var(--safe-t) + 10px) 12px 6px;
+}
 .lb-close {
-  position: absolute;
-  top: calc(var(--safe-t) + 10px);
-  right: 10px;
+  position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -1585,9 +1591,7 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .lb-close:active { transform: scale(0.94); }
 .lb-download {
-  position: absolute;
-  top: calc(var(--safe-t) + 10px);
-  left: 10px;
+  position: relative;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -1666,7 +1670,7 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .lb-hint--top {
   flex: 0 0 auto;
-  margin: calc(var(--safe-t) + 12px) 12px 2px;
+  margin: 2px 12px 6px;
   padding: 9px 14px;
   border-radius: 14px;
   border: 1px solid rgba(244, 232, 174, 0.48);
