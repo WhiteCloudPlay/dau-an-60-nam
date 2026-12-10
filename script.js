@@ -1832,24 +1832,7 @@
               ytLink.textContent = 'YouTube';
               cap.append(info, ytLink);
             } else {
-              const saveBtn = document.createElement('button');
-              saveBtn.type = 'button';
-              saveBtn.className = 'album-save-btn';
-              saveBtn.setAttribute('aria-label', `Lưu ${item.title} về máy`);
-              saveBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg><span>Lưu</span>';
-              saveBtn.addEventListener('pointerdown', () => {
-                warmPhotoFileCache(item.src, `${currentKhoa}-${className}-${i + 1}`);
-              }, { passive: true });
-              saveBtn.addEventListener('click', async (e) => {
-                e.stopPropagation();
-                saveBtn.disabled = true;
-                try {
-                  await saveImageToDevice(item.src, `${currentKhoa}-${className}-${i + 1}`);
-                } finally {
-                  saveBtn.disabled = false;
-                }
-              });
-              cap.append(info, saveBtn);
+              cap.append(info);
             }
 
             figure.append(mediaEl, cap);
