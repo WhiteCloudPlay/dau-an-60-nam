@@ -271,12 +271,10 @@ label { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
   fill: var(--c-surface);
   opacity: 0.75;
-  filter: blur(1px);
-  animation: twinkle 4s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation: twinkle 4.5s ease-in-out infinite;
 }
-.star--float { animation-name: floatStar; animation-duration: 4.6s; }
-.star--slow { animation-duration: 5s; }
+.star--float { animation-name: floatStar; animation-duration: 5.2s; }
+.star--slow { animation-duration: 5.8s; }
 .star--accent { fill: var(--c-clover); }
 
 @keyframes twinkle {
@@ -295,8 +293,7 @@ label { -webkit-tap-highlight-color: transparent; }
   z-index: 38;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.9) 68%, rgba(0, 0, 0, 0.28) 88%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.9) 68%, rgba(0, 0, 0, 0.28) 88%, rgba(0, 0, 0, 0) 100%);
+  contain: layout style paint;
 }
 .starfall-star {
   position: absolute;
@@ -307,8 +304,6 @@ label { -webkit-tap-highlight-color: transparent; }
   fill: #C9B462;
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(58, 56, 46, 0.14));
-  will-change: transform, opacity;
   animation: starFall var(--dur, 58s) linear var(--delay, 0s) infinite;
 }
 .starfall-star.is-popped {
@@ -3204,7 +3199,10 @@ body.is-admin .admin-view { display: block; }
 body.is-tab-hidden .starfall-star,
 body.is-tab-hidden .star,
 body.is-tab-hidden .letter-float,
-body.is-tab-hidden .tribute-img {
+body.is-tab-hidden .tribute-img,
+.is-offscreen .star,
+.is-offscreen .tribute-img,
+.is-offscreen .letter-float {
   animation-play-state: paused !important;
 }
 body.is-lite .bottom-nav,

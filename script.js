@@ -977,8 +977,8 @@
       };
 
       const activeSpecs = PERF_PROFILE.isLite
-        ? starSpecs.filter((_, idx) => idx % 2 === 0)
-        : starSpecs;
+        ? starSpecs.filter((_, idx) => idx % 3 === 0)
+        : starSpecs.filter((_, idx) => idx % 3 !== 2);
       const starNodes = [];
       const frag = document.createDocumentFragment();
       activeSpecs.forEach((s) => {
@@ -1396,11 +1396,12 @@
         if (!singleWidth) measureLoop();
         if (!paused && !modalPaused && !isDragging && singleWidth > 0) {
           virtualLeft += (speedPxPerSec * dt) / 1000;
-          trackEl.scrollLeft = virtualLeft;
-          if (Math.abs(trackEl.scrollLeft - virtualLeft) > 4) {
-            virtualLeft = trackEl.scrollLeft;
+          if (virtualLeft >= singleWidth * 2) {
+            virtualLeft -= singleWidth;
+          } else if (virtualLeft <= singleWidth * 0.35) {
+            virtualLeft += singleWidth;
           }
-          normalizeInfinite();
+          trackEl.scrollLeft = virtualLeft;
         }
         scheduleTick();
       }
@@ -1491,6 +1492,22 @@
     // 2 dải chạy 2 tốc độ khác nhau (px/giây) từ phải sang trái để tự nhiên
     initHonorTrack(document.querySelector('[data-honor-track="k31"]'), ALUMNI_DATA.k31, 58);
     initHonorTrack(document.querySelector('[data-honor-track="k32"]'), ALUMNI_DATA.k32, 38);
+
+    // Tự động tạm dừng các animation trang trí (sao nhấp nháy, bó hoa, lá thư) khi cuộn khỏi màn hình để máy luôn mát
+    if ('IntersectionObserver' in window) {
+      const animSections = ['#hero', '#loi-tri-an', '#hop-thu']
+        .map((sel) => document.querySelector(sel))
+        .filter(Boolean);
+      const animVisObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px' }
+      );
+      animSections.forEach((sec) => animVisObs.observe(sec));
+    }
 
     // Hiệu ứng Zoom in 25% rồi nhỏ lại cho cuốn sổ Album trước khi chuyển trang
     document.querySelectorAll('[data-album-link]').forEach((link) => {
