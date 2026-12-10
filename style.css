@@ -1918,6 +1918,18 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .khoa-switch__btn:active { transform: scale(0.97); }
 .khoa-switch__btn.is-active { background: var(--c-primary); color: var(--c-bg); }
+.album-save-note {
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--c-border);
+  background: var(--c-surface);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--c-neutral);
+  text-align: left;
+}
+.album-save-note strong { color: var(--c-ink); }
 
 .album-body {
   display: flex;

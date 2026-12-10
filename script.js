@@ -435,15 +435,15 @@
     return { ext, isVideoFile, mimeType, fileName };
   }
 
-  function isMobileShareDevice() {
+  function isAppleMobileDevice() {
     return (
-      /Android|iPad|iPhone|iPod/i.test(navigator.userAgent || '') ||
+      (/iPad|iPhone|iPod/.test(navigator.userAgent || '') && !window.MSStream) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
     );
   }
 
   function warmPhotoFileCache(src, filenameHint) {
-    if (!src || !isMobileShareDevice() || typeof File === 'undefined') return;
+    if (!src || !isAppleMobileDevice() || typeof File === 'undefined') return;
     if (photoFileCache.has(src)) return;
     const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
     if (isVideoFile) return;
@@ -463,14 +463,17 @@
       .catch(() => { /* bỏ qua lỗi mạng khi preload */ });
   }
 
-  // Lưu ảnh kỷ niệm về máy (iPhone/iPad & Android: ưu tiên mở bảng Chia sẻ/Lưu vào Ảnh gốc; Desktop: tải trực tiếp)
+  // Lưu ảnh kỷ niệm về máy:
+  // - iPhone/iPad: mở ngay bảng Chia sẻ gốc -> chọn "Lưu hình ảnh" vào app Ảnh (Photos)
+  // - Android & Máy tính: tải trực tiếp 1 chạm -> tự hiện trong Bộ sưu tập / Google Photos
   async function saveImageToDevice(src, filenameHint) {
     if (!src) return;
     const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
-    const isMobile = isMobileShareDevice();
+    const isAppleMobile = isAppleMobileDevice();
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
 
-    // 1. Trên iPhone, iPad và Android: nếu ảnh đã có sẵn trong cache -> gọi navigator.share() NGAY LẬP TỨC trước mọi await!
-    if (!isVideoFile && isMobile && typeof File !== 'undefined' && navigator.share && photoFileCache.has(src)) {
+    // 1. Trên iPhone & iPad: nếu ảnh đã có sẵn trong cache -> gọi navigator.share() NGAY LẬP TỨC trước mọi await!
+    if (!isVideoFile && isAppleMobile && typeof File !== 'undefined' && navigator.share && photoFileCache.has(src)) {
       const cached = photoFileCache.get(src);
       const canShareFile = !navigator.canShare || navigator.canShare({ files: [cached.file] });
       if (canShareFile) {
@@ -489,7 +492,7 @@
       const rawBlob = await res.blob();
       const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
 
-      if (!isVideoFile && isMobile && typeof File !== 'undefined') {
+      if (!isVideoFile && isAppleMobile && typeof File !== 'undefined') {
         const file = new File([blob], fileName, { type: mimeType });
         photoFileCache.set(src, { file, blob, fileName, mimeType });
         if (navigator.share) {
@@ -500,8 +503,8 @@
               return;
             } catch (shareErr) {
               if (shareErr && shareErr.name === 'AbortError') return;
-              // Nếu trình duyệt hết hạn user-gesture sau fetch: ảnh đã được cache, nhắc chạm lại 1 lần nữa
-              showToast('Ảnh đã sẵn sàng! Chạm "Lưu ảnh" thêm 1 lần để lưu vào app Ảnh', 3200);
+              // Nếu Safari hết hạn user-gesture sau fetch: ảnh đã được cache, nhắc chạm lại 1 lần nữa
+              showToast('Ảnh đã sẵn sàng! Chạm "Lưu" thêm 1 lần → chọn "Lưu hình ảnh" để vào app Ảnh', 3400);
               return;
             }
           }
@@ -516,7 +519,10 @@
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
-      showToast('Đã lưu ảnh về máy!', 2200);
+      showToast(
+        isAndroid ? 'Đã lưu ảnh vào Bộ sưu tập (thư mục Tải về)!' : 'Đã lưu ảnh về máy!',
+        2400
+      );
     } catch (_) {
       const a = document.createElement('a');
       a.href = src;
