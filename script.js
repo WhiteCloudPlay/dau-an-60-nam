@@ -268,8 +268,10 @@
       '12Q': buildAlbumRange('k31', '12Q', 11)
     },
     k32: {
-      A1: buildAlbumRange('k32', 'A1', 45),
-      A3: buildAlbumRange('k32', 'A3', 3, null, 'Thái Thị Thanh Lam'),
+      A1: buildAlbumRange('k32', 'A1', 46, null, 'Lê Văn Thuần'),
+      A2: buildAlbumRange('k32', 'A2', 2),
+      A3: buildAlbumRange('k32', 'A3', 7, null, 'Thái Thị Thanh Lam'),
+      A4: buildAlbumRange('k32', 'A4', 3, null, 'Trần Thị Khánh'),
       A5: buildAlbumRange('k32', 'A5', 4, null, null, [
         {
           type: 'youtube',
@@ -284,14 +286,15 @@
         name: 'Đặng Thanh Phương',
         note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
       }),
-      A9: buildAlbumRange('k32', 'A9', 3),
+      A9: buildAlbumRange('k32', 'A9', 9, null, 'Nguyễn Thu Hoài'),
       B1: buildAlbumRange('k32', 'B1', 17, null, 'Phạm Thị Hải'),
       B2: buildAlbumRange('k32', 'B2', 2),
+      B3: buildAlbumRange('k32', 'B3', 5),
       B4: buildAlbumRange('k32', 'B4', 3, null, null, [
         { type: 'video', src: './assets/album/k32/B4/video-01.mp4', title: 'Video kỷ niệm lớp B4 #1' },
         { type: 'video', src: './assets/album/k32/B4/video-02.mp4', title: 'Video kỷ niệm lớp B4 #2' }
       ]),
-      B5: buildAlbumRange('k32', 'B5', 24),
+      B5: buildAlbumRange('k32', 'B5', 25, null, 'Nguyễn Sỹ Quý'),
       B6: buildAlbumRange('k32', 'B6', 5)
     }
   };
