@@ -165,6 +165,8 @@
      đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
      được bổ sung ảnh.
      ========================================================================= */
+  const ALBUM_IMG_VER = '20261211a';
+
   function buildAlbumRange(khoa, cls, count, sets, gvcn, videos) {
     const list = [];
     const khoaLabel = khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)';
@@ -199,7 +201,7 @@
         const gvNote = typeof gvcn === 'object' && gvcn.note ? ` • ${gvcn.note}` : '';
         list.push({
           type: 'image',
-          src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
+          src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
           title: `Giáo viên chủ nhiệm: ${gvName}`,
           caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
           isGvcn: true
@@ -219,7 +221,7 @@
       const displayIdx = gvcn ? i - 1 : i;
       list.push({
         type: 'image',
-        src: `./assets/album/${khoa}/${cls}/${num}.jpg`,
+        src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
         title: `${groupTitle} • Ảnh #${displayIdx}`,
         caption: `Niên khóa ${khoaLabel} – Lưu giữ khoảnh khắc thanh xuân`
       });
