@@ -407,133 +407,198 @@
     }
   }
 
-  // Bộ đệm File ảnh sẵn sàng trong RAM để trên iPhone/iPad gọi navigator.share() đồng bộ
-  // ngay trong cú chạm (tránh Safari hết hạn user-gesture sau khi await fetch rồi rơi về thư mục Tệp)
-  const photoFileCache = new Map();
-
-  function buildDownloadMeta(src, filenameHint) {
-    const rawName = String(filenameHint || 'dau-an-60-nam')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[đĐ]/g, 'd')
-      .replace(/[^a-zA-Z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .toLowerCase()
-      .slice(0, 64) || 'dau-an-60-nam';
-    const extMatch = String(src || '').split('?')[0].match(/\.(jpg|jpeg|png|webp|mp4|mov|webm)$/i);
-    const ext = extMatch ? extMatch[1].toLowerCase() : 'jpg';
-    const isVideoFile = /^(mp4|mov|webm)$/i.test(ext);
-    const mimeType =
-      ext === 'png'
-        ? 'image/png'
-        : ext === 'webp'
-          ? 'image/webp'
-          : ext === 'mp4'
-            ? 'video/mp4'
-            : 'image/jpeg';
-    const fileName = rawName.startsWith('dau-an-60-nam') ? `${rawName}.${ext}` : `dau-an-60-nam-${rawName}.${ext}`;
-    return { ext, isVideoFile, mimeType, fileName };
-  }
-
-  function isAppleMobileDevice() {
-    return (
-      (/iPad|iPhone|iPod/.test(navigator.userAgent || '') && !window.MSStream) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    );
-  }
-
-  function warmPhotoFileCache(src, filenameHint) {
-    if (!src || !isAppleMobileDevice() || typeof File === 'undefined') return;
-    if (photoFileCache.has(src)) return;
-    const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
-    if (isVideoFile) return;
-    window
-      .fetch(src)
-      .then((r) => (r.ok ? r.blob() : null))
-      .then((rawBlob) => {
-        if (!rawBlob) return;
-        const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
-        const file = new File([blob], fileName, { type: mimeType });
-        if (photoFileCache.size > 12) {
-          const firstKey = photoFileCache.keys().next().value;
-          if (firstKey) photoFileCache.delete(firstKey);
-        }
-        photoFileCache.set(src, { file, blob, fileName, mimeType });
-      })
-      .catch(() => { /* bỏ qua lỗi mạng khi preload */ });
-  }
-
-  // Lưu ảnh kỷ niệm về máy:
-  // - iPhone/iPad: mở ngay bảng Chia sẻ gốc -> chọn "Lưu hình ảnh" vào app Ảnh (Photos)
-  // - Android & Máy tính: tải trực tiếp 1 chạm -> tự hiện trong Bộ sưu tập / Google Photos
-  async function saveImageToDevice(src, filenameHint) {
-    if (!src) return;
-    const { isVideoFile, mimeType, fileName } = buildDownloadMeta(src, filenameHint);
-    const isAppleMobile = isAppleMobileDevice();
-    const isAndroid = /Android/i.test(navigator.userAgent || '');
-
-    // 1. Trên iPhone & iPad: nếu ảnh đã có sẵn trong cache -> gọi navigator.share() NGAY LẬP TỨC trước mọi await!
-    if (!isVideoFile && isAppleMobile && typeof File !== 'undefined' && navigator.share && photoFileCache.has(src)) {
-      const cached = photoFileCache.get(src);
-      const canShareFile = !navigator.canShare || navigator.canShare({ files: [cached.file] });
-      if (canShareFile) {
-        try {
-          await navigator.share({ files: [cached.file] });
-          return;
-        } catch (shareErr) {
-          if (shareErr && shareErr.name === 'AbortError') return;
-        }
-      }
+  /* =========================================================================
+     4.5. CẢNH BÁO WEBVIEW TRONG APP & LƯU ẢNH (WEB SHARE / READY-TO-SHARE / JSZIP)
+     ========================================================================= */
+  function initInAppBanner() {
+    const banner = document.getElementById('inappBanner');
+    if (!banner) return;
+    const ua = navigator.userAgent || '';
+    const isInAppBrowser = /FBAN|FBAV|Messenger|Zalo|Instagram|Line/i.test(ua);
+    if (!isInAppBrowser) return;
+    banner.hidden = false;
+    const closeBtn = document.getElementById('inappBannerClose');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        banner.hidden = true;
+      });
     }
+  }
 
+  function resolvePhotoFetchUrl(src) {
+    if (!src) return '';
     try {
-      const res = await window.fetch(src);
-      if (!res.ok) throw new Error('FETCH_FAILED');
-      const rawBlob = await res.blob();
-      const blob = rawBlob.type === mimeType ? rawBlob : new Blob([rawBlob], { type: mimeType });
+      const parsed = new URL(src, window.location.href);
+      if (parsed.origin !== window.location.origin && /^https?:$/i.test(parsed.protocol)) {
+        return `/api/photo?url=${encodeURIComponent(parsed.href)}`;
+      }
+      return parsed.href;
+    } catch (_) {
+      return src;
+    }
+  }
 
-      if (!isVideoFile && isAppleMobile && typeof File !== 'undefined') {
-        const file = new File([blob], fileName, { type: mimeType });
-        photoFileCache.set(src, { file, blob, fileName, mimeType });
-        if (navigator.share) {
-          const canShareFile = !navigator.canShare || navigator.canShare({ files: [file] });
-          if (canShareFile) {
-            try {
-              await navigator.share({ files: [file] });
-              return;
-            } catch (shareErr) {
-              if (shareErr && shareErr.name === 'AbortError') return;
-              // Nếu Safari hết hạn user-gesture sau fetch: ảnh đã được cache, nhắc chạm lại 1 lần nữa
-              showToast('Ảnh đã sẵn sàng! Chạm "Lưu" thêm 1 lần → chọn "Lưu hình ảnh" để vào app Ảnh', 3400);
-              return;
-            }
-          }
+  function extractOriginalFilename(src, fallbackBase) {
+    const cleanPath = String(src || '').split('?')[0].split('#')[0];
+    let base = cleanPath.split('/').pop() || '';
+    try {
+      base = decodeURIComponent(base);
+    } catch (_) { /* keep raw */ }
+    base = base.replace(/[\\/:*?"<>|]/g, '_').trim();
+    if (!base || base.startsWith('.')) {
+      base = `${fallbackBase || 'anh-ky-niem'}.jpg`;
+    }
+    if (!/\.(jpe?g|png|webp|gif|heic)$/i.test(base)) {
+      base += '.jpg';
+    }
+    return base;
+  }
+
+  function dedupeFilename(fileName, usedNames) {
+    const key = fileName.toLowerCase();
+    if (!usedNames.has(key)) {
+      usedNames.add(key);
+      return fileName;
+    }
+    const dotIdx = fileName.lastIndexOf('.');
+    const stem = dotIdx > 0 ? fileName.slice(0, dotIdx) : fileName;
+    const ext = dotIdx > 0 ? fileName.slice(dotIdx) : '.jpg';
+    let counter = 2;
+    while (usedNames.has(`${stem}_${counter}${ext}`.toLowerCase())) {
+      counter += 1;
+    }
+    const unique = `${stem}_${counter}${ext}`;
+    usedNames.add(unique.toLowerCase());
+    return unique;
+  }
+
+  async function fetchPhotoAsFile(src, fileName, signal) {
+    const fetchUrl = resolvePhotoFetchUrl(src);
+    const res = await window.fetch(fetchUrl, { signal, cache: 'force-cache' });
+    if (!res.ok) throw new Error(`HTTP_${res.status}`);
+    const rawBlob = await res.blob();
+    const isPng = /\.png$/i.test(fileName) || rawBlob.type === 'image/png';
+    const isWebp = /\.webp$/i.test(fileName) || rawBlob.type === 'image/webp';
+    const mimeType = isPng ? 'image/png' : isWebp ? 'image/webp' : 'image/jpeg';
+    return new File([rawBlob], fileName, { type: mimeType });
+  }
+
+  async function fetchFilesWithConcurrency(items, options) {
+    const concurrency = Math.max(1, Math.min(8, (options && options.concurrency) || 8));
+    const signal = options && options.signal;
+    const onProgress = options && options.onProgress;
+    const total = items.length;
+    const usedNames = new Set();
+    const planned = items.map((item, idx) => ({
+      src: item.src,
+      fileName: dedupeFilename(extractOriginalFilename(item.src, `anh-${idx + 1}`), usedNames)
+    }));
+
+    const results = new Array(total);
+    let nextIdx = 0;
+    let doneCount = 0;
+    let firstError = null;
+
+    async function worker() {
+      while (nextIdx < total) {
+        if (signal && signal.aborted) {
+          throw new DOMException('Aborted', 'AbortError');
+        }
+        const idx = nextIdx;
+        nextIdx += 1;
+        const job = planned[idx];
+        try {
+          results[idx] = await fetchPhotoAsFile(job.src, job.fileName, signal);
+          doneCount += 1;
+          if (onProgress) onProgress(doneCount, total);
+        } catch (err) {
+          if (err && err.name === 'AbortError') throw err;
+          if (!firstError) firstError = err;
+          doneCount += 1;
+          if (onProgress) onProgress(doneCount, total);
         }
       }
-
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
-      showToast(
-        isAndroid ? 'Đã lưu ảnh vào Bộ sưu tập (thư mục Tải về)!' : 'Đã lưu ảnh về máy!',
-        2400
-      );
-    } catch (_) {
-      const a = document.createElement('a');
-      a.href = src;
-      a.download = fileName;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showToast('Đang tải ảnh về máy...', 2200);
     }
+
+    const workers = [];
+    const workerCount = Math.min(concurrency, total);
+    for (let w = 0; w < workerCount; w += 1) {
+      workers.push(worker());
+    }
+    await Promise.all(workers);
+
+    if (signal && signal.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+    const files = results.filter(Boolean);
+    if (!files.length && firstError) throw firstError;
+    return files;
+  }
+
+  function canSharePhotoFiles(files) {
+    if (!files || !files.length) return false;
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') return false;
+    if (typeof navigator.canShare !== 'function') return false;
+    try {
+      return navigator.canShare({ files });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function tryWebShareFiles(files, title) {
+    if (!canSharePhotoFiles(files)) return 'fallback';
+    try {
+      await navigator.share({
+        files,
+        title: title || 'Ảnh kỷ niệm – Dấu Ấn 60 Năm'
+      });
+      return 'shared';
+    } catch (err) {
+      if (err && err.name === 'AbortError') return 'aborted';
+      if (err && err.name === 'NotAllowedError') return 'not_allowed';
+      return 'fallback';
+    }
+  }
+
+  function triggerAnchorDownload(blob, fileName) {
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = fileName;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+  }
+
+  async function downloadFilesFallback(files, zipName, onStatus) {
+    if (!files || !files.length) return;
+    if (files.length === 1) {
+      triggerAnchorDownload(files[0], files[0].name);
+      showToast('Đã tải ảnh về máy!', 2400);
+      return;
+    }
+    if (typeof window.JSZip === 'function') {
+      if (onStatus) onStatus(`Đang đóng gói ${files.length} ảnh (.zip)...`);
+      const zip = new window.JSZip();
+      files.forEach((file) => {
+        zip.file(file.name, file, { compression: 'STORE' });
+      });
+      const zipBlob = await zip.generateAsync({
+        type: 'blob',
+        compression: 'STORE'
+      });
+      triggerAnchorDownload(zipBlob, zipName || 'dau-an-60-nam-album.zip');
+      showToast(`Đã tải xong ${files.length} ảnh (.zip)!`, 2800);
+      return;
+    }
+    // Fallback dự phòng nếu CDN JSZip chưa kịp tải
+    files.forEach((file, idx) => {
+      window.setTimeout(() => triggerAnchorDownload(file, file.name), idx * 250);
+    });
+    showToast(`Đang tải ${files.length} ảnh về máy...`, 2600);
   }
 
   /* =========================================================================
@@ -559,6 +624,19 @@
     let ty = 0;
     let lastTapTime = 0;
     let lastFocus = null;
+    let lbReadyToShare = null;
+
+    function setLbDownloadLabel(text, isReady) {
+      if (!downloadBtn) return;
+      const span = downloadBtn.querySelector('span');
+      if (span) span.textContent = text;
+      downloadBtn.classList.toggle('is-ready-share', Boolean(isReady));
+    }
+
+    function resetLbReadyToShare() {
+      lbReadyToShare = null;
+      setLbDownloadLabel('Lưu ảnh', false);
+    }
 
     const pointers = new Map();
     let pinchStartDist = 0;
@@ -600,6 +678,7 @@
       if (!items.length) return;
       const item = items[currentIndex];
       resetZoom(false);
+      resetLbReadyToShare();
       root.classList.add('is-loading');
       imgEl.style.opacity = '0';
 
@@ -618,7 +697,6 @@
       imgEl.src = item.src;
       imgEl.alt = item.caption || 'Ảnh kỷ niệm';
       if (imgEl.complete && imgEl.naturalWidth > 0) onLoad();
-      warmPhotoFileCache(item.src, item.caption || 'ky-niem');
 
       captionEl.textContent = item.caption || '';
       counterEl.textContent = items.length > 1 ? `${currentIndex + 1} / ${items.length}` : '';
@@ -647,6 +725,7 @@
       root.setAttribute('aria-hidden', 'true');
       lockScroll(false);
       resetZoom(false);
+      resetLbReadyToShare();
       if (lastFocus && typeof lastFocus.focus === 'function') {
         lastFocus.focus({ preventScroll: true });
       }
@@ -665,9 +744,38 @@
         e.stopPropagation();
         const item = items[currentIndex];
         if (!item || !item.src) return;
+
+        // Lần chạm thứ 2 sau NotAllowedError: gọi navigator.share() NGAY LẬP TỨC không qua await fetch
+        if (lbReadyToShare && lbReadyToShare.length) {
+          const readyFiles = lbReadyToShare;
+          resetLbReadyToShare();
+          const outcome = await tryWebShareFiles(readyFiles, item.caption || 'Ảnh kỷ niệm');
+          if (outcome === 'fallback') {
+            await downloadFilesFallback(readyFiles);
+          }
+          return;
+        }
+
         downloadBtn.disabled = true;
+        setLbDownloadLabel('Đang tải...', false);
         try {
-          await saveImageToDevice(item.src, item.caption || 'ky-niem');
+          const originalName = extractOriginalFilename(item.src, 'dau-an-60-nam');
+          const file = await fetchPhotoAsFile(item.src, originalName);
+          const files = [file];
+          const outcome = await tryWebShareFiles(files, item.caption || 'Ảnh kỷ niệm');
+          if (outcome === 'not_allowed') {
+            lbReadyToShare = files;
+            setLbDownloadLabel('Bấm để Lưu vào Album', true);
+            showToast('Ảnh đã sẵn sàng! Chạm "Bấm để Lưu vào Album" → chọn "Lưu hình ảnh".', 3400);
+          } else if (outcome === 'fallback') {
+            setLbDownloadLabel('Lưu ảnh', false);
+            await downloadFilesFallback(files);
+          } else {
+            setLbDownloadLabel('Lưu ảnh', false);
+          }
+        } catch (_) {
+          setLbDownloadLabel('Lưu ảnh', false);
+          showToast('Không thể tải ảnh lúc này, vui lòng thử lại!', 2600);
         } finally {
           downloadBtn.disabled = false;
         }
@@ -1677,6 +1785,253 @@
     const feedEl = document.getElementById('photoFeed');
     const switchBtns = Array.from(document.querySelectorAll('[data-switch-khoa]'));
 
+    // Chế độ chọn nhiều ảnh để lưu về Album (Web Share) hoặc tải .zip (JSZip)
+    const btnToggleSelect = document.getElementById('btnToggleSelect');
+    const selectBar = document.getElementById('selectBar');
+    const selectCountEl = document.getElementById('selectCount');
+    const btnSelectAll = document.getElementById('btnSelectAll');
+    const btnDeselectAll = document.getElementById('btnDeselectAll');
+    const selectProgressEl = document.getElementById('selectProgress');
+    const btnSaveSelected = document.getElementById('btnSaveSelected');
+    const btnCancelSelect = document.getElementById('btnCancelSelect');
+
+    let isSelectMode = false;
+    let isDownloadingBatch = false;
+    let currentImageItems = []; // [{ idx, src, title }]
+    const selectedIndices = new Set();
+    let activeAbortController = null;
+    let readyToShareFiles = null;
+
+    function clearReadyToShare() {
+      readyToShareFiles = null;
+      if (btnSaveSelected) btnSaveSelected.classList.remove('is-ready-share');
+    }
+
+    function setProgressText(msg) {
+      if (!selectProgressEl) return;
+      if (msg) {
+        selectProgressEl.textContent = msg;
+        selectProgressEl.hidden = false;
+      } else {
+        selectProgressEl.textContent = '';
+        selectProgressEl.hidden = true;
+      }
+    }
+
+    function syncCardSelectionStates() {
+      if (!feedEl) return;
+      feedEl.querySelectorAll('.album-photo[data-photo-idx]').forEach((fig) => {
+        const idx = Number(fig.dataset.photoIdx);
+        const selected = isSelectMode && selectedIndices.has(idx);
+        fig.classList.toggle('is-selected', selected);
+        const checkEl = fig.querySelector('.album-check');
+        if (checkEl) checkEl.textContent = selected ? '✓' : '';
+      });
+    }
+
+    function updateSelectUI() {
+      document.body.classList.toggle('is-selecting', isSelectMode);
+      if (btnToggleSelect) {
+        btnToggleSelect.classList.toggle('is-active', isSelectMode);
+        const span = btnToggleSelect.querySelector('span');
+        if (span) span.textContent = isSelectMode ? 'Đang chọn nhiều ảnh' : 'Chọn nhiều ảnh để lưu';
+      }
+      if (selectBar) {
+        selectBar.classList.toggle('is-open', isSelectMode);
+        selectBar.setAttribute('aria-hidden', isSelectMode ? 'false' : 'true');
+      }
+      const count = selectedIndices.size;
+      if (selectCountEl) {
+        selectCountEl.textContent = `Đã chọn ${count} ảnh`;
+      }
+      if (btnSelectAll) {
+        btnSelectAll.disabled = isDownloadingBatch || currentImageItems.length === 0 || count === currentImageItems.length;
+      }
+      if (btnDeselectAll) {
+        btnDeselectAll.disabled = isDownloadingBatch || count === 0;
+      }
+      if (btnSaveSelected) {
+        if (readyToShareFiles && readyToShareFiles.length) {
+          btnSaveSelected.disabled = false;
+          btnSaveSelected.classList.add('is-ready-share');
+          btnSaveSelected.textContent = 'Bấm để Lưu vào Album';
+        } else {
+          btnSaveSelected.classList.remove('is-ready-share');
+          btnSaveSelected.disabled = isDownloadingBatch || count === 0;
+          btnSaveSelected.textContent = isDownloadingBatch
+            ? 'Đang tải...'
+            : count > 0
+              ? `Lưu ${count} ảnh`
+              : 'Lưu ảnh';
+        }
+      }
+      if (btnCancelSelect) {
+        btnCancelSelect.textContent = isDownloadingBatch ? 'Hủy tải' : 'Hủy';
+      }
+      syncCardSelectionStates();
+    }
+
+    function exitSelectMode() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+      isDownloadingBatch = false;
+      isSelectMode = false;
+      selectedIndices.clear();
+      clearReadyToShare();
+      setProgressText('');
+      updateSelectUI();
+    }
+
+    function togglePhotoSelection(idx) {
+      clearReadyToShare();
+      setProgressText('');
+      if (selectedIndices.has(idx)) selectedIndices.delete(idx);
+      else selectedIndices.add(idx);
+      updateSelectUI();
+    }
+
+    if (btnToggleSelect) {
+      btnToggleSelect.addEventListener('click', () => {
+        if (isSelectMode) {
+          exitSelectMode();
+        } else {
+          if (!currentImageItems.length) {
+            showToast('Lớp này chưa có ảnh để chọn!', 2200);
+            return;
+          }
+          isSelectMode = true;
+          selectedIndices.clear();
+          clearReadyToShare();
+          setProgressText('');
+          updateSelectUI();
+        }
+      });
+    }
+
+    if (btnSelectAll) {
+      btnSelectAll.addEventListener('click', () => {
+        if (isDownloadingBatch) return;
+        clearReadyToShare();
+        setProgressText('');
+        currentImageItems.forEach((it) => selectedIndices.add(it.idx));
+        updateSelectUI();
+      });
+    }
+
+    if (btnDeselectAll) {
+      btnDeselectAll.addEventListener('click', () => {
+        if (isDownloadingBatch) return;
+        clearReadyToShare();
+        setProgressText('');
+        selectedIndices.clear();
+        updateSelectUI();
+      });
+    }
+
+    if (btnCancelSelect) {
+      btnCancelSelect.addEventListener('click', () => {
+        if (isDownloadingBatch && activeAbortController) {
+          activeAbortController.abort();
+          return;
+        }
+        exitSelectMode();
+      });
+    }
+
+    if (btnSaveSelected) {
+      btnSaveSelected.addEventListener('click', async () => {
+        const zipName = `dau-an-60-nam-${currentKhoa}-${currentClass || 'album'}.zip`.toLowerCase();
+        const shareTitle = `Album ${ALBUM_META[currentKhoa].title} – Lớp ${currentClass}`;
+
+        // Lần chạm thứ 2 sau NotAllowedError trên iOS Safari: gọi navigator.share() NGAY LẬP TỨC không qua await
+        if (readyToShareFiles && readyToShareFiles.length) {
+          const files = readyToShareFiles;
+          clearReadyToShare();
+          setProgressText('');
+          const outcome = await tryWebShareFiles(files, shareTitle);
+          if (outcome === 'shared') {
+            exitSelectMode();
+            showToast('Đã mở bảng chia sẻ — chọn "Lưu hình ảnh" vào Album!', 3000);
+          } else if (outcome === 'aborted') {
+            updateSelectUI();
+          } else {
+            await downloadFilesFallback(files, zipName, setProgressText);
+            exitSelectMode();
+          }
+          return;
+        }
+
+        if (isDownloadingBatch || selectedIndices.size === 0) return;
+
+        const chosen = currentImageItems.filter((it) => selectedIndices.has(it.idx));
+        if (!chosen.length) return;
+
+        isDownloadingBatch = true;
+        clearReadyToShare();
+        activeAbortController = new AbortController();
+        setProgressText(`Đang tải 0/${chosen.length} ảnh...`);
+        updateSelectUI();
+
+        try {
+          const files = await fetchFilesWithConcurrency(chosen, {
+            concurrency: 8,
+            signal: activeAbortController.signal,
+            onProgress: (done, total) => {
+              setProgressText(`Đang tải ${done}/${total} ảnh...`);
+            }
+          });
+
+          if (!files.length) {
+            throw new Error('NO_FILES');
+          }
+
+          activeAbortController = null;
+          isDownloadingBatch = false;
+
+          if (canSharePhotoFiles(files)) {
+            setProgressText('Đang mở bảng chia sẻ...');
+            const outcome = await tryWebShareFiles(files, shareTitle);
+            if (outcome === 'shared') {
+              exitSelectMode();
+              showToast(`Đã chuẩn bị ${files.length} ảnh — chọn "Lưu hình ảnh" vào Album!`, 3000);
+              return;
+            }
+            if (outcome === 'aborted') {
+              setProgressText('');
+              updateSelectUI();
+              return;
+            }
+            if (outcome === 'not_allowed') {
+              readyToShareFiles = files;
+              setProgressText(`Đã tải xong ${files.length} ảnh! Bấm nút bên dưới để lưu vào Album.`);
+              updateSelectUI();
+              showToast('Đã tải xong! Chạm "Bấm để Lưu vào Album" → chọn "Lưu hình ảnh".', 3600);
+              return;
+            }
+          }
+
+          await downloadFilesFallback(files, zipName, setProgressText);
+          exitSelectMode();
+        } catch (err) {
+          activeAbortController = null;
+          isDownloadingBatch = false;
+          if (err && err.name === 'AbortError') {
+            setProgressText('Đã hủy tải ảnh.');
+            updateSelectUI();
+            window.setTimeout(() => {
+              if (!isDownloadingBatch && !readyToShareFiles) setProgressText('');
+            }, 1800);
+            return;
+          }
+          setProgressText('');
+          updateSelectUI();
+          showToast('Có lỗi khi tải ảnh. Vui lòng thử lại nhé!', 2800);
+        }
+      });
+    }
+
     const BATCH_SIZE = PERF_PROFILE.isLite ? 8 : 12;
     let feedObserver = null;
 
@@ -1714,14 +2069,17 @@
       const imageCount = photos.length - videoCount;
       const lightboxList = [];
       const itemToLightboxIdx = new Map();
+      currentImageItems = [];
       photos.forEach((p, idx) => {
         if (p.type === 'video' || p.type === 'youtube') return;
         itemToLightboxIdx.set(idx, lightboxList.length);
+        currentImageItems.push({ idx, src: p.src, title: p.title });
         lightboxList.push({
           src: p.src,
           caption: `${p.title}${p.caption ? ' — ' + p.caption : ''}`
         });
       });
+      exitSelectMode();
 
       feedEl.classList.add('is-switching');
 
@@ -1789,6 +2147,10 @@
               wrap.appendChild(iframe);
               mediaEl = wrap;
             } else {
+              figure.dataset.photoIdx = String(i);
+              const isSelectedNow = isSelectMode && selectedIndices.has(i);
+              if (isSelectedNow) figure.classList.add('is-selected');
+
               const btn = document.createElement('button');
               btn.type = 'button';
               btn.className = 'img-frame album-frame tap-card';
@@ -1800,11 +2162,19 @@
               const fallback = document.createElement('span');
               fallback.className = 'img-fallback';
               fallback.textContent = 'Chưa cập nhật ảnh';
+              const checkBadge = document.createElement('span');
+              checkBadge.className = 'album-check';
+              checkBadge.setAttribute('aria-hidden', 'true');
+              checkBadge.textContent = isSelectedNow ? '✓' : '';
 
-              btn.append(img, fallback);
+              btn.append(img, fallback, checkBadge);
               bindImage(img, item.src, btn);
               const lbIdx = itemToLightboxIdx.get(i);
               btn.addEventListener('click', () => {
+                if (isSelectMode) {
+                  togglePhotoSelection(i);
+                  return;
+                }
                 if (lightbox && typeof lbIdx === 'number') lightbox.open(lightboxList, lbIdx);
               });
               mediaEl = btn;
@@ -2655,6 +3025,7 @@
      ========================================================================= */
   document.addEventListener('DOMContentLoaded', () => {
     applyPerformanceProfile();
+    initInAppBanner();
     applyImageConfig();
     const page = document.body.dataset.page;
     const lightbox = createLightbox();

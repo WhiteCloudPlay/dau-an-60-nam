@@ -1570,7 +1570,7 @@ label { -webkit-tap-highlight-color: transparent; }
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 10px;
   padding: calc(var(--safe-t) + 10px) 12px 6px;
 }
@@ -1608,6 +1608,13 @@ label { -webkit-tap-highlight-color: transparent; }
 .lb-download .icon { width: 18px; height: 18px; }
 .lb-download:active { transform: scale(0.95); }
 .lb-download[disabled] { opacity: 0.6; pointer-events: none; }
+.lb-download.is-ready-share,
+.select-bar__btn.is-ready-share {
+  background: var(--c-peach-deep);
+  border-color: var(--c-peach-deep);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(216, 164, 143, 0.45), 0 6px 16px rgba(0, 0, 0, 0.25);
+}
 .btn-save-photo {
   display: inline-flex;
   align-items: center;
@@ -1931,6 +1938,188 @@ label { -webkit-tap-highlight-color: transparent; }
 }
 .khoa-switch__btn:active { transform: scale(0.97); }
 .khoa-switch__btn.is-active { background: var(--c-primary); color: var(--c-bg); }
+
+/* Cảnh báo mở trong trình duyệt nhúng (Zalo / Messenger / Facebook / Instagram / Line) */
+.inapp-banner {
+  position: relative;
+  z-index: 35;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #FFF3D6;
+  border-bottom: 1.5px solid #E2B86B;
+  color: #4A3818;
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+.inapp-banner[hidden] { display: none; }
+.inapp-banner__text {
+  margin: 0;
+  flex: 1 1 auto;
+}
+.inapp-banner__text strong { color: #2D200B; }
+.inapp-banner__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(74, 56, 24, 0.1);
+  color: #4A3818;
+  font-size: 14px;
+  font-weight: 700;
+}
+.inapp-banner__close:active { transform: scale(0.92); }
+
+/* Nút bật chế độ chọn nhiều ảnh & checkbox trên từng khung ảnh */
+.album-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.album-select-toggle {
+  padding: 0 18px;
+  font-size: 13.5px;
+}
+.album-select-toggle.is-active {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-bg);
+}
+body[data-khoa="k32"] .album-select-toggle.is-active {
+  background: var(--c-peach-deep);
+  border-color: var(--c-peach-deep);
+}
+.album-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid #FFFFFF;
+  background: rgba(45, 48, 36, 0.55);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+body.is-selecting .album-check {
+  display: inline-flex;
+}
+.album-photo.is-selected .album-frame {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--c-primary), 0 10px 22px rgba(62, 66, 50, 0.24);
+}
+body[data-khoa="k32"] .album-photo.is-selected .album-frame {
+  border-color: var(--c-peach-deep);
+  box-shadow: 0 0 0 3px var(--c-peach-deep), 0 10px 22px rgba(154, 92, 97, 0.28);
+}
+.album-photo.is-selected .album-check {
+  background: var(--c-primary);
+  border-color: #FFFDF5;
+  transform: scale(1.06);
+}
+body[data-khoa="k32"] .album-photo.is-selected .album-check {
+  background: var(--c-peach-deep);
+}
+
+/* Thanh nổi chọn nhiều ảnh ở đáy màn hình */
+.select-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + var(--safe-b) + 8px);
+  z-index: 45;
+  width: calc(100% - 20px);
+  max-width: 410px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--c-border);
+  background: rgba(250, 247, 236, 0.97);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px rgba(46, 50, 36, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-50%, 18px, 0);
+  transition: opacity 0.22s ease, transform 0.24s var(--ease), visibility 0s linear 0.24s;
+}
+.select-bar.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0);
+  transition: opacity 0.22s ease, transform 0.24s var(--ease);
+}
+.select-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.select-bar__count {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--c-ink);
+}
+.select-bar__mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.select-bar__link {
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c-primary);
+  background: rgba(83, 90, 63, 0.09);
+}
+.select-bar__link:active { transform: scale(0.95); }
+.select-bar__progress {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c-secondary);
+}
+.select-bar__progress[hidden] { display: none; }
+.select-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.select-bar__btn {
+  flex: 1 1 auto;
+  font-size: 13.5px;
+}
+.select-bar__cancel {
+  flex: 0 0 auto;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+body.is-selecting .page-main {
+  padding-bottom: calc(var(--nav-h) + 150px + var(--safe-b));
+}
+body.is-selecting .back-to-top {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .album-save-note {
   margin: 12px auto 0;
   padding: 8px 12px;
@@ -3091,6 +3280,33 @@ body.is-admin .admin-view { display: block; }
   .lb-caption { color: #FFFDF5; }
   .lb-close,
   .lb-download { background: #47503B; color: #FFFDF5; }
+  .lb-download.is-ready-share,
+  .select-bar__btn.is-ready-share {
+    background: #C96B77;
+    border-color: #E6909B;
+    color: #FFFFFF;
+  }
+  .inapp-banner {
+    background: #4E4328;
+    border-bottom-color: #A88B4A;
+    color: #FFF4D6;
+  }
+  .inapp-banner__text strong { color: #FFFFFF; }
+  .inapp-banner__close {
+    background: rgba(255, 244, 214, 0.14);
+    color: #FFF4D6;
+  }
+  .select-bar {
+    background: rgba(52, 58, 44, 0.96);
+    border-color: rgba(248, 240, 214, 0.28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .select-bar__count { color: #FFFDF5; }
+  .select-bar__link {
+    background: rgba(244, 232, 174, 0.14);
+    color: #F4E8AE;
+  }
+  .select-bar__progress { color: #F5C9B8; }
   .toast { background: #5E7044; color: #FFFFFF; }
 
   /* Footer */
@@ -3210,6 +3426,7 @@ body.is-tab-hidden .tribute-img,
 }
 body.is-lite .bottom-nav,
 body.is-lite .topbar,
+body.is-lite .select-bar,
 body.is-lite .modal--soft {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;

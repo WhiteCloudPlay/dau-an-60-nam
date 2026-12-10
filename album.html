@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261210f">
-  <script src="./script.js?v=20261210f" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261210g">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="./script.js?v=20261210g" defer></script>
 </head>
 <body data-page="album">
 
@@ -58,6 +59,14 @@
   </svg>
 
   <div class="page page--album">
+    <!-- Cảnh báo khi mở bằng trình duyệt nhúng trong Zalo / Messenger / Facebook -->
+    <div class="inapp-banner" id="inappBanner" role="status" hidden>
+      <p class="inapp-banner__text">
+        Bạn đang mở trong trình duyệt của ứng dụng (Zalo / Messenger). Hãy bấm <strong>⋯</strong> ở góc màn hình → chọn <strong>Mở bằng trình duyệt (Safari / Chrome)</strong> để lưu ảnh vào Album &amp; tải file .zip mượt nhất!
+      </p>
+      <button type="button" class="inapp-banner__close" id="inappBannerClose" aria-label="Đóng thông báo">✕</button>
+    </div>
+
     <header class="topbar">
       <a class="btn btn--primary btn-back" href="./index.html">
         <svg class="icon" aria-hidden="true"><use href="#ic-back"/></svg>
@@ -75,8 +84,14 @@
           <button type="button" class="khoa-switch__btn" data-switch-khoa="k31">K31 (1996-1999)</button>
           <button type="button" class="khoa-switch__btn" data-switch-khoa="k32">K32 (1997-2000)</button>
         </div>
+        <div class="album-actions">
+          <button type="button" class="btn btn--secondary album-select-toggle" id="btnToggleSelect">
+            <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+            <span>Chọn nhiều ảnh để lưu</span>
+          </button>
+        </div>
         <p class="album-save-note">
-          <strong>Hướng dẫn lưu ảnh:</strong> Chạm vào ảnh để phóng to, sau đó <strong>nhấn giữ trực tiếp vào ảnh</strong> → iPhone/iPad chọn <em>“Lưu vào Ảnh”</em> • Android chọn <em>“Tải hình ảnh xuống”</em> (hoặc <em>“Lưu hình ảnh”</em>).
+          <strong>Lưu ảnh:</strong> Chạm nút <em>Chọn nhiều ảnh</em> để lưu về Album (điện thoại) hoặc tải <em>.zip</em> (máy tính); hoặc mở phóng to 1 ảnh để bấm <em>Lưu ảnh</em>.
         </p>
       </section>
 
@@ -87,6 +102,22 @@
     </main>
   </div>
 
+  <!-- Thanh nổi chọn nhiều ảnh để lưu về Album / tải .zip -->
+  <div class="select-bar" id="selectBar" role="region" aria-label="Thanh tải nhiều ảnh" aria-hidden="true">
+    <div class="select-bar__top">
+      <span class="select-bar__count" id="selectCount">Đã chọn 0 ảnh</span>
+      <div class="select-bar__mini">
+        <button type="button" class="select-bar__link" id="btnSelectAll">Chọn tất cả</button>
+        <button type="button" class="select-bar__link" id="btnDeselectAll">Bỏ chọn</button>
+      </div>
+    </div>
+    <p class="select-bar__progress" id="selectProgress" hidden></p>
+    <div class="select-bar__actions">
+      <button type="button" class="btn btn--primary select-bar__btn" id="btnSaveSelected" disabled>Lưu ảnh</button>
+      <button type="button" class="btn btn--neutral select-bar__cancel" id="btnCancelSelect">Hủy</button>
+    </div>
+  </div>
+
   <!-- Nút lên đầu trang khi cuộn sâu trong Album -->
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Lên đầu trang">
     <svg class="icon" aria-hidden="true"><use href="#ic-up"/></svg>
@@ -95,11 +126,15 @@
   <!-- Lightbox xem ảnh toàn màn hình -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" aria-hidden="true">
     <div class="lb-topbar">
+      <button type="button" class="lb-download" id="lbDownload" aria-label="Lưu ảnh về Album điện thoại">
+        <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+        <span>Lưu ảnh</span>
+      </button>
       <button type="button" class="lb-close" id="lbClose" aria-label="Đóng xem ảnh">
         <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
       </button>
     </div>
-    <p class="lb-hint lb-hint--top">Cách lưu ảnh: Nhấn giữ trực tiếp vào ảnh → iPhone/iPad chọn “Lưu vào Ảnh” • Android chọn “Tải hình ảnh xuống” (hoặc “Lưu hình ảnh”)</p>
+    <p class="lb-hint lb-hint--top">Bấm <strong>Lưu ảnh</strong> để lưu vào Album (iPhone chọn “Lưu hình ảnh”) • hoặc nhấn giữ trực tiếp vào ảnh</p>
     <div class="lb-stage" id="lbStage">
       <div class="lb-loading" aria-hidden="true"></div>
       <img id="lbImg" class="lb-img" src="" alt="Ảnh phóng to">

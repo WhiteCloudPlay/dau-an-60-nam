@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261210f">
-  <script src="./script.js?v=20261210f" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261210g">
+  <script src="./script.js?v=20261210g" defer></script>
 </head>
 <body data-page="index">
 
@@ -65,6 +65,13 @@
   </svg>
 
   <div class="page page--index">
+    <!-- Cảnh báo khi mở bằng trình duyệt nhúng trong Zalo / Messenger / Facebook -->
+    <div class="inapp-banner" id="inappBanner" role="status" hidden>
+      <p class="inapp-banner__text">
+        Bạn đang mở trong trình duyệt của ứng dụng (Zalo / Messenger). Hãy bấm <strong>⋯</strong> ở góc màn hình → chọn <strong>Mở bằng trình duyệt (Safari / Chrome)</strong> để lưu ảnh vào Album mượt nhất!
+      </p>
+      <button type="button" class="inapp-banner__close" id="inappBannerClose" aria-label="Đóng thông báo">✕</button>
+    </div>
     <!-- Lớp sao rơi nhẹ từ đầu trang xuống cuối trang -->
     <div class="starfall-layer" id="starfallLayer" aria-hidden="true"></div>
 
@@ -349,11 +356,15 @@
   <!-- Lightbox xem ảnh toàn màn hình -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" aria-hidden="true">
     <div class="lb-topbar">
+      <button type="button" class="lb-download" id="lbDownload" aria-label="Lưu ảnh về Album điện thoại">
+        <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+        <span>Lưu ảnh</span>
+      </button>
       <button type="button" class="lb-close" id="lbClose" aria-label="Đóng xem ảnh">
         <svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg>
       </button>
     </div>
-    <p class="lb-hint lb-hint--top">Cách lưu ảnh: Nhấn giữ trực tiếp vào ảnh → iPhone/iPad chọn “Lưu vào Ảnh” • Android chọn “Tải hình ảnh xuống” (hoặc “Lưu hình ảnh”)</p>
+    <p class="lb-hint lb-hint--top">Bấm <strong>Lưu ảnh</strong> để lưu vào Album (iPhone chọn “Lưu hình ảnh”) • hoặc nhấn giữ trực tiếp vào ảnh</p>
     <div class="lb-stage" id="lbStage">
       <div class="lb-loading" aria-hidden="true"></div>
       <img id="lbImg" class="lb-img" src="" alt="Ảnh phóng to">
