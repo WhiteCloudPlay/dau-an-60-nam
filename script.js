@@ -165,11 +165,14 @@
      đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
      được bổ sung ảnh.
      ========================================================================= */
-  const ALBUM_IMG_VER = '20261211a';
+  const ALBUM_IMG_VER = '20261211b';
 
   function buildAlbumRange(khoa, cls, count, sets, gvcn, videos) {
     const list = [];
     const khoaLabel = khoa === 'k31' ? 'K31 (1996 - 1999)' : 'K32 (1997 - 2000)';
+    const gvcnList = Array.isArray(gvcn) ? gvcn : gvcn ? [gvcn] : [];
+    const gvcnCount = gvcnList.length;
+
     const pushVideos = () => {
       if (!Array.isArray(videos) || !videos.length) return;
       videos.forEach((v, idx) => {
@@ -192,13 +195,14 @@
       });
     };
 
-    if (!gvcn) pushVideos();
+    if (gvcnCount === 0) pushVideos();
 
     for (let i = 1; i <= count; i++) {
       const num = String(i).padStart(3, '0');
-      if (i === 1 && gvcn) {
-        const gvName = typeof gvcn === 'string' ? gvcn : gvcn.name;
-        const gvNote = typeof gvcn === 'object' && gvcn.note ? ` • ${gvcn.note}` : '';
+      if (i <= gvcnCount) {
+        const entry = gvcnList[i - 1];
+        const gvName = typeof entry === 'string' ? entry : entry.name;
+        const gvNote = typeof entry === 'object' && entry.note ? ` • ${entry.note}` : '';
         list.push({
           type: 'image',
           src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
@@ -206,7 +210,7 @@
           caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
           isGvcn: true
         });
-        pushVideos();
+        if (i === gvcnCount) pushVideos();
         continue;
       }
       let groupTitle = `Kỷ niệm lớp ${cls}`;
@@ -218,7 +222,7 @@
           }
         }
       }
-      const displayIdx = gvcn ? i - 1 : i;
+      const displayIdx = i - gvcnCount;
       list.push({
         type: 'image',
         src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
@@ -260,20 +264,20 @@
         { type: 'video', src: './assets/album/k31/12C/video-01.mp4', title: 'Video kỷ niệm lớp 12C' }
       ]),
       '12D': buildAlbumRange('k31', '12D', 21, null, 'Nguyễn Thị Lan'),
-      '12E': buildAlbumRange('k31', '12E', 10),
-      '12G': buildAlbumRange('k31', '12G', 14),
-      '12H': buildAlbumRange('k31', '12H', 20, null, null, [
+      '12E': buildAlbumRange('k31', '12E', 11, null, 'Phạm Hùng'),
+      '12G': buildAlbumRange('k31', '12G', 15, null, 'Tạ Thị Hồng'),
+      '12H': buildAlbumRange('k31', '12H', 21, null, 'Phạm Thị Phiên', [
         { type: 'video', src: './assets/album/k31/12H/video-01.mp4', title: 'Video kỷ niệm lớp 12H' }
       ]),
       '12I': buildAlbumRange('k31', '12I', 20, null, 'Nguyễn Văn Hưng'),
-      '12K': buildAlbumRange('k31', '12K', 6),
-      '12Q': buildAlbumRange('k31', '12Q', 11)
+      '12K': buildAlbumRange('k31', '12K', 7, null, 'Đặng Văn Bình'),
+      '12Q': buildAlbumRange('k31', '12Q', 12, null, 'Phạm Khắc Tiệp')
     },
     k32: {
       A1: buildAlbumRange('k32', 'A1', 46, null, 'Lê Văn Thuần'),
       A2: buildAlbumRange('k32', 'A2', 2),
       A3: buildAlbumRange('k32', 'A3', 7, null, 'Thái Thị Thanh Lam'),
-      A4: buildAlbumRange('k32', 'A4', 3, null, 'Trần Thị Khánh'),
+      A4: buildAlbumRange('k32', 'A4', 7, null, 'Trần Thị Khánh'),
       A5: buildAlbumRange('k32', 'A5', 4, null, null, [
         {
           type: 'youtube',
@@ -282,22 +286,28 @@
           caption: 'Niên khóa K32 (1997 - 2000) – Thước phim hội khóa 12A5'
         }
       ]),
-      A6: buildAlbumRange('k32', 'A6', 26, null, 'Thầy Nguyễn Ánh Dương và cô Vũ Thị Kim Oanh'),
+      A6: buildAlbumRange('k32', 'A6', 27, null, [
+        'Thầy Nguyễn Ánh Dương và cô Vũ Thị Kim Oanh',
+        'Nguyễn Ánh Dương'
+      ]),
       A7: buildAlbumRange('k32', 'A7', 16),
       A8: buildAlbumRange('k32', 'A8', 7, null, {
         name: 'Đặng Thanh Phương',
         note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
       }),
       A9: buildAlbumRange('k32', 'A9', 9, null, 'Nguyễn Thu Hoài'),
-      B1: buildAlbumRange('k32', 'B1', 17, null, 'Phạm Thị Hải'),
-      B2: buildAlbumRange('k32', 'B2', 2),
-      B3: buildAlbumRange('k32', 'B3', 5),
+      B1: buildAlbumRange('k32', 'B1', 19, null, [
+        'Nguyễn Thị Vân Oanh',
+        'Phạm Thị Hải'
+      ]),
+      B2: buildAlbumRange('k32', 'B2', 3, null, 'Đậu Văn Thông'),
+      B3: buildAlbumRange('k32', 'B3', 6, null, 'Đỗ Đức Mạnh'),
       B4: buildAlbumRange('k32', 'B4', 3, null, null, [
         { type: 'video', src: './assets/album/k32/B4/video-01.mp4', title: 'Video kỷ niệm lớp B4 #1' },
         { type: 'video', src: './assets/album/k32/B4/video-02.mp4', title: 'Video kỷ niệm lớp B4 #2' }
       ]),
       B5: buildAlbumRange('k32', 'B5', 25, null, 'Nguyễn Sỹ Quý'),
-      B6: buildAlbumRange('k32', 'B6', 5)
+      B6: buildAlbumRange('k32', 'B6', 6, null, 'Vũ Chí Cương')
     }
   };
 
