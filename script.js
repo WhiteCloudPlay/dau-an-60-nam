@@ -165,7 +165,7 @@
      đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
      được bổ sung ảnh.
      ========================================================================= */
-  const ALBUM_IMG_VER = '20261211b';
+  const ALBUM_IMG_VER = '20261211e';
 
   function buildAlbumRange(khoa, cls, count, sets, gvcn, videos) {
     const list = [];
@@ -292,7 +292,11 @@
     k32: {
       A1: buildAlbumRange('k32', 'A1', 46, null, 'Lê Văn Thuần'),
       A2: buildAlbumRange('k32', 'A2', 2),
-      A3: buildAlbumRange('k32', 'A3', 7, null, 'Thái Thị Thanh Lam'),
+      A3: buildAlbumRange('k32', 'A3', 7, null, {
+        name: 'Thái Thị Thanh Lam',
+        tall: true,
+        objectPosition: 'center 85%'
+      }),
       A4: buildAlbumRange('k32', 'A4', 7, null, 'Trần Thị Khánh'),
       A5: buildAlbumRange('k32', 'A5', 4, null, null, [
         {
@@ -312,10 +316,7 @@
         note: 'Phó trưởng ban đối ngoại – Kiều bào Ủy ban TW MTTQ Việt Nam'
       }),
       A9: buildAlbumRange('k32', 'A9', 9, null, 'Nguyễn Thu Hoài'),
-      B1: buildAlbumRange('k32', 'B1', 19, null, [
-        'Nguyễn Thị Vân Oanh',
-        'Phạm Thị Hải'
-      ]),
+      B1: buildAlbumRange('k32', 'B1', 18, null, 'Phạm Thị Hải'),
       B2: buildAlbumRange('k32', 'B2', 3, null, 'Đậu Văn Thông'),
       B3: buildAlbumRange('k32', 'B3', 6, null, 'Đỗ Đức Mạnh'),
       B4: buildAlbumRange('k32', 'B4', 3, null, null, [
