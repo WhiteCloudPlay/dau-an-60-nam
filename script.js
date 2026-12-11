@@ -203,12 +203,14 @@
         const entry = gvcnList[i - 1];
         const gvName = typeof entry === 'string' ? entry : entry.name;
         const gvNote = typeof entry === 'object' && entry.note ? ` • ${entry.note}` : '';
+        const gvPos = typeof entry === 'object' && entry.objectPosition ? entry.objectPosition : '';
         list.push({
           type: 'image',
           src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
           title: `Giáo viên chủ nhiệm: ${gvName}`,
           caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
-          isGvcn: true
+          isGvcn: true,
+          objectPosition: gvPos
         });
         if (i === gvcnCount) pushVideos();
         continue;
@@ -288,7 +290,7 @@
       ]),
       A6: buildAlbumRange('k32', 'A6', 27, null, [
         'Thầy Nguyễn Ánh Dương và cô Vũ Thị Kim Oanh',
-        'Nguyễn Ánh Dương'
+        { name: 'Nguyễn Ánh Dương', objectPosition: 'center 56%' }
       ]),
       A7: buildAlbumRange('k32', 'A7', 16),
       A8: buildAlbumRange('k32', 'A8', 7, null, {
@@ -2173,6 +2175,7 @@
 
               const img = document.createElement('img');
               img.alt = item.title;
+              if (item.objectPosition) img.style.objectPosition = item.objectPosition;
               if (i > 0) img.loading = 'lazy';
               const fallback = document.createElement('span');
               fallback.className = 'img-fallback';
