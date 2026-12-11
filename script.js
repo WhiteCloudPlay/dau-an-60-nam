@@ -204,12 +204,14 @@
         const gvName = typeof entry === 'string' ? entry : entry.name;
         const gvNote = typeof entry === 'object' && entry.note ? ` • ${entry.note}` : '';
         const gvPos = typeof entry === 'object' && entry.objectPosition ? entry.objectPosition : '';
+        const gvTall = Boolean(typeof entry === 'object' && entry.tall);
         list.push({
           type: 'image',
           src: `./assets/album/${khoa}/${cls}/${num}.jpg?v=${ALBUM_IMG_VER}`,
           title: `Giáo viên chủ nhiệm: ${gvName}`,
           caption: `Giáo viên chủ nhiệm lớp ${cls} • Niên khóa ${khoaLabel}${gvNote}`,
           isGvcn: true,
+          tall: gvTall,
           objectPosition: gvPos
         });
         if (i === gvcnCount) pushVideos();
@@ -267,12 +269,24 @@
       ]),
       '12D': buildAlbumRange('k31', '12D', 21, null, 'Nguyễn Thị Lan'),
       '12E': buildAlbumRange('k31', '12E', 11, null, 'Phạm Hùng'),
-      '12G': buildAlbumRange('k31', '12G', 15, null, 'Tạ Thị Hồng'),
-      '12H': buildAlbumRange('k31', '12H', 21, null, 'Phạm Thị Phiên', [
+      '12G': buildAlbumRange('k31', '12G', 15, null, {
+        name: 'Tạ Thị Hồng',
+        tall: true,
+        objectPosition: 'center 82%'
+      }),
+      '12H': buildAlbumRange('k31', '12H', 21, null, {
+        name: 'Phạm Thị Phiên',
+        tall: true,
+        objectPosition: 'center 75%'
+      }, [
         { type: 'video', src: './assets/album/k31/12H/video-01.mp4', title: 'Video kỷ niệm lớp 12H' }
       ]),
       '12I': buildAlbumRange('k31', '12I', 20, null, 'Nguyễn Văn Hưng'),
-      '12K': buildAlbumRange('k31', '12K', 7, null, 'Đặng Văn Bình'),
+      '12K': buildAlbumRange('k31', '12K', 7, null, {
+        name: 'Đặng Văn Bình',
+        tall: true,
+        objectPosition: 'center 82%'
+      }),
       '12Q': buildAlbumRange('k31', '12Q', 12, null, 'Phạm Khắc Tiệp')
     },
     k32: {
@@ -2128,7 +2142,7 @@
             const isVideo = item.type === 'video' || item.type === 'youtube';
             const figure = document.createElement('figure');
             figure.className = item.isGvcn
-              ? 'album-photo album-photo--gvcn'
+              ? `album-photo album-photo--gvcn${item.tall ? ' album-photo--tall' : ''}`
               : isVideo
                 ? 'album-photo album-photo--video'
                 : 'album-photo';

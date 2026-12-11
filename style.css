@@ -2233,6 +2233,9 @@ body[data-khoa="k32"] .album-head__title { color: var(--c-plum); }
 .album-photo--gvcn .album-frame > img {
   object-position: center 20%;
 }
+.album-photo--tall .album-frame {
+  aspect-ratio: 3 / 4;
+}
 .album-photo--gvcn .album-caption__title {
   color: var(--c-primary);
 }
