@@ -1373,12 +1373,22 @@
     let currentAlumniPerson = null;
     let activeTrackPause = null;
     let modalLastFocus = null;
+    let alumniReadyToShare = null;
+
+    function resetAlumniDownloadBtn() {
+      alumniReadyToShare = null;
+      if (!alumniDownloadBtn) return;
+      alumniDownloadBtn.classList.remove('is-ready-share');
+      const span = alumniDownloadBtn.querySelector('span');
+      if (span) span.textContent = 'Lưu ảnh về máy';
+    }
 
     function openAlumniModal(person, resumeCb) {
       if (!alumniModal) return;
       modalLastFocus = document.activeElement;
       activeTrackPause = resumeCb || null;
       currentAlumniPerson = person;
+      resetAlumniDownloadBtn();
       const displayName = person.name || nameFromPath(person.image);
       alumniModalName.textContent = displayName;
       alumniModalJob.textContent = person.job || '';
@@ -1387,7 +1397,6 @@
       alumniModalBio.textContent = person.bio || '';
       alumniModalBio.hidden = !person.bio;
       bindImage(alumniModalImg, person.image, alumniModalFrame);
-      warmPhotoFileCache(person.image, displayName);
 
       alumniModal.classList.add('is-open');
       alumniModal.setAttribute('aria-hidden', 'false');
@@ -1401,6 +1410,7 @@
       alumniModal.classList.remove('is-open');
       alumniModal.setAttribute('aria-hidden', 'true');
       lockScroll(false);
+      resetAlumniDownloadBtn();
       if (typeof activeTrackPause === 'function') activeTrackPause();
       activeTrackPause = null;
       if (modalLastFocus && typeof modalLastFocus.focus === 'function') {
@@ -1411,9 +1421,35 @@
     if (alumniDownloadBtn) {
       alumniDownloadBtn.addEventListener('click', async () => {
         if (!currentAlumniPerson || !currentAlumniPerson.image) return;
+        const shareTitle = currentAlumniPerson.name || 'Cựu học sinh – Dấu Ấn 60 Năm';
+
+        if (alumniReadyToShare && alumniReadyToShare.length) {
+          const readyFiles = alumniReadyToShare;
+          resetAlumniDownloadBtn();
+          const outcome = await tryWebShareFiles(readyFiles, shareTitle);
+          if (outcome === 'fallback') {
+            await downloadFilesFallback(readyFiles);
+          }
+          return;
+        }
+
         alumniDownloadBtn.disabled = true;
         try {
-          await saveImageToDevice(currentAlumniPerson.image, currentAlumniPerson.name || 'cuu-hoc-sinh');
+          const originalName = extractOriginalFilename(currentAlumniPerson.image, 'cuu-hoc-sinh');
+          const file = await fetchPhotoAsFile(currentAlumniPerson.image, originalName);
+          const files = [file];
+          const outcome = await tryWebShareFiles(files, shareTitle);
+          if (outcome === 'not_allowed') {
+            alumniReadyToShare = files;
+            alumniDownloadBtn.classList.add('is-ready-share');
+            const span = alumniDownloadBtn.querySelector('span');
+            if (span) span.textContent = 'Bấm để Lưu vào Album';
+            showToast('Ảnh đã sẵn sàng! Chạm "Bấm để Lưu vào Album" → chọn "Lưu hình ảnh".', 3400);
+          } else if (outcome === 'fallback') {
+            await downloadFilesFallback(files);
+          }
+        } catch (_) {
+          showToast('Không thể tải ảnh lúc này, vui lòng thử lại!', 2600);
         } finally {
           alumniDownloadBtn.disabled = false;
         }
