@@ -165,7 +165,7 @@
      đầu tiên (001.jpg) của album lớp tương ứng. Danh sách lớp đang tiếp tục
      được bổ sung ảnh.
      ========================================================================= */
-  const ALBUM_IMG_VER = '20261211e';
+  const ALBUM_IMG_VER = '20261212a';
 
   function buildAlbumRange(khoa, cls, count, sets, gvcn, videos) {
     const list = [];
@@ -291,7 +291,7 @@
     },
     k32: {
       A1: buildAlbumRange('k32', 'A1', 46, null, 'Lê Văn Thuần'),
-      A2: buildAlbumRange('k32', 'A2', 2),
+      A2: buildAlbumRange('k32', 'A2', 2, null, 'Thầy Nguyễn Minh Tư'),
       A3: buildAlbumRange('k32', 'A3', 7, null, {
         name: 'Thái Thị Thanh Lam',
         tall: true,
